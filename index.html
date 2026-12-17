@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AERIS · C# toolkit</title><link rel="icon" href="/icon.svg"><style>body{color:#ecf6f8;background:#0b1016;font:17px/1.7 system-ui;margin:0}main{max-width:670px;padding:12vh 7%;margin:auto}img{height:40px;vertical-align:middle}h1{font-size:clamp(32px,5vw,52px);line-height:1.15;letter-spacing:-.04em}p{color:#b2becd}a{color:#70ebc8}pre{background:#111b25;padding:24px 20px;color:#a3f4d9;overflow:auto;border-radius:12px}</style></head><body><main><strong><img src="/icon.svg" alt=""> AERIS &nbsp; / &nbsp; Documentation</strong><h1>Build terminal and desktop tools with C#.</h1><p>Define a tool once. AERIS displays the same prompts, results and validation in a console or a native Windows window.</p><pre><code>app.Menu.Tool("greet", "Greeting", "Say hello", ctx =&gt;
+{
+    var name = ctx.Ask("Name", "friend");
+    ctx.Success($"Hello, {name}!");
+});</code></pre><p>The .NET package feed will open after release verification.</p><a href="https://github.com/whimsyman/aeris-docs">Documentation on GitHub ↗</a></main></body></html>
