@@ -1,0 +1,11 @@
+6a01b8bf569f0f75d81606fda345d8eb6804ba900a64ebfdecf805d0ea4dac4e  Aeris.Core.2.4.0.nupkg
+f0aa45c1731c597648be1d38ba8da6489ef17d62268b19ee9cac8fd75e4f23ee  Aeris.ConsoleKit.2.4.0.nupkg
+b96003d8c5309962fc63cf50f0e3cdd6dd2929cb4aeba482ecfda65005fde8fd  Aeris.Desktop.2.4.0.nupkg
+9eb442f9c6eb65951c09027ca8fcb7c3d4c9a93015e6c2c5dc9b6d49cf897669  Aeris.Workbench.2.4.0.nupkg
+6e8d3ee47436de4f5f504ca44795a6773ada1e0ed8825c7933a02f74ef34876f  Aeris.Conversions.2.4.0.nupkg
+9d910ce1e9ac281588512db53a7a2890e5cb81c5975686065ac64902cf55e221  Aeris.Utilities.2.4.0.nupkg
+60a7a69a24de85c3a18ec693bad37d6ba6fea0fa0b0220ba942ec8ffe85a5476  Aeris.Discord.2.4.0.nupkg
+190f0bc6affff40dca38fd9a13e4a63eb3ba34efbcb8924820f65d25ca3b01aa  Aeris.Data.2.4.0.nupkg
+e65ea1f492987ecb59e29a26c1886b7724b684b8de9f16a27a7c98aec87f3db5  Aeris.Files.2.4.0.nupkg
+6cae283db02ddb30ec2b538e280a830ef8460dc53614efcc751b86d47e099c62  Aeris.Planning.2.4.0.nupkg
+3f6da954667f1539124a2d7eea773cb98411056aab1f9acbb2855b4f90cffff8  Aeris.Telegram.2.4.0.nupkg

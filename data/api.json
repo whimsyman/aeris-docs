@@ -1115,7 +1115,7 @@
       {
         "name": "Numbered",
         "signature": "bool Numbered { get; set; }",
-        "summary": "Use a one-line title, numbered choices and a prompt. Type a number and press Enter. A custom RenderMenu takes precedence.",
+        "summary": "Type a displayed number or command to navigate. Defaults to true. Set false for arrow navigation. A custom RenderMenu takes precedence.",
         "parameters": []
       },
       {

@@ -10,8 +10,8 @@
       "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/index.json#page",
       "@type": "catalog:CatalogPage",
       "lower": "2.2.0",
-      "upper": "2.3.0",
-      "count": 3,
+      "upper": "2.4.0",
+      "count": 4,
       "items": [
         {
           "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.2.0.json",
@@ -113,6 +113,40 @@
             ]
           },
           "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.files/2.3.0/aeris.files.2.3.0.nupkg",
+          "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.files/index.json"
+        },
+        {
+          "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.4.0.json",
+          "@type": "Package",
+          "catalogEntry": {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.4.0.json#entry",
+            "@type": "PackageDetails",
+            "id": "Aeris.Files",
+            "version": "2.4.0",
+            "authors": "Aeris",
+            "description": "Read-only file inspection, streaming text statistics, literal search and file comparisons for .NET and Aeris.",
+            "listed": true,
+            "projectUrl": "https://aeris.justloofy.dev/",
+            "published": "2026-12-18T05:11:46.093Z",
+            "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.files/2.4.0/aeris.files.2.4.0.nupkg",
+            "dependencyGroups": [
+              {
+                "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.4.0.json#net10.0",
+                "@type": "PackageDependencyGroup",
+                "targetFramework": "net10.0",
+                "dependencies": [
+                  {
+                    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.4.0.json#Aeris.Core",
+                    "@type": "PackageDependency",
+                    "id": "Aeris.Core",
+                    "range": "[2.4.0, )",
+                    "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+                  }
+                ]
+              }
+            ]
+          },
+          "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.files/2.4.0/aeris.files.2.4.0.nupkg",
           "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.files/index.json"
         }
       ]

@@ -10,8 +10,8 @@
       "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/index.json#page",
       "@type": "catalog:CatalogPage",
       "lower": "2.1.0",
-      "upper": "2.3.0",
-      "count": 4,
+      "upper": "2.4.0",
+      "count": 5,
       "items": [
         {
           "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/2.1.0.json",
@@ -147,6 +147,40 @@
             ]
           },
           "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.conversions/2.3.0/aeris.conversions.2.3.0.nupkg",
+          "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/index.json"
+        },
+        {
+          "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/2.4.0.json",
+          "@type": "Package",
+          "catalogEntry": {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/2.4.0.json#entry",
+            "@type": "PackageDetails",
+            "id": "Aeris.Conversions",
+            "version": "2.4.0",
+            "authors": "Aeris",
+            "description": "Offline unit and signed integer conversions with a shared Aeris menu module.",
+            "listed": true,
+            "projectUrl": "https://aeris.justloofy.dev/",
+            "published": "2026-12-18T05:11:46.041Z",
+            "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.conversions/2.4.0/aeris.conversions.2.4.0.nupkg",
+            "dependencyGroups": [
+              {
+                "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/2.4.0.json#net10.0",
+                "@type": "PackageDependencyGroup",
+                "targetFramework": "net10.0",
+                "dependencies": [
+                  {
+                    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/2.4.0.json#Aeris.Core",
+                    "@type": "PackageDependency",
+                    "id": "Aeris.Core",
+                    "range": "[2.4.0, )",
+                    "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+                  }
+                ]
+              }
+            ]
+          },
+          "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.conversions/2.4.0/aeris.conversions.2.4.0.nupkg",
           "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.conversions/index.json"
         }
       ]

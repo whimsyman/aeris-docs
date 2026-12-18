@@ -10,8 +10,8 @@
       "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/index.json#page",
       "@type": "catalog:CatalogPage",
       "lower": "2.2.0",
-      "upper": "2.3.0",
-      "count": 3,
+      "upper": "2.4.0",
+      "count": 4,
       "items": [
         {
           "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/2.2.0.json",
@@ -134,6 +134,47 @@
             ]
           },
           "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.planning/2.3.0/aeris.planning.2.3.0.nupkg",
+          "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/index.json"
+        },
+        {
+          "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/2.4.0.json",
+          "@type": "Package",
+          "catalogEntry": {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/2.4.0.json#entry",
+            "@type": "PackageDetails",
+            "id": "Aeris.Planning",
+            "version": "2.4.0",
+            "authors": "Aeris",
+            "description": "Offline calendars, workday calculations, scheduling and time zone conversion for .NET tools.",
+            "listed": true,
+            "projectUrl": "https://aeris.justloofy.dev/",
+            "published": "2026-12-18T05:11:46.096Z",
+            "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.planning/2.4.0/aeris.planning.2.4.0.nupkg",
+            "dependencyGroups": [
+              {
+                "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/2.4.0.json#net10.0",
+                "@type": "PackageDependencyGroup",
+                "targetFramework": "net10.0",
+                "dependencies": [
+                  {
+                    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/2.4.0.json#Aeris.Core",
+                    "@type": "PackageDependency",
+                    "id": "Aeris.Core",
+                    "range": "[2.4.0, )",
+                    "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+                  },
+                  {
+                    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/2.4.0.json#Aeris.Utilities",
+                    "@type": "PackageDependency",
+                    "id": "Aeris.Utilities",
+                    "range": "[2.4.0, )",
+                    "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.utilities/index.json"
+                  }
+                ]
+              }
+            ]
+          },
+          "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.planning/2.4.0/aeris.planning.2.4.0.nupkg",
           "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.planning/index.json"
         }
       ]

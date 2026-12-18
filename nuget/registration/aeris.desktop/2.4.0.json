@@ -1,0 +1,36 @@
+{
+  "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.desktop/2.4.0.json",
+  "@type": "Package",
+  "catalogEntry": {
+    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.desktop/2.4.0.json#entry",
+    "@type": "PackageDetails",
+    "id": "Aeris.Desktop",
+    "version": "2.4.0",
+    "authors": "Aeris",
+    "description": "Native Windows desktop shell for Aeris tools, with responsive layouts, themes and custom views.",
+    "listed": true,
+    "projectUrl": "https://aeris.justloofy.dev/",
+    "published": "2026-12-18T05:11:45.968Z",
+    "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.desktop/2.4.0/aeris.desktop.2.4.0.nupkg",
+    "dependencyGroups": [
+      {
+        "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.desktop/2.4.0.json#net10.0-windows7.0",
+        "@type": "PackageDependencyGroup",
+        "targetFramework": "net10.0-windows7.0",
+        "dependencies": [
+          {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.desktop/2.4.0.json#Aeris.ConsoleKit",
+            "@type": "PackageDependency",
+            "id": "Aeris.ConsoleKit",
+            "range": "[2.4.0, )",
+            "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.consolekit/index.json"
+          }
+        ]
+      }
+    ]
+  },
+  "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.desktop/2.4.0/aeris.desktop.2.4.0.nupkg",
+  "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.desktop/index.json",
+  "listed": true,
+  "published": "2026-12-18T05:11:45.968Z"
+}
