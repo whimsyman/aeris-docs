@@ -2,7 +2,7 @@ export default [
   {
     slug: 'console',
     title: 'Console design',
-    summary: 'Build a keyboard-driven console with generated lettering, live theme previews and layouts that adjust as the window changes.',
+    summary: 'Open tools by number, page through large menus and customize how your terminal responds to resizing.',
     sections: [
       {
         title: 'Create the menu',
@@ -23,14 +23,15 @@ app.Menu.Group("Text", "Work with a line of text", group => group
 
 return await app.RunAsync(args);`
           },
-          'Use `dotnet run` to explore the menu. Try `dotnet run -- --list` to see the IDs, then `dotnet run -- run upper` to start the uppercase tool directly. A direct command leaves its output in the shell.',
+          'Run `dotnet run`. Type `1` to enter Text and `1` again to run Uppercase. Type `hello` at the text prompt and press Enter. You should see `HELLO`. Type `b` to return to Text and `b` again to reach Home. Type `q` to quit.',
+          'Try `dotnet run -- --list` to see the IDs, then `dotnet run -- run upper` to start the uppercase tool directly. A direct command leaves its output in the shell.',
           { tip: 'The remaining examples go before `return await app.RunAsync(args);` unless labeled otherwise.' }
         ]
       },
       {
         title: 'Give your app a title',
         blocks: [
-          'The constructor sets the window title and generates the banner. The default `Extruded` style uses a bright face and a shaded lower edge. A narrower version fits smaller windows when possible. Short windows switch to a single line.',
+          'Numbered uses a one-line title. Turn the frame off with `app.Display.ShowFrame = false;` or choose Ascii for straight edges. For larger letters, choose Classic. Try these styles in the preview.',
           { table: [
             ['TitleStyle', 'Appearance'],
             ['Extruded', 'Unicode blocks with a gradient and offset shadow'],
@@ -39,12 +40,13 @@ return await app.RunAsync(args);`
             ['Block', 'Solid pixel lettering'],
             ['Compact', 'The original title on one line']
           ] },
-          'Set `app.Display.TitleStyle = TitleStyle.Outline;` or try `dotnet run -- --title-style ascii` for one session. To generate the lettering as a plain string, call `BlockTitle.Render("ORBIT", TitleStyle.Extruded)`.',
+          'Run `dotnet run -- --classic --title-style ascii` for one session. A short window switches to a smaller title. To generate the lettering as a plain string, call `BlockTitle.Render("ORBIT", TitleStyle.Extruded)`.',
           'Automatic lettering handles A–Z, digits, spaces, hyphens and periods. Extruded also handles `+ # _ & ! ? / :`. Unsupported titles keep their original text.',
           {
             label: 'Custom artwork',
             lang: 'csharp',
-            code: `app.Banner = """
+            code: `app.Display.Numbered = false;
+app.Banner = """
     ◇  O R B I T
        Writing tools
     """;`
@@ -55,7 +57,7 @@ return await app.RunAsync(args);`
       {
         title: 'Adjust the layout and motion',
         blocks: [
-          'Resize the terminal to see the menu reflow. The selection stays visible as rows move in and out of view. These settings control the default layout.',
+          'Numbered fits as many choices as the window allows, with space for the prompt. Resize the terminal to change how many rows fit on a page. Item numbers stay the same.',
           {
             label: 'Display settings',
             lang: 'csharp',
@@ -67,8 +69,8 @@ app.Display.Compact = false;
 app.Display.Animate = true;
 app.Display.AnimationMilliseconds = 350;`
           },
-          'The preview shows information about the selected entry above the shortcuts. Use `--compact` for tighter rows and a one-line heading. `--title-style compact` changes only the heading.',
-          'A keystroke skips the introductory animation. Use `--no-animation`, set `AERIS_REDUCE_MOTION=1` or set `Animate` to `false` to disable it. The host respects Windows animation settings and nonempty `NO_ANIMATION` and `NO_COLOR` variables. The latter also disables colors.'
+          '`ShowPreview` controls optional shortcuts in Numbered and the highlighted entry’s details in Classic. Use `--compact` to reduce spacing. For Classic, `--title-style compact` changes only the heading.',
+          'In Classic, a keystroke skips the introductory animation. Use `--no-animation`, set `AERIS_REDUCE_MOTION=1` or set `Animate` to `false` to disable it. The host respects Windows animation settings and nonempty `NO_ANIMATION` and `NO_COLOR` variables. The latter also disables colors.'
         ]
       },
       {
@@ -92,33 +94,36 @@ app.PreferencesPath = System.IO.Path.Combine(
         System.Environment.SpecialFolder.LocalApplicationData),
     "Orbit", "preferences.json");`
           },
-          'Press `T` and move through the previews. Enter saves the choice and Esc returns to the previous theme. The preferences file holds the theme, favorite tool IDs and any desktop appearance settings. Leave `PreferencesPath` unset to keep changes in memory. Try a session override with `--theme Lagoon`. For a smaller menu, see [numbered choices and prompts](#/appearance/terminal-menus).'
+          'Type `t` and the number beside Lagoon to apply the palette. Use `b` to leave the picker unchanged. The preferences file holds the theme, favorite tool IDs and any desktop appearance settings. Leave `PreferencesPath` unset to keep changes in memory. Try a session override with `--theme Lagoon`. See [numbered choices and prompts](#/appearance/terminal-menus).'
         ]
       },
       {
         title: 'Navigate and review results',
         blocks: [
+          'The numbered menu opens an entry immediately when you type its displayed number. A menu with twelve choices labels them `01` through `12`. Type `01` for the first or `12` for the last. A lone `1` can start several numbers, so it waits for another digit. Enter can finish a partial number. Enter by itself opens nothing.',
           { table: [
             ['Input', 'Action'],
-            ['↑ ↓, Home, End, Page Up, Page Down', 'Move the selection'],
-            ['Enter or →', 'Open a group or run the selected tool'],
-            ['Number', 'Open a numbered item. Type 01 in a long menu or press Enter to accept 1.'],
-            ['← or Esc', 'Go back. Esc at Home exits.'],
-            ['/', 'Search across groups, names, IDs, descriptions and keywords'],
-            ['F', 'Star or unstar a tool in its group. Favorites appear on Home.'],
+            ['`n` and `p`', 'Go to the next or previous page of a menu or long result.'],
+            ['`b`', 'Return from a result to its menu, or from a submenu to its parent.'],
+            ['`q`', 'Quit from a menu or result.'],
+            ['`/` then a phrase and Enter', 'Show numbered search results. Try `/caps` in Orbit. Use Esc while typing to cancel the search.'],
+            ['`f` then a tool number', 'Toggle a favorite. Starred tools appear under Favorites at Home.'],
+            ['`t` then a theme number', 'Apply a theme.'],
+            ['`?`', 'Toggle shortcut help.'],
             ['Esc during input', 'Cancel the prompt'],
-            ['Ctrl+C during a tool', 'Request cancellation. Pass ctx.CancellationToken into long operations.'],
-            ['↑ ↓ or Page Up and Page Down after a tool', 'Review output. Home and End jump to the first and last pages.'],
-            ['Enter after a tool', 'Return to the menu']
+            ['Ctrl+C during a tool', 'Request cancellation. Pass ctx.CancellationToken into long operations.']
           ] },
+          'Try opening a large collection in a short window. Type `n` to see more choices. On the last page, `p` returns to the previous page of the same collection. Typing `b` takes you straight to its parent menu.',
+          'At a text prompt, type your answer normally and press Enter. Menu commands such as `b` and `q` are ordinary letters inside a text answer.',
           'Finish multiline input with a period on its own line. Type `..` for a line containing a single period. Use `ctx.Write` and the other context output methods for messages you want available in result review.',
+          'For arrow controls, launch with `--classic` or set `app.Display.Numbered = false;`. In Classic, use the arrows to move, Enter to open and Esc to return or quit at Home.',
           { tip: 'Redirecting input or output selects plain mode automatically. You can also pass `--plain`. Enter a number to open an item, `/query` to search, `f 2` to star item 2, `t` for themes, `b` to go back or `q` to quit. Use `:back` to cancel a prompt.' }
         ]
       },
       {
         title: 'Draw your own menu with ConsoleFrame',
         blocks: [
-          'Set `app.Display.RenderMenu` to control the entire interactive menu. The host still reads keys, tracks selection, handles resizing and clears stale lines. Plain mode keeps its numbered layout.',
+          'Set `app.Display.RenderMenu` to control the entire interactive menu. This opts into Classic navigation with arrow keys and a tracked selection. The host handles resizing and clears stale lines. Plain mode keeps its numbered layout.',
           {
             label: 'Compact custom renderer',
             lang: 'csharp',

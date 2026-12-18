@@ -20,11 +20,12 @@ import files from './guides/files.js';
 import analysis from './guides/data.js';
 import planning from './guides/planning.js';
 import appearance from './guides/appearance.js';
+import {showLanding,meaning} from './landing.js';
 
 const main = $('#main');
 const groups = [
   ['Getting started','book',[
-    ['','Overview'],['quickstart','Quickstart'],['installation','Installation'],['examples','Example projects'],['downloads','Downloads']
+    ['','Home'],['overview','Overview'],['quickstart','Quickstart'],['installation','Installation'],['examples','Example projects'],['downloads','Downloads']
   ]],
   ['Project builder','tools',[
     ['starter','Open builder'],['appearance','Appearance & themes'],['building','Build a toolkit'],['composition','Select commands'],['services','Connect an API']
@@ -136,10 +137,10 @@ function crumb(page,copy=false){
   return `<div class="breadcrumb">${esc(page.section)}${icon('next')}<span>${esc(page.title)}</span>
     ${copy?`<button id="copy-page" title="Copy the guide as Markdown">${icon('copy')}Copy page</button>`:''}</div>`;
 }
-function home(){
+function overview(){
   const rows=[['overview','Overview'],['install','Installation'],['libraries','Libraries'],['first-tool','Your first tool'],['next','Next steps']];
   return `<div class="article"><article class="home">
-    <header id="overview" class="hero">${crumb(pageFor(''))}
+    <header id="overview" class="hero">${crumb(pageFor('overview'))}
       <h1>AERIS documentation</h1>
       <p class="lead">Build a C# multi-tool for the terminal or Windows desktop. Define your commands once and use them in either interface.</p>
     </header>
@@ -169,7 +170,7 @@ function home(){
         <li>${href('starter','Generate a starter')} with a theme, a title style and ready-made commands.</li>
         <li>${href('prompts','Build a form')} that validates answers in both interfaces.</li>
         <li>${href('api','Browse the API')} for signatures and parameter details across ${release.packages.length} packages.</li>
-      </ul></section>${footer()}</article>${contents('',rows)}</div>`;
+      </ul></section>${footer()}</article>${contents('overview',rows)}</div>`;
 }
 function selectPackage(name){
   main.querySelectorAll('[data-package]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.package===name));
@@ -218,7 +219,7 @@ function titlePicker(){
   function choose(style){
     buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent===style));
     picker.querySelector('pre span').textContent=titles[style];
-    picker.querySelector('.setting').innerHTML=snippet('app.Display.TitleStyle = TitleStyle.'+style+';','Program.cs','csharp');
+    picker.querySelector('.setting').innerHTML=snippet('app.Display.Numbered = false;\napp.Display.TitleStyle = TitleStyle.'+style+';','Program.cs','csharp');
   }
   buttons.forEach(b=>b.onclick=()=>choose(b.textContent));
   choose('Extruded');
@@ -227,16 +228,20 @@ function titlePicker(){
 
 function render(){
   toggleNav(false);
+  main.onkeydown=null;
   $('#status').textContent='';
-  const [slug,part,member]=(location.hash||'#/').slice(2).split('/');
+  const [route,part,member]=(location.hash||'#/').slice(2).split('/');
+  // Older overview anchors used #//install and #//libraries.
+  const slug=!route&&part?'overview':route;
   const page=pageFor(slug);
   const guide=guides.find(g=>g.slug===slug);
   const type=slug==='api' && api.find(t=>t.name===part);
-  document.title=(type?.name||guide?.title||page?.title||'Page unavailable')+' · AERIS Docs';
+  document.title=slug?(type?.name||guide?.title||page?.title||'Page unavailable')+' · AERIS Docs':'AERIS · '+meaning;
+  document.body.classList.toggle('landing',!slug);
   document.body.classList.toggle('editing',slug==='starter');
   const area=['api','commands'].includes(slug)?'reference':slug==='starter'?'builder':slug==='examples'?'examples':slug==='downloads'?'downloads':'guides';
   document.querySelectorAll('#nav a,[data-area]').forEach(a=>{
-    if(a.dataset.area?a.dataset.area===area:a.hash==='#/'+slug) a.setAttribute('aria-current','page');
+    if(a.dataset.area?slug&&a.dataset.area===area:a.hash==='#/'+slug) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
   const active=$('#nav [aria-current]');
@@ -260,8 +265,9 @@ function render(){
         figures.forEach((f,j)=>f.hidden=i!==j);
       });
     }
-  }else if(!slug){
-    main.innerHTML=home();
+  }else if(!slug)showLanding(main,release);
+  else if(slug==='overview'){
+    main.innerHTML=overview();
     selectPackage('ConsoleKit');
     main.querySelectorAll('[data-package]').forEach(b=>b.onclick=()=>selectPackage(b.dataset.package));
   }else if(slug==='examples') showExamples({part,release,intro,footer});
@@ -270,7 +276,7 @@ function render(){
   else if(slug==='commands') ref.catalog();
   else if(type) ref.apiDetail(type);
   else if(slug==='api'&&!part) ref.apiIndex();
-  else main.innerHTML='<h1>Page unavailable</h1><a href="#/">Back to the overview</a>';
+  else main.innerHTML='<h1>Page unavailable</h1><a href="#/overview">Back to the overview</a>';
   main.focus({preventScroll:true});
   const id=type&&member?'member-'+member:part;
   const target=id && document.getElementById(id);

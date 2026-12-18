@@ -1,7 +1,7 @@
 export const recipes = {
   'ConsoleDisplay.Numbered': {
     code: 'app.Display.Numbered = true;\napp.Display.ShowIcons = false;\napp.Display.ShowDescriptions = false;',
-    note: 'Use a numbered menu. Enter the entire number and press Enter, or use 0 to go back. A custom RenderMenu takes priority.'
+    note: 'Type the displayed number to open it. Use n and p to turn pages, b to go back and q to quit. A custom RenderMenu takes priority.'
   },
   'ConsoleDisplay.Prompt': {
     code: 'app.Display.Numbered = true;\napp.Display.Prompt = "Pick a tool";',
@@ -283,7 +283,7 @@ int weeks = int.Parse(answers["weeks"], System.Globalization.CultureInfo.Invaria
     note: 'Import `Aeris.ConsoleKit`. Both overloads return a string that can be reused in your own console output.'
   },
   'ConsoleDisplay.TitleStyle': {
-    code: 'app.Display.TitleStyle = TitleStyle.Outline;',
+    code: 'app.Display.Numbered = false;\napp.Display.TitleStyle = TitleStyle.Outline;',
     note: 'Use this on a ConsoleApp with automatic lettering. A custom banner takes precedence.'
   },
   'ConsoleDisplay.MaxWidth': {
@@ -295,7 +295,7 @@ int weeks = int.Parse(answers["weeks"], System.Globalization.CultureInfo.Invaria
     note: 'Use these settings on `app` to fit more entries in the built-in terminal layout.'
   },
   'ConsoleDisplay.AnimationMilliseconds': {
-    code: 'app.Display.Animate = true;\napp.Display.AnimationMilliseconds = 240;',
+    code: 'app.Display.Numbered = false;\napp.Display.Animate = true;\napp.Display.AnimationMilliseconds = 240;',
     note: 'Configure the opening animation on `app`. Reduced-motion settings and `--no-animation` still take precedence.'
   },
   'ConsoleDisplay.RenderMenu': {
@@ -308,7 +308,7 @@ int weeks = int.Parse(answers["weeks"], System.Globalization.CultureInfo.Invaria
         frame.Line($"{(active ? ">" : " ")} {number}  {row.Name}", bold: active);
     if (footer == 1) frame.Line(frame.Help, frame.Theme.Muted);
 };`,
-    note: 'Set this on `app` before launch. The host manages keys and resizing. Plain mode keeps its numbered menu.'
+    note: 'This opts into arrow navigation and custom rendering. The host manages keys and resizing. Plain mode keeps its numbered menu.'
   },
   'ConsoleFrame.Line': {
     code: 'frame.Line(frame.Path, frame.Theme.Accent, bold: true);\nif (frame.Notice is { } message) frame.Line(message, frame.Theme.Warning);',

@@ -30,7 +30,7 @@ export default [{
       cs('Offer two themes',`app.Themes.Clear();
 app.Themes.Add(ConsoleTheme.Paper);
 app.Themes.Add(ConsoleTheme.Ink);`),
-      'Press T in a CLI menu, use the arrows to preview, then Enter to save or Esc to cancel. Use `--theme Ink` to try a theme for one run. An unavailable name returns usage error 2.'
+      'Type `t` in a numbered menu and choose a theme by number. Use `b` to leave the list unchanged. In Classic, press T, preview with the arrow keys, then Enter to save or Esc to cancel. Use `--theme Ink` to try a theme for one run. An unavailable name returns usage error 2.'
     ]},
     {title:'Colors',blocks:[
       'Expand Colors in the builder and click a swatch or type a value such as `#4168B2`. In the Windows app, choose Appearance → Edit colors, enter the hex codes and select Apply colors. Reset colors restores the current project palette. The app checks text and accent contrast before saving.',
@@ -97,14 +97,14 @@ return app.RunDesktop(window);`),
       'For a [dual-mode project](#/desktop), keep `return await app.RunWithDesktopAsync(args, window);` as the final line. Use `DesktopOptions.StartTool` to open a particular command. Use `DesktopOptions.Theme` to override the saved palette on launch.'
     ]},
     {title:'Terminal menus',blocks:[
-      'Choose Numbered for a small menu with a framed title. Type a number and press Enter. Use 0 to go back or exit. Select Classic for a large title and arrow navigation with number shortcuts. Both styles support / for search, F for favorites, T for themes and Esc to go back.',
+      'Numbered opens an item as soon as you type its displayed digits. A short window splits a long menu into pages. Use `n` for next, `p` for previous, `b` for the parent menu and `q` to quit. Open [menu commands](#/console/navigate-and-review-results) for search, favorites and multi-digit choices.',
       {label:'Numbered menu · example',lang:'text',code:`╭────────────╮
 │  Notebook  │
 ╰────────────╯
 
 [1] Count words
 [2] Format JSON
-[0] Exit
+[Q] Quit
 
 Choose >`},
       cs('Before RunAsync or RunWithDesktopAsync',`app.Themes.Remove(ConsoleTheme.Ink);
@@ -117,7 +117,7 @@ app.Display.ShowDescriptions = false;
 app.Display.ShowPreview = false;`),
       {table:[
         ['Setting','What changes'],
-        ['`ConsoleDisplay.Numbered`','The builder starts with Numbered. The library keeps Classic as its default. Override for one run with `--numbered` or `--classic`.'],
+        ['`ConsoleDisplay.Numbered`','New apps start in Numbered. Set this to false for Classic with arrow navigation. Override for one run with `--numbered` or `--classic`.'],
         ['`ConsoleDisplay.Prompt` and `ConsoleDisplay.ShowFrame`','Change the text before > and the title frame. An empty prompt leaves only the marker.'],
         ['`ConsoleDisplay.TitleStyle`','Classic supports Extruded, Outline, Ascii, Block and Compact. Numbered uses one line and Ascii gives it straight borders. [Compare title styles](#/console/give-your-app-a-title).'],
         ['`app.Banner`','A custom title overrides generated lettering. Use one line for Numbered. Classic also accepts multiline art.'],

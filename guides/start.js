@@ -28,8 +28,8 @@ export default [
       ]},
       {title:"Run and check it",blocks:[
         {label:"Terminal",lang:"shell",code:"dotnet run\ndotnet run -- --list\ndotnet run -- run hello"},
-        "In the interactive menu, press Enter to open Greeting. Type Ada and press Enter. The result should read `Hello, Ada!` Press Enter to return, then Esc to quit. In the second and third commands, `--` sends the remaining arguments to your program.",
-        {table:[["Try","Result"],["/ followed by welcome","Find the command by an alias."],["F on a tool","Add it to Favorites for this session."],["T then ↑ or ↓","Preview another theme. Enter applies it."],["--plain","Use a numbered prompt in a basic terminal."]]}
+        "In the interactive menu, type `1`. Greeting opens immediately. At the name prompt, type Ada and press Enter. You should see `Hello, Ada!` Type `b` to return to the menu and `q` to quit. In the other two commands, `--` sends the remaining arguments to your program.",
+        {table:[["Try","Result"],["`/welcome` then Enter","Find Greeting by its alias. Type `1` to run it."],["`f` then `1`","Add Greeting to Favorites for this session."],["`t` then a number","Choose the corresponding theme."],["`?`","Show the [menu commands](#/console/navigate-and-review-results)."],["`--plain`","Use a line-based menu in a basic terminal."]]}
       ]},
       {title:"Add a desktop window",blocks:[
         "For Windows, follow [Desktop setup](#/desktop) to enable WPF and reference Aeris.Desktop. Then import `Aeris.Desktop` and replace the final line of Program.cs. Leave the tool registration unchanged.",

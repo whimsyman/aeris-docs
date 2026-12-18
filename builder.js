@@ -67,10 +67,10 @@ function appearance(p){
     ${cli?section('terminal','Terminal','Menu, prompt and font',`
       <div class="settings">${select('mode','Menu style',modes,p.mode)}${input('prompt','Numbered prompt',p.prompt,25)}
         ${select('title','Title style',titles,p.title)}${number('terminalWidth','Maximum columns',p.terminalWidth,24,240)}</div>
-      <p class="small">Numbered uses one line with an optional frame. Choose Ascii for straight borders. Classic uses the full title style.</p>
+      <p class="small">Numbered opens each choice as you type its digits. Ascii gives the frame straight borders. Classic uses arrow keys and the full title style. <a href="#/console/navigate-and-review-results">Menu commands →</a></p>
       <div class="checks">${check('frame','Numbered frame',p.frame)}${check('hints','Hints and previews',p.hints)}
       ${check('cliIcons','Tool icons',p.cliIcons)}${check('cliDescriptions','Descriptions',p.cliDescriptions)}
-      ${check('compact','Compact classic menu',p.compact)}</div>
+      ${check('compact','Compact menu spacing',p.compact)}</div>
       <div class="settings">${font('terminalFont','Terminal font',monospace)}${dim('terminalSize')}${dim('animation')}</div>
       <p class="small">The terminal controls its font. Copy the font setting from <code>terminal-font.json</code> into your Windows Terminal profile. <a href="#/appearance/terminal-font">Font instructions →</a></p>`,true):''}
     <div class="builder-next"><a href="#/appearance">Appearance guide</a><a href="#/starter/source" class="action">Inspect source ${icon('arrow')}</a></div>`;

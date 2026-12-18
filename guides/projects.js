@@ -280,7 +280,7 @@ dotnet run --project Cue.Cli -c Release --no-build -- --list
 dotnet run --project Cue.Cli -c Release --no-build -- run session.end`),
           'Enter `25:00` to check the clock validation, then `23:45` and `30`. You should see `Ends at 00:15 next day`. Now open the same command on Windows and submit those last two values in the form.',
           terminal('Cue root on Windows', 'dotnet run --project Cue.Gui -c Release --no-build -- run session.end'),
-          'To check persistence, open the ordinary CLI menu with `dotnet run --project Cue.Cli`. Highlight Name badge, press F to star it, then quit. Start `dotnet run --project Cue.Gui` and check Favorites. Close the first app before changing settings in the second so both read the latest saved file.'
+          'To check persistence, open the CLI menu with `dotnet run --project Cue.Cli`. Type `f` then `2` to star Name badge, then `q` to quit. Start `dotnet run --project Cue.Gui` and check Favorites. Close the first app before changing settings in the second so both read the latest saved file.'
         ]
       },
       {

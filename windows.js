@@ -8,10 +8,10 @@ const terminal=()=>`<svg viewBox="0 0 432 234" aria-hidden="true" class="window 
   <rect x="21" y="49" width="183" height="32" rx="5" fill="none" stroke="#be85ff" stroke-width="1.5"/>
   <g font-size="14">
     <text x="36" y="70" font-weight="600">Personal toolkit</text>
-    <rect x="54" y="99" width="91" height="18" fill="#30203f"/>
-    ${['Text & JSON','Generators','Conversions','Exit'].map((name,i)=>`<g transform="translate(0 ${112+i*21})">
-      <text x="21" fill="#be85ff">[${(i+1)%4}]</text><text x="57" font-weight="500">${esc(name)}</text>
+    ${['Text & JSON','Generators','Conversions'].map((name,i)=>`<g transform="translate(0 ${110+i*21})">
+      <text x="21" fill="#be85ff">[${i+1}]</text><text x="57" font-weight="500">${esc(name)}</text>
     </g>`).join('')}
+    <text x="21" y="182" fill="#aaa7b2" font-size="13" xml:space="preserve">[N] Next   [Q] Quit   Page 1/2</text>
     <text x="21" y="211" fill="#be85ff">Choose &gt;</text><path stroke="white" d="M99 198v16"/>
   </g></svg>`;
 

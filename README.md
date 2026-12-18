@@ -4,6 +4,8 @@ The guides, searchable public API, and verified .NET package feed live at [aeris
 
 ## Pick a walkthrough
 
+In the [numbered terminal menu](https://aeris.justloofy.dev/#/console/navigate-and-review-results), type the displayed digits to open an item. Use `n` and `p` for pages, `b` to return to the parent menu and `q` to quit.
+
 The [appearance guide](https://aeris.justloofy.dev/#/appearance) collects the Windows and CLI options in one place. [Edit appearance](https://aeris.justloofy.dev/#/starter/appearance) to try the settings on a project.
 
 | Guide | What you build | Download |

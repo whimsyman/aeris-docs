@@ -180,7 +180,7 @@ export const printDeskProject = {
     </packageSource>
   </packageSourceMapping>
 </configuration>`,
-  'Program.cs': withLayout,
+  'Program.cs': main,
   'PrintTools.cs': commands,
   'DeskLayout.cs': layout,
   'check.ps1': checks
@@ -225,7 +225,7 @@ export default [
         title: 'Try a small order',
         blocks: [
           { label: 'Terminal', lang: 'shell', code: 'dotnet build\ndotnet run --no-build' },
-          'Open Paper with Enter. Select Sheet count and try the first row below. After a tool finishes, press Enter to return to the menu. Use Esc to leave the group. To jump straight to Numbered labels, press `/`, type `serial` and press Enter.',
+          'Type `1` to open Paper, then `1` again to run Sheet count. Try the first row below. When the result appears, type `b` to return to Paper and `b` again to return to Home. To find Numbered labels, type `/serial`, press Enter and type `1` to run the match.',
           { table: [
             ['Command', 'Answers in order', 'Expected result'],
             ['paper.sheets', '5 pages, 3 copies, Double-sided', 'Sheets needed: 9'],
@@ -234,7 +234,7 @@ export default [
             ['labels.batch', 'kit, then 3', 'KIT-001, KIT-002 and KIT-003 on separate lines'],
             ['labels.list', 'Oak St, oak st, Pine St, then a single dot, each on its own line', 'Oak St and Pine St on separate lines']
           ] },
-          'Try `0` for the page count. PrintDesk asks again. Try `kit!` for the prefix, then enter `kit`. The tool keeps working after a corrected answer. Press Esc at Home to quit.'
+          'Try `0` for the page count. PrintDesk asks again. Try `kit!` for the prefix, then enter `kit`. The tool keeps working after a corrected answer. Type `q` at a menu to quit.'
         ]
       },
       {
@@ -347,7 +347,7 @@ $LASTEXITCODE`
         title: 'Decide how much to customize',
         blocks: [
           'Use the built-in [console design options](#/console) for banners, spacing and palette changes. Reach for `RenderMenu` when you want to decide which rows survive a resize or where the command ID appears.',
-          'This example builds on [PrintDesk](#/cli). Keep `PrintTools.cs` unchanged and add a third file, `DeskLayout.cs`. The renderer uses the same menu data for groups, search, favorites and theme selection.',
+          'The default [numbered menu](#/console/navigate-and-review-results) already fits the terminal and uses typed commands. This optional example builds an arrow-driven menu with `RenderMenu`. Keep `PrintTools.cs` from [PrintDesk](#/cli) and add `DeskLayout.cs`. The downloadable project already includes this file. Activate it in `Program.cs` as shown below.',
           { table: [
             ['Available space', 'Layout decision'],
             ['Below 16 columns or 3 rows', 'Keep just the active name or the empty-state message.'],

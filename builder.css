@@ -98,7 +98,7 @@
 .fake-row em{flex:1.25;font-style:normal;color:var(--faint);font-size:12px}
 .fake-row b{font-weight:500;min-width:15px}
 .dense .fake-row{padding-block:3px}
-.mock button:hover,.mock button.chosen{background:var(--selected);color:var(--a)}
+.mock :is(.gui-box,.console-box) button:hover,.mock button.chosen{background:var(--selected);color:var(--a)}
 .gui-box{display:grid;grid-template-columns:minmax(100px,27%) minmax(0,1fr);min-height:300px}
 .gui-box aside{background:color-mix(in srgb,var(--base),var(--fg) 4%);padding:10px 6px;height:100%;max-height:max(300px,41vh);overflow:auto;scrollbar-width:thin}
 .gui-box aside button{width:100%;text-align:left;padding:6px 9px;border-radius:4px;font:13px/1.5 var(--sans);display:block}
@@ -138,21 +138,25 @@
 .color-grid input::-webkit-color-swatch{border-radius:5px;border-color:#8080804a}
 .edit .color-grid input[data-hex]{border:0;padding:0 2px;margin:0;height:28px;min-width:0;font:14px var(--mono)}
 .color-grid input[aria-invalid=true],.edit #contrast{color:var(--accent)}
-.numbered-box{padding:18px;line-height:1.45;overflow-wrap:anywhere}
+.numbered-box{position:relative;padding:18px;line-height:1.45;overflow-wrap:anywhere}
+.numbered-box .page-space{position:absolute;visibility:hidden;inset:0 0 auto;height:min(34vh,338px)}
 .numbered-box>strong{display:inline-block;color:var(--fg);font-size:14px;font-weight:600}
 .numbered-box .framed{padding:6px 14px;border:1.5px solid var(--a);border-radius:6px}
 .numbered-box .framed.ascii{border-style:dashed;border-radius:0}
-.numbered-box .mock-list{margin:10px 0}
-.numbered-box .fake-row{padding:3px 0;gap:9px}
-.numbered-box.dense .fake-row{padding:0}
-.numbered-box.dense .mock-list{margin:0}
-.numbered-box .fake-row.chosen{background:transparent;color:var(--fg)}
-.numbered-box .fake-row.chosen span{flex:0 1 auto;background:var(--selected);padding-inline:2px}
-.numbered-box .fake-row.chosen em{margin-left:auto;flex:0 1 53%}
-.numbered-box .fake-row[disabled]{opacity:1;cursor:default}
+.numbered-box .mock-list{max-height:none;overflow:visible;padding:0;margin:16px 0}
+.numbered-box .fake-row{padding:0;gap:9px;height:var(--row)}
+.numbered-box .fake-row span{font-weight:400}
+.numbered-box.dense .mock-list{margin:7px 0}
 .numbered-box .fake-row small,.mock-prompt{font-size:13px;font-weight:600;color:var(--a)}
-.numbered-box .keys{color:var(--faint);font-size:12px;margin-bottom:4px}
-.mock-prompt span{color:var(--fg)}
+.numbered-box .keys{display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px;color:var(--faint);font-size:12px;margin-bottom:6px}
+.numbered-box .keys button{line-height:1.8}
+.numbered-box .keys button:hover,.numbered-box .fake-row:hover span,.numbered-box .restart{color:var(--a);text-decoration:underline}
+.mock-prompt{display:flex;align-items:center;gap:7px;cursor:text}
+.mock-prompt span{max-width:68%}
+.mock-prompt input{background:none;min-width:0;flex:1;border:0;outline:none;padding:3px 0;color:var(--fg);caret-color:var(--fg)}
+.mock-prompt input:not(:focus){border-left:1px solid var(--faint)}
+.mock-prompt input:focus{box-shadow:0 1px 0 var(--hair)}
+@media(max-width:670px){.numbered-box{padding:13px}.numbered-box .keys{gap:4px 12px}.numbered-box .keys button{min-height:26px}}
 .desktop-window .mock-title svg{color:var(--a)}
 .mock .fake-row,.gui-box aside button,.mock-title{font-family:inherit}
 .gui-box .List.tight .fake-row{padding-block:4px}

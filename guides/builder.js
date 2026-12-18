@@ -22,7 +22,8 @@ export default [{
     ]},
     {title:'Style the menus',blocks:[
       'In [Appearance](#/starter/appearance), try Paper and List for a light desktop. Use Grid for a small group of visual actions. Maximum grid columns limits how many tiles fit in one row. The window adapts to available width and screen size.',
-      'For a short menu, leave Numbered selected. For large generated letters, select Classic and choose Outline or Extruded. Compact rows and small terminals can trigger a smaller title. See [all appearance controls](#/appearance) for fonts, window icons, colors, frame and spacing.',
+      'Try the numbered menu in the preview. Click the prompt and type a displayed number. Use `n` and `p` to change pages, `b` to return to the parent menu and `q` to close the preview. Commands show their details without running. See [menu navigation](#/console/navigate-and-review-results).',
+      'For large generated letters, select Classic and choose Outline or Extruded. Compact rows and small terminals can trigger a smaller title. See [all appearance controls](#/appearance) for fonts, window icons, colors, frame and spacing.',
       'Save appearance and favorites stores the user’s choices under their local application data directory. A saved theme can override the initial palette on the next run. If two projects should keep separate preferences, give them distinct names.'
     ]},
     {title:'Read and run the generated files',blocks:[
