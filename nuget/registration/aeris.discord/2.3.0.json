@@ -1,0 +1,43 @@
+{
+  "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.discord/2.3.0.json",
+  "@type": "Package",
+  "catalogEntry": {
+    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.discord/2.3.0.json#entry",
+    "@type": "PackageDetails",
+    "id": "Aeris.Discord",
+    "version": "2.3.0",
+    "authors": "Aeris",
+    "description": "Build Discord links, read snowflake timestamps and send a single webhook message or embed.",
+    "listed": true,
+    "projectUrl": "https://aeris.justloofy.dev/",
+    "published": "2026-12-18T03:50:47.257Z",
+    "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.discord/2.3.0/aeris.discord.2.3.0.nupkg",
+    "dependencyGroups": [
+      {
+        "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.discord/2.3.0.json#net10.0",
+        "@type": "PackageDependencyGroup",
+        "targetFramework": "net10.0",
+        "dependencies": [
+          {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.discord/2.3.0.json#Aeris.Core",
+            "@type": "PackageDependency",
+            "id": "Aeris.Core",
+            "range": "[2.3.0, )",
+            "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+          },
+          {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.discord/2.3.0.json#Aeris.Utilities",
+            "@type": "PackageDependency",
+            "id": "Aeris.Utilities",
+            "range": "[2.3.0, )",
+            "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.utilities/index.json"
+          }
+        ]
+      }
+    ]
+  },
+  "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.discord/2.3.0/aeris.discord.2.3.0.nupkg",
+  "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.discord/index.json",
+  "listed": true,
+  "published": "2026-12-18T03:50:47.257Z"
+}

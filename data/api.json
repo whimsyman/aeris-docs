@@ -1113,6 +1113,24 @@
         "parameters": []
       },
       {
+        "name": "Numbered",
+        "signature": "bool Numbered { get; set; }",
+        "summary": "Use a one-line title, numbered choices and a prompt. Type a number and press Enter. A custom RenderMenu takes precedence.",
+        "parameters": []
+      },
+      {
+        "name": "Prompt",
+        "signature": "string Prompt { get; set; }",
+        "summary": "Text before the input marker in numbered menus. Use an empty string for just the marker.",
+        "parameters": []
+      },
+      {
+        "name": "ShowFrame",
+        "signature": "bool ShowFrame { get; set; }",
+        "summary": "Frame the numbered menu title when space permits. TitleStyle.Ascii uses plain ASCII borders.",
+        "parameters": []
+      },
+      {
         "name": "Animate",
         "signature": "bool Animate { get; set; }",
         "summary": "Allow a brief title animation at launch. Reduced motion settings take precedence.",
@@ -1133,7 +1151,7 @@
       {
         "name": "ShowPreview",
         "signature": "bool ShowPreview { get; set; }",
-        "summary": "Show context for the highlighted entry above the shortcut bar.",
+        "summary": "Show context for the highlighted entry. In numbered menus, show a short keyboard hint above the prompt.",
         "parameters": []
       },
       {
@@ -1467,6 +1485,12 @@
         "parameters": []
       },
       {
+        "name": "Ink",
+        "signature": "static ConsoleTheme Ink { get; }",
+        "summary": "Violet highlights and crisp white text on near black.",
+        "parameters": []
+      },
+      {
         "name": "Presets",
         "signature": "static IReadOnlyList<ConsoleTheme> Presets { get; }",
         "summary": "All included themes, in menu order.",
@@ -1597,6 +1621,62 @@
   },
   {
     "library": "Aeris.Desktop",
+    "name": "DesktopMark",
+    "kind": "enum",
+    "summary": "Vector symbols for the sidebar and window. Each follows the active theme.",
+    "members": [
+      {
+        "name": "Aeris",
+        "signature": "Aeris = 0",
+        "summary": "The AERIS logo.",
+        "parameters": []
+      },
+      {
+        "name": "Library",
+        "signature": "Library = 1",
+        "summary": "Three books.",
+        "parameters": []
+      },
+      {
+        "name": "Star",
+        "signature": "Star = 2",
+        "summary": "An outlined star.",
+        "parameters": []
+      },
+      {
+        "name": "Folder",
+        "signature": "Folder = 3",
+        "summary": "A folder.",
+        "parameters": []
+      },
+      {
+        "name": "Grid",
+        "signature": "Grid = 4",
+        "summary": "Four tiles.",
+        "parameters": []
+      },
+      {
+        "name": "Tools",
+        "signature": "Tools = 5",
+        "summary": "A wrench.",
+        "parameters": []
+      },
+      {
+        "name": "Code",
+        "signature": "Code = 6",
+        "summary": "A pair of braces.",
+        "parameters": []
+      },
+      {
+        "name": "Calendar",
+        "signature": "Calendar = 7",
+        "summary": "A calendar.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Desktop",
     "name": "DesktopOptions",
     "kind": "class",
     "summary": "Customize the Windows shell. All options are optional.",
@@ -1605,6 +1685,24 @@
         "name": "DesktopOptions",
         "signature": "DesktopOptions()",
         "summary": "Starts with the default desktop layout and appearance.",
+        "parameters": []
+      },
+      {
+        "name": "Mark",
+        "signature": "DesktopMark Mark { get; set; }",
+        "summary": "Window and sidebar symbol. A supplied WindowIcon takes priority.",
+        "parameters": []
+      },
+      {
+        "name": "Compact",
+        "signature": "bool Compact { get; set; }",
+        "summary": "Reduce vertical spacing in library rows.",
+        "parameters": []
+      },
+      {
+        "name": "ShowDetails",
+        "signature": "bool ShowDetails { get; set; }",
+        "summary": "Include sidebar counts, collection labels and row arrows.",
         "parameters": []
       },
       {

@@ -1,0 +1,132 @@
+{
+  "version": "2.3.0",
+  "packages": [
+    {
+      "id": "Aeris.Core",
+      "description": "Composable tool menus, commands, prompts and modules for .NET applications.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.core/2.3.0/aeris.core.2.3.0.nupkg",
+      "sha256": "3f5d28ab377e308cbc7a37bb067f85077747121026067e0d6678ca4dca854487",
+      "bytes": 18672,
+      "dependencies": []
+    },
+    {
+      "id": "Aeris.ConsoleKit",
+      "description": "Interactive console host, themes and menu navigation for Aeris tools.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.consolekit/2.3.0/aeris.consolekit.2.3.0.nupkg",
+      "sha256": "e46de2bdec74176d1295fe4834b1aa718aa0eab51e9fce14b1d27d85196ae984",
+      "bytes": 43941,
+      "dependencies": [
+        "Aeris.Core"
+      ]
+    },
+    {
+      "id": "Aeris.Desktop",
+      "description": "Native Windows desktop shell for Aeris tools, with responsive layouts, themes and custom views.",
+      "tfm": "net10.0-windows7.0",
+      "path": "nuget/flat/aeris.desktop/2.3.0/aeris.desktop.2.3.0.nupkg",
+      "sha256": "d8171255c01066bb332d40f37c1b3c88a1c910185fd28ad402fcd848c5ca9cc8",
+      "bytes": 47659,
+      "dependencies": [
+        "Aeris.ConsoleKit"
+      ]
+    },
+    {
+      "id": "Aeris.Workbench",
+      "description": "Reusable text pipelines, table converters, color helpers and offline Aeris tools.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.workbench/2.3.0/aeris.workbench.2.3.0.nupkg",
+      "sha256": "c4db186eebccc8fdebfddc5c11ed3250772fceeb218aa298e06d88f1880f00a7",
+      "bytes": 22358,
+      "dependencies": [
+        "Aeris.Core"
+      ]
+    },
+    {
+      "id": "Aeris.Conversions",
+      "description": "Offline unit and signed integer conversions with a shared Aeris menu module.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.conversions/2.3.0/aeris.conversions.2.3.0.nupkg",
+      "sha256": "5b5926403d688ef86b3a11577722ecc46a2bdf77fe1396ad0c07720d0e0e1bdc",
+      "bytes": 22321,
+      "dependencies": [
+        "Aeris.Core"
+      ]
+    },
+    {
+      "id": "Aeris.Utilities",
+      "description": "File checksums, Unicode text statistics, JSON formatting and Unix time conversion for .NET tools.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.utilities/2.3.0/aeris.utilities.2.3.0.nupkg",
+      "sha256": "f306a03a90ada82996705e917f2ca1408cdf3a1b5e5662e955a92a33e38e0acb",
+      "bytes": 14572,
+      "dependencies": [
+        "Aeris.Core"
+      ]
+    },
+    {
+      "id": "Aeris.Discord",
+      "description": "Build Discord links, read snowflake timestamps and send a single webhook message or embed.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.discord/2.3.0/aeris.discord.2.3.0.nupkg",
+      "sha256": "12ab2db6b262ec15c82e06dc33d35f84299f83239e3d294ea8faac9718d1b8ea",
+      "bytes": 20544,
+      "dependencies": [
+        "Aeris.Core",
+        "Aeris.Utilities"
+      ]
+    },
+    {
+      "id": "Aeris.Data",
+      "description": "Explore CSV tables, summarize decimal values and query nested JSON locally in .NET tools.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.data/2.3.0/aeris.data.2.3.0.nupkg",
+      "sha256": "d0434a7b04afadf89c69c3ed772d3100d22343ad645209c3b8f13743864c2038",
+      "bytes": 17928,
+      "dependencies": [
+        "Aeris.Core"
+      ]
+    },
+    {
+      "id": "Aeris.Files",
+      "description": "Read-only file inspection, streaming text statistics, literal search and file comparisons for .NET and Aeris.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.files/2.3.0/aeris.files.2.3.0.nupkg",
+      "sha256": "f05b66b3ad24b7c9eed784a3c0e2b04b33a415e3577cdcd387aae846a73f3c34",
+      "bytes": 21132,
+      "dependencies": [
+        "Aeris.Core"
+      ]
+    },
+    {
+      "id": "Aeris.Planning",
+      "description": "Offline calendars, workday calculations, scheduling and time zone conversion for .NET tools.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.planning/2.3.0/aeris.planning.2.3.0.nupkg",
+      "sha256": "c4a314a49fffd7eedd0786c736fd4459af4c357afeb9bb810986603b0f59481c",
+      "bytes": 11810,
+      "dependencies": [
+        "Aeris.Core",
+        "Aeris.Utilities"
+      ]
+    },
+    {
+      "id": "Aeris.Telegram",
+      "description": "Build Telegram links, escape MarkdownV2 text and preview a single bot notification before sending.",
+      "tfm": "net10.0",
+      "path": "nuget/flat/aeris.telegram/2.3.0/aeris.telegram.2.3.0.nupkg",
+      "sha256": "4994a76c2ac00af05636d30ab400c4347e25f94914191f54a35e2e81623a9ef1",
+      "bytes": 14622,
+      "dependencies": [
+        "Aeris.Core"
+      ]
+    }
+  ],
+  "date": "2026-12-18",
+  "zip": "downloads/2.3.0/Aeris-2.3.0.zip",
+  "starter": "downloads/2.3.0/Orbit-2.3.0.zip",
+  "starterSha256": "8f05f8de1118cd3a9155f82c2d6064ac66836bd9144180375135ffd4d584a5cf",
+  "sha256": "a9a1a3754a98718200f5e8fb911e8ed377f7fd3f9e62b93cd8c6613ad4339c55",
+  "bytes": 252930
+}
