@@ -10,8 +10,8 @@
       "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/index.json#page",
       "@type": "catalog:CatalogPage",
       "lower": "2.2.0",
-      "upper": "2.2.0",
-      "count": 1,
+      "upper": "2.2.1",
+      "count": 2,
       "items": [
         {
           "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/2.2.0.json",
@@ -45,6 +45,40 @@
             ]
           },
           "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.telegram/2.2.0/aeris.telegram.2.2.0.nupkg",
+          "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/index.json"
+        },
+        {
+          "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/2.2.1.json",
+          "@type": "Package",
+          "catalogEntry": {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/2.2.1.json#entry",
+            "@type": "PackageDetails",
+            "id": "Aeris.Telegram",
+            "version": "2.2.1",
+            "authors": "Aeris",
+            "description": "Build Telegram links, escape MarkdownV2 text and preview a single bot notification before sending.",
+            "listed": true,
+            "projectUrl": "https://aeris.justloofy.dev/",
+            "published": "2026-12-18T00:57:31.280Z",
+            "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.telegram/2.2.1/aeris.telegram.2.2.1.nupkg",
+            "dependencyGroups": [
+              {
+                "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/2.2.1.json#net10.0",
+                "@type": "PackageDependencyGroup",
+                "targetFramework": "net10.0",
+                "dependencies": [
+                  {
+                    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/2.2.1.json#Aeris.Core",
+                    "@type": "PackageDependency",
+                    "id": "Aeris.Core",
+                    "range": "[2.2.1, )",
+                    "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+                  }
+                ]
+              }
+            ]
+          },
+          "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.telegram/2.2.1/aeris.telegram.2.2.1.nupkg",
           "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.telegram/index.json"
         }
       ]

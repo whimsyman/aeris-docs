@@ -1,0 +1,36 @@
+{
+  "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.2.1.json",
+  "@type": "Package",
+  "catalogEntry": {
+    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.2.1.json#entry",
+    "@type": "PackageDetails",
+    "id": "Aeris.Files",
+    "version": "2.2.1",
+    "authors": "Aeris",
+    "description": "Read-only file inspection, streaming text statistics, literal search and file comparisons for .NET and Aeris.",
+    "listed": true,
+    "projectUrl": "https://aeris.justloofy.dev/",
+    "published": "2026-12-18T00:57:31.273Z",
+    "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.files/2.2.1/aeris.files.2.2.1.nupkg",
+    "dependencyGroups": [
+      {
+        "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.2.1.json#net10.0",
+        "@type": "PackageDependencyGroup",
+        "targetFramework": "net10.0",
+        "dependencies": [
+          {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.files/2.2.1.json#Aeris.Core",
+            "@type": "PackageDependency",
+            "id": "Aeris.Core",
+            "range": "[2.2.1, )",
+            "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+          }
+        ]
+      }
+    ]
+  },
+  "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.files/2.2.1/aeris.files.2.2.1.nupkg",
+  "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.files/index.json",
+  "listed": true,
+  "published": "2026-12-18T00:57:31.273Z"
+}

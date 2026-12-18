@@ -1694,7 +1694,7 @@
       {
         "name": "ShowArtwork",
         "signature": "bool ShowArtwork { get; set; }",
-        "summary": "Display the header illustration.",
+        "summary": "Show the header illustration. Defaults to true only when DesktopOptions.Artwork is supplied.",
         "parameters": []
       },
       {

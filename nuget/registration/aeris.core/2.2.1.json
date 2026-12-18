@@ -1,0 +1,28 @@
+{
+  "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.core/2.2.1.json",
+  "@type": "Package",
+  "catalogEntry": {
+    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.core/2.2.1.json#entry",
+    "@type": "PackageDetails",
+    "id": "Aeris.Core",
+    "version": "2.2.1",
+    "authors": "Aeris",
+    "description": "Composable tool menus, commands, prompts and modules for .NET applications.",
+    "listed": true,
+    "projectUrl": "https://aeris.justloofy.dev/",
+    "published": "2026-12-18T00:57:30.808Z",
+    "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.core/2.2.1/aeris.core.2.2.1.nupkg",
+    "dependencyGroups": [
+      {
+        "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.core/2.2.1.json#net10.0",
+        "@type": "PackageDependencyGroup",
+        "targetFramework": "net10.0",
+        "dependencies": []
+      }
+    ]
+  },
+  "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.core/2.2.1/aeris.core.2.2.1.nupkg",
+  "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json",
+  "listed": true,
+  "published": "2026-12-18T00:57:30.808Z"
+}

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Aeris.Conversions</id>
+    <version>2.2.1</version>
+    <authors>Aeris</authors>
+    <readme>README.md</readme>
+    <projectUrl>https://aeris.justloofy.dev/</projectUrl>
+    <description>Offline unit and signed integer conversions with a shared Aeris menu module.</description>
+    <repository type="git" commit="7ff7ddd5429a4fc6cd7134c2dab08220d448e809" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="Aeris.Core" version="2.2.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>
