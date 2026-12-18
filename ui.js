@@ -90,6 +90,17 @@ export function table(head,rows,cls='') {
 }
 export function block(b) {
   if(typeof b === 'string') return `<p>${inline(b)}</p>`;
+  if(b.screens){
+    const tabs=b.screens.length<2?'':`<div class="switch" role="group" aria-label="Window preview">
+      ${b.screens.map(([,,label],i)=>`<button aria-pressed="${!i}">${esc(label)}</button>`).join('')}</div>`;
+    return `<div class="screens">${tabs}${b.screens.map(([name,alt,,w,h],i)=>{
+      const src='previews/'+esc(name)+'.png';
+      return `<figure ${i?'hidden':''}><a target="_blank" rel="noopener" href="${src}">
+        <img src="${src}" width="${w}" height="${h}" alt="${esc(alt)}"></a>
+        <figcaption>${w} × ${h} · Windows desktop · <a target="_blank" rel="noopener" href="${src}">Open full size ↗</a></figcaption>
+      </figure>`;
+    }).join('')}</div>`;
+  }
   if(b.code) return snippet(b.code,b.label,b.lang);
   if(b.tip) return `<div class="tip">${icon('info')}<div>${inline(b.tip)}</div></div>`;
   if(b.table) return table(b.table[0].map(inline),b.table.slice(1).map(r=>r.map(inline)));

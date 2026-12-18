@@ -396,7 +396,7 @@ export default [
       {
         title: 'Decide what each tool should return',
         blocks: [
-          'CopyDesk puts three publishing tasks in one searchable window. You can prepare a credit line, tidy a list of topic labels and check the opening paragraph. Each tool returns text you can copy and leaves the original draft untouched.',
+          'CopyDesk puts three publishing tasks in one searchable window. You can prepare a credit line, tidy a list of topic labels and check the opening paragraph. Each tool returns text you can copy and leaves the original draft untouched. See the [desktop gallery](#/gallery) for the menu and an example form.',
           { table: [
             ['Collection', 'Tool', 'Example result'],
             ['Writing', 'Build a byline', 'Words by Maya Chen · Science'],
@@ -459,6 +459,59 @@ export default [
     ]
   },
   {
+    slug: 'gallery',
+    title: 'Desktop gallery',
+    summary: 'Compare the native Windows menus, then apply the same settings to your own toolkit.',
+    sections: [
+      {
+        title: 'Browse a large collection',
+        blocks: [
+          { screens: [
+            ['library', 'Paper theme with 86 tools, a collection sidebar, and one row per command', 'Paper', 1150, 780],
+            ['forge', 'The same list in the dark Forge theme', 'Forge', 1150, 780],
+            ['compact', 'Compact Paper window with an icon sidebar and wrapped descriptions', 'Narrow', 480, 545]
+          ] },
+          'These views come from the AERIS sample app. Select a collection to narrow the list, or press Ctrl+K and type a word from the description. Press Enter to open the first match. Down moves focus from search to the results. The star pins a tool to Favorites.',
+          'To build a similar app, open the [project builder](#/starter), choose Windows GUI and select Full toolkit. The three commands that send messages need an explicit selection in [Commands](#/starter/commands). In [Appearance](#/starter/appearance), choose Paper and List. Leave icons and descriptions on, then [download the project](#/starter/source).'
+        ]
+      },
+      {
+        title: 'Set a first-run theme',
+        blocks: [
+          'In the [CopyDesk example](#/gui), replace the last two lines of `Program.cs` with the following code. Moving Paper to the first position sets a default while allowing a returning user to keep the theme they saved.',
+          source('Program.cs · after registering the tools', `app.Themes.Remove(ConsoleTheme.Paper);
+app.Themes.Insert(0, ConsoleTheme.Paper);
+
+var desktop = new DesktopOptions
+{
+    Layout = LibraryLayout.List,
+    ShowDescriptions = true,
+    ShowIcons = true,
+    ShowArtwork = false,
+    Radius = 6
+};
+return app.RunDesktop(desktop);`),
+          'Choose Forge under Appearance for the dark view. To preview a palette for one launch, set `desktop.Theme = "Forge";` before calling `RunDesktop`. Remove the assignment when you want saved choices to apply again.'
+        ]
+      },
+      {
+        title: 'Test a narrow window',
+        blocks: [
+          'Try the Narrow view above, then drag the right edge of your own app inward. With the default sidebar width of 225, the sidebar shrinks to 60 when the content area falls below 755 device-independent pixels. That breakpoint follows `SidebarWidth + 530`.',
+          'Test your longest tool name and its first sentence at that size. Keep the action in the name so it remains clear if you turn off descriptions. For a small, visual collection, [switch to a grid and supply your own icons](#/gui-layout).'
+        ]
+      },
+      {
+        title: 'Open a form',
+        blocks: [
+          { screens: [['form', 'Message link form with three fields and one highlighted Continue button in Forge', 'Message link', 1150, 780]] },
+          'This example builds a Discord link locally. Add `discord.link` from [Commands](#/starter/commands) and open Message link. Enter the server, channel and message IDs, then press Ctrl+Enter. Esc cancels the form.',
+          'To skip the menu at startup, add `StartTool = "discord.link",` inside the `DesktopOptions` initializer. The ID must be registered in your project. For your own form, start with [custom tools](#/starter/custom) or write a [ToolForm in C#](#/prompts).'
+        ]
+      }
+    ]
+  },
+  {
     slug: 'gui-layout',
     title: 'Design the tool window',
     summary: 'Give CopyDesk a readable color palette, responsive cards, its own icon and a live editor for tags.',
@@ -466,7 +519,7 @@ export default [
       {
         title: 'Choose what stays visible',
         blocks: [
-          'Start with the working [CopyDesk project](#/gui). An editor opens the same few commands repeatedly, so put the action names near the top, keep the descriptions short and leave the search box easy to reach. We will keep the built-in grid and replace just the part that benefits from immediate feedback.',
+          'Start with the working [CopyDesk project](#/gui). An editor opens the same few commands repeatedly, so put the action names near the top, keep the descriptions short and leave the search box easy to reach. Switch from the [default list](#/gallery) to a grid and add a live preview for tags.',
           { table: [
             ['Decision', 'CopyDesk setting', 'What to check'],
             ['Show up to three cards per row', '`MaxColumns = 3` and `TileWidth = 230`', 'Long titles still fit as the window narrows.'],

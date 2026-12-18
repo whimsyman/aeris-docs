@@ -119,11 +119,11 @@ return await app.RunWithDesktopAsync(args, options);`
           { table: [
             ['Setting', 'Default and behavior'],
             ['Width and Height', '1150 × 780 before adjustment to the work area'],
-            ['Layout, TileWidth and MaxColumns', 'Grid, 242 and 5. Use a tile width of at least 100 and at least one column.'],
-            ['SidebarWidth and Radius', '225 and 10. Use a sidebar width of at least 150 and a nonnegative radius.'],
+            ['Layout, TileWidth and MaxColumns', 'List, 242 and 5. Use a tile width of at least 100 and at least one column.'],
+            ['SidebarWidth and Radius', '225 and 6. Use a sidebar width of at least 150 and a nonnegative radius.'],
             ['Font and CodeFont', 'Segoe UI Variable Text and Cascadia Mono, with Segoe UI and Consolas as fallbacks'],
             ['Animate and TransitionMilliseconds', 'Enabled and 185 ms. Zero skips page transitions.'],
-            ['ShowIcons, ShowDescriptions and ShowArtwork', 'Enabled for built-in cards and header artwork'],
+            ['ShowIcons, ShowDescriptions and ShowArtwork', 'Icons and descriptions are on. Header artwork is off by default. A custom Artwork callback opts in unless you explicitly disable it.'],
             ['StartTool and Theme', 'Unset. Opens the library with the saved theme or the first palette.']
           ] },
           'Set `options.StartTool = "upper";` to start on a specific tool. A launch argument can override this choice. Motion starts enabled when both `options.Animate` and `app.Display.Animate` are true. Windows animation preferences and nonempty `NO_ANIMATION` or `AERIS_REDUCE_MOTION` variables can suppress motion.'
@@ -132,7 +132,7 @@ return await app.RunWithDesktopAsync(args, options);`
       {
         title: 'Share themes and favorites',
         blocks: [
-          'The desktop and console use the same `app.Themes` list, which starts with Forge. Insert a named palette before startup to make it the default for first-time users. For one launch, `options.Theme` overrides a saved choice and `--theme` overrides `options.Theme`.',
+          'The desktop and console use the same `app.Themes` list, which starts with Forge. The AERIS desktop sample puts Paper first for a light neutral surface with a warm accent. Insert a named palette before startup to make it the default for first-time users. For one launch, `options.Theme` overrides a saved choice and `--theme` overrides `options.Theme`.',
           {
             label: 'Program.cs · before startup',
             lang: 'csharp',

@@ -10,7 +10,7 @@ The guides, searchable public API, and verified .NET package feed live at [aeris
 | [GUI multi-tools](https://aeris.justloofy.dev/#/gui) | Writing tools with a custom WPF editor and background tasks | [CopyDesk](https://aeris.justloofy.dev/#/examples/gui) |
 | [Shared tools](https://aeris.justloofy.dev/#/shared) | One command library with separate console and desktop applications | [Cue](https://aeris.justloofy.dev/#/examples/shared) |
 
-Use the [starter builder](https://aeris.justloofy.dev/#/starter) for a small project with your choice of interface, themes and modules. The browser creates each ZIP from the files in the preview.
+Use the [project builder](https://aeris.justloofy.dev/#/starter) for a small project with your choice of interface, themes and modules. The browser creates each ZIP from the files in the preview. The [builder walkthrough](https://aeris.justloofy.dev/#/building) covers selecting commands, authoring a custom form, and restoring a draft from aeris.json. See [module composition](https://aeris.justloofy.dev/#/composition) for mixing commands and [connecting a service](https://aeris.justloofy.dev/#/services) for an HTTP example.
 
 ## Start a project
 

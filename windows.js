@@ -55,11 +55,13 @@ function desktop(){
       <text x="30" y="17" fill="#767671" font-size="11.4">Search tools</text>
     </g>
     <text x="140" y="69" font-weight="650" font-size="19">All tools</text>
-    ${glyph('grid',375,54,'#b64019',.64)}${glyph('list',398,54,'#7b7974',.64)}
-    ${items.map(([key,name],i)=>`<g transform="translate(${140+(i%2)*142} ${84+Math.floor(i/2)*70})">
-      <rect width="133" height="61" fill="white" rx="6" stroke="#deddd9"/>
-      ${glyph(key,12,10,'#d14e1b',.8)}${glyph('star',108,12,'#a49e97',.54)}
-      <text x="12" y="47" font-size="12.4" font-weight="600">${name}</text></g>`).join('')}
+    <rect x="370" y="50" width="24" height="23" rx="4" fill="#f7daca"/>
+    ${glyph('list',375,54,'#b64019',.64)}${glyph('grid',398,54,'#7b7974',.64)}
+    ${items.map(([key,name],i)=>`<g transform="translate(140 ${82+i*36})">
+      <path stroke="#dfdfdc" d="M0 0h275"/>
+      ${glyph(key,4,10,'#555557',.67)}${glyph('star',236,11,'#94918f',.56)}
+      <text x="31" y="22" font-size="12.4" font-weight="550">${name}</text>
+      <path stroke="#737375" d="m263 15 3 3-3 3" fill="none"/></g>`).join('')}
   </svg>`;
 }
 

@@ -10,19 +10,29 @@ import {$,esc,icon,snippet,block,inline,initControls,toggleNav,copyText,linkSymb
 import {initSearch} from './search.js';
 import {createReference} from './reference.js';
 import {showcases} from './windows.js';
-import {showExamples,showStarter,initExamples,sampleKey,sampleLink,downloadButton} from './examples.js';
+import {showExamples,initExamples,sampleKey,sampleLink,downloadButton} from './examples.js';
 import titles from './titles.js';
+import {showStarter} from './builder.js';
+import building from './guides/builder.js';
+import composition from './guides/composition.js';
+import telegram from './guides/telegram.js';
+import files from './guides/files.js';
+import analysis from './guides/data.js';
+import planning from './guides/planning.js';
 
 const main = $('#main');
 const groups = [
   ['Getting started','book',[
-    ['','Overview'],['quickstart','Quickstart'],['installation','Installation'],['starter','Starter builder'],['examples','Example projects'],['downloads','Downloads']
+    ['','Overview'],['quickstart','Quickstart'],['installation','Installation'],['examples','Example projects'],['downloads','Downloads']
+  ]],
+  ['Project builder','tools',[
+    ['starter','Open builder'],['building','Build a toolkit'],['composition','Select commands'],['services','Connect an API']
   ]],
   ['CLI multi-tools','terminal',[
     ['cli','Build a CLI multi-tool'],['console','Titles and themes'],['cli-layout','Responsive menus'],['cli-scripting','Scripting and exit codes']
   ]],
   ['GUI multi-tools','desktop',[
-    ['gui','Build a GUI multi-tool'],['gui-layout','Layouts and styling'],['gui-tasks','Background tasks'],['views','Custom WPF views']
+    ['gui','Build a GUI multi-tool'],['gallery','Desktop gallery'],['gui-layout','Layouts and styling'],['gui-tasks','Background tasks'],['views','Custom WPF views']
   ]],
   ['CLI and GUI together','views',[
     ['desktop','One app, two modes'],['shared','Separate executables'],['publishing','Build and publish']
@@ -31,7 +41,10 @@ const groups = [
     ['menus','Menus and commands'],['prompts','Prompts and forms'],['execution','Execution and testing']
   ]],
   ['Libraries','package',[
-    ['discord','Discord'],['pipelines','Text pipelines'],['conversions','Unit conversions'],['utilities','Utilities']
+    ['data','Data analysis'],['files','Local files'],['planning','Planning'],['pipelines','Text pipelines'],['conversions','Unit conversions'],['utilities','Utilities']
+  ]],
+  ['Messaging','chat',[
+    ['discord','Discord'],['telegram','Telegram']
   ]],
   ['Reference','code',[['api','API reference'],['commands','Command catalog']]]
 ];
@@ -51,13 +64,25 @@ async function boot(){
   [release,api,commands]=await Promise.all(['release','api','commands'].map(data));
   linkSymbols(api);
   initExamples(release.version);
-  guides=JSON.parse(JSON.stringify([...start,...cli,...gui,...projects,...core,...terminal,...desktop,...integrations])
+  guides=JSON.parse(JSON.stringify([...start,...building,...composition,...telegram,...analysis,...files,...planning,...cli,...gui,...projects,...core,...terminal,...desktop,...integrations])
     .replaceAll('{{version}}',release.version)
     .replace(/(dotnet add package Aeris\.\w+) --source/g,'$1 --version '+release.version+' --source'));
   $('#v').textContent='v'+release.version;
-  $('#nav').innerHTML=groups.map(([heading,glyph,items])=>`<section><h2>${icon(glyph)}${esc(heading)}</h2>`+items.map(([slug,title])=>
-    `<a href="#/${slug}">${esc(title)}</a>`).join('')+'</section>').join('');
+  $('#nav').innerHTML=groups.map(([heading,glyph,items],index)=>`<section>
+    <h2><button aria-controls="pages-${index}" aria-expanded="${index<2}">${icon(glyph)}${esc(heading)}${icon('expand')}</button></h2>
+    <div id="pages-${index}" ${index<2?'':'hidden'}>`+items.map(([slug,title])=>
+    `<a href="#/${slug}">${esc(title)}</a>`).join('')+'</div></section>').join('');
+  $('#nav').onclick=e=>{
+    const b=e.target.closest('button');
+    if(b){
+      const group=document.getElementById(b.getAttribute('aria-controls'));
+      group.hidden=!group.hidden;
+      b.setAttribute('aria-expanded',String(!group.hidden));
+    }
+  };
   const entries=pages.map(p=>[p.title,'#/'+p.slug,p.section,p.glyph,guides.find(g=>g.slug===p.slug)?.summary||'']);
+  for(const [tab,label] of Object.entries({setup:'Project builder',commands:'Choose commands',custom:'Design custom tools',appearance:'Builder appearance',source:'Generated project files'}))
+    entries.push([label,'#/starter/'+tab,'Builder','tools','project builder ZIP customize']);
   for(const [title,id] of [['PrintDesk','cli'],['CopyDesk','gui'],['Cue','shared']])
     entries.push([title+' project','#/examples/'+id,'Examples','download',id+' download ZIP']);
   for(const g of guides) for(const s of g.sections)
@@ -100,7 +125,7 @@ function contents(slug,rows){
     <div class="toc-list">${jump}</div></nav>
     ${key?`<div class="resources"><strong>Example project</strong>${sampleLink(key)}${downloadButton(key)}</div>`:''}
     <div class="resources"><strong>Resources</strong>
-      <a href="#/starter">${icon('tools')}Starter builder</a>
+      <a href="#/starter">${icon('tools')}Project builder</a>
       <a href="#/commands">${icon('list')}Command catalog</a>
       <a href="https://github.com/whimsyman/aeris-docs">${icon('github')}Docs on GitHub ${icon('external')}</a>
     </div></aside>`;
@@ -110,13 +135,14 @@ function crumb(page,copy=false){
     ${copy?`<button id="copy-page" title="Copy the guide as Markdown">${icon('copy')}Copy page</button>`:''}</div>`;
 }
 function home(){
-  const rows=[['overview','Overview'],['install','Installation'],['first-tool','Your first tool'],['next','Next steps']];
+  const rows=[['overview','Overview'],['install','Installation'],['libraries','Libraries'],['first-tool','Your first tool'],['next','Next steps']];
   return `<div class="article"><article class="home">
     <header id="overview" class="hero">${crumb(pageFor(''))}
       <h1>AERIS documentation</h1>
       <p class="lead">Build a C# multi-tool for the terminal or Windows desktop. Define your commands once and use them in either interface.</p>
     </header>
     ${showcases()}
+    <div class="build-prompt"><div><h3>Build your own toolkit</h3><p>Pick from ${commands.length} commands, design forms and preview both menus.</p></div><a class="action primary" href="#/starter">Open builder ${icon('arrow')}</a></div>
     <p class="bridge">Building both? ${href('shared','Share one library between two apps')} or ${href('desktop','switch modes with --gui')}.</p>
     <section><h2 id="install">Installation</h2>
       <p>Choose a package for your .NET 10 project. Run the command in the folder that contains your <code>.csproj</code> file.</p>
@@ -126,6 +152,9 @@ function home(){
         <button aria-pressed="false" data-package="Core">${icon('package')} Core only</button>
       </div><div id="snippet"></div>
     </section>
+    <section><h2 id="libraries">Libraries</h2>
+    <p>Each module works in both interfaces. Register a whole module or ${href('composition','select a few commands')}.</p>
+    <div class="library-index">${['data','files','planning','pipelines','conversions','utilities','discord','telegram'].map(id=>`<a href="#/${id}">${esc(pageFor(id).title)}${icon('arrow')}</a>`).join('')}</div></section>
     <section><h2 id="first-tool">Your first tool</h2>
       <p>Start with a console project and <code>Aeris.ConsoleKit</code>. Replace <code>Program.cs</code> with this example. The ID <code>hello</code> lets a script launch the tool. The menu displays its name, Greeting.</p>
       ${snippet(demo,'Program.cs','csharp')}
@@ -153,6 +182,7 @@ function markdown(guide){
   function convert(b){
     if(typeof b==='string')return b;
     if(b.tip)return '> '+b.tip;
+    if(b.screens)return b.screens.map(([name,alt])=>'!['+alt+']('+new URL('previews/'+name+'.png',location.href)+')').join('\n\n');
     if(b.code)return b.label+'\n\n'+'```'+b.lang+'\n'+b.code+'\n```';
     const row=cols=>'| '+cols.map(x=>x.replaceAll('|','\\|')).join(' | ')+' |';
     const [header,...rest]=b.table;
@@ -201,12 +231,17 @@ function render(){
   const guide=guides.find(g=>g.slug===slug);
   const type=slug==='api' && api.find(t=>t.name===part);
   document.title=(type?.name||guide?.title||page?.title||'Page unavailable')+' · AERIS Docs';
-  const area=['api','commands'].includes(slug)?'reference':['examples','starter'].includes(slug)?'examples':slug==='downloads'?'downloads':'guides';
+  document.body.classList.toggle('editing',slug==='starter');
+  const area=['api','commands'].includes(slug)?'reference':slug==='starter'?'builder':slug==='examples'?'examples':slug==='downloads'?'downloads':'guides';
   document.querySelectorAll('#nav a,[data-area]').forEach(a=>{
     if(a.dataset.area?a.dataset.area===area:a.hash==='#/'+slug) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
   const active=$('#nav [aria-current]');
+  if(active){
+    active.parentElement.hidden=false;
+    active.closest('section').querySelector('button').setAttribute('aria-expanded','true');
+  }
   if(active && innerWidth>940){
     const r=active.getBoundingClientRect();
     if(r.top<82||r.bottom>innerHeight-16) $('.nav').scrollTop+=r.top-innerHeight*.48;
@@ -215,12 +250,20 @@ function render(){
     main.innerHTML=article(guide,page);
     $('#copy-page').onclick=()=>copyText(markdown(guide));
     if(slug==='console') titlePicker();
+    for(const group of main.querySelectorAll('.screens .switch')){
+      const buttons=group.querySelectorAll('button');
+      const figures=group.parentElement.querySelectorAll('figure');
+      buttons.forEach((button,i)=>button.onclick=()=>{
+        buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+        figures.forEach((f,j)=>f.hidden=i!==j);
+      });
+    }
   }else if(!slug){
     main.innerHTML=home();
     selectPackage('ConsoleKit');
     main.querySelectorAll('[data-package]').forEach(b=>b.onclick=()=>selectPackage(b.dataset.package));
   }else if(slug==='examples') showExamples({part,release,intro,footer});
-  else if(slug==='starter') showStarter({release,intro,footer});
+  else if(slug==='starter') showStarter({release,commands,part});
   else if(slug==='downloads') main.innerHTML=ref.downloads();
   else if(slug==='commands') ref.catalog();
   else if(type) ref.apiDetail(type);
@@ -229,7 +272,7 @@ function render(){
   main.focus({preventScroll:true});
   const id=type&&member?'member-'+member:part;
   const target=id && document.getElementById(id);
-  if(target && main.contains(target) && slug!=='examples'){
+  if(target && main.contains(target) && slug!=='examples'&&slug!=='starter'){
     if(target.tagName==='DETAILS') target.open=true;
     if(slug==='commands') target.closest('tr').classList.add('selected');
     target.scrollIntoView({block:'start'});

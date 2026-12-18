@@ -43,7 +43,7 @@ export default [
     slug:"installation",title:"Installation",summary:"Choose packages for your project, keep restores reproducible and update at your own pace.",
     sections:[
       {title:"Choose a package",blocks:[
-        {table:[["Goal","Add","Dependencies"],["Terminal menus","Aeris.ConsoleKit","Core"],["Windows GUI plus CLI","Aeris.Desktop","ConsoleKit, Core"],["Commands for another UI","Aeris.Core","None"],["Units and integer bases","Aeris.Conversions","Core"],["Text, tables and color","Aeris.Workbench","Core"],["Discord webhooks and IDs","Aeris.Discord","None"],["File, time, JSON and text helpers","Aeris.Utilities","None"]]},
+        {table:[["Goal","Add","Dependencies"],["Terminal menus","Aeris.ConsoleKit","Core"],["Windows GUI plus CLI","Aeris.Desktop","ConsoleKit, Core"],["Commands for another UI","Aeris.Core","None"],["Units and integer bases","Aeris.Conversions","Core"],["Text, tables and color","Aeris.Workbench","Core"],["Discord webhooks and IDs","Aeris.Discord","Utilities, Core"],["File, time, JSON and text helpers","Aeris.Utilities","Core"],["Telegram bot notifications and links","Aeris.Telegram","Core"],["CSV analysis and JSON pointers","Aeris.Data","Core"],["Local file inspection and comparison","Aeris.Files","Core"],["Dates, deadlines and appointments","Aeris.Planning","Utilities, Core"]]},
         "Use the [downloads page](#/downloads) for the command for each library. Packages target .NET 10. Desktop requires a Windows target and `UseWPF`. The library feed has no sign-in and is hosted with these docs."
       ]},
       {title:"Keep the feed with your project",blocks:[

@@ -354,7 +354,7 @@ dotnet publish Cue.Gui/Cue.Gui.csproj -c Release -r win-x64 --self-contained tru
         title: 'Package the dual-mode Orbit starter',
         blocks: [
           'Extract Orbit and work in the folder containing `Orbit.csproj`. The commands below use `../out` to keep generated files outside this single-project directory. You can open the same executable from a terminal or launch it with `--gui`.',
-          'Before a self-contained publish, check `NuGet.Config`. A configuration containing only the AERIS feed can restore the four app libraries but cannot fetch missing Microsoft runtime packs. For an unmodified starter, use this file. If you already have other sources, merge the two mappings instead.',
+          'Before a self-contained publish, check `NuGet.Config`. A configuration containing only the AERIS feed can restore the four app libraries but cannot fetch missing Microsoft runtime packs. Orbit 2.2 and newer already include both sources. For an older unmodified starter, use this file. If you already have other sources, merge the two mappings instead.',
           file('NuGet.Config', 'xml'),
           terminal('Orbit root on Windows', `dotnet publish Orbit.csproj -c Release -r win-x64 --self-contained false -o ../out/orbit-runtime
 dotnet publish Orbit.csproj -c Release -r win-x64 --self-contained true -o ../out/orbit-win-x64`),

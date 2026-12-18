@@ -1,8 +1,15 @@
 import {install} from './guides/start.js';
-import {recipes} from './recipes.js';
+import {recipes as coreRecipes} from './recipes.js';
+import {planningRecipes} from './guides/planning.js';
+import {dataRecipes} from './guides/data.js';
+import {filesRecipes} from './guides/files.js';
+import {telegramRecipes} from './guides/telegram.js';
+import {compositionRecipes} from './guides/composition.js';
+import {addToProject} from './builder.js';
+const recipes={...coreRecipes,...dataRecipes,...filesRecipes,...telegramRecipes,...planningRecipes,...compositionRecipes};
 import {$,esc,inline,icon,snippet,copyButton,table} from './ui.js';
 
-const guideFor = {'Aeris.Core':'menus','Aeris.ConsoleKit':'cli','Aeris.Desktop':'gui','Aeris.Discord':'discord',
+const guideFor = {'Aeris.Data':'data','Aeris.Files':'files','Aeris.Telegram':'telegram','Aeris.Planning':'planning','Aeris.Core':'menus','Aeris.ConsoleKit':'cli','Aeris.Desktop':'gui','Aeris.Discord':'discord',
   'Aeris.Workbench':'pipelines','Aeris.Conversions':'conversions','Aeris.Utilities':'utilities'};
 const bytes = n => (n/1024).toFixed(1)+' KB';
 
@@ -30,7 +37,7 @@ export function createReference({release,api,commands,guides,entries,pageFor,hre
         <a class="small" href="./downloads/${esc(version)}/SHA256SUMS.txt">SHA-256 checksums ↗</a></div>
       <p class="small">The library ZIP contains ${release.packages.length} NuGet packages (${bytes(release.bytes)}). Extract the ZIP and use the folder as a local NuGet source.</p>
       <h2>Download an example</h2>
-      <p>Use the ${href('starter','starter builder')} to configure a project, or open one of the walkthroughs. Each example has a source preview and a ZIP download.</p>
+      <p>Use the ${href('starter','project builder')} to configure a project, or open one of the walkthroughs. Each example has a source preview and a ZIP download.</p>
       ${table(['Project','Interface','What you’ll build'],[
         [href('examples/cli','PrintDesk'),'CLI','A print calculator with a custom menu and scripting tests.'],
         [href('examples/gui','CopyDesk'),'Windows GUI','A writing toolkit with a tag editor and background file scanning.'],
@@ -134,12 +141,16 @@ export function createReference({release,api,commands,guides,entries,pageFor,hre
   }
   function catalog(){
     $('#main').innerHTML=`<div class="wide">${intro('Reference · v'+version,'Command catalog',
-      'These are the commands registered in the AERIS example app. In your own app, use --list to see the IDs you registered.')}
+      'Choose Add to project to include an action in your draft. This opens the builder without running the command. In your own app, use --list to see the IDs you registered.')}
       ${snippet('Aeris.exe run discord.snowflake','Example · Windows command prompt')}
       <div class="filters"><input type="search" id="filter" aria-label="Filter commands" placeholder="Find a name, ID or description…">
         <select id="group" aria-label="Group"><option value="">All groups</option>
         ${[...new Set(commands.map(c=>c.group))].sort().map(g=>`<option>${esc(g)}</option>`).join('')}</select></div>
       <div id="results"></div>${footer()}</div>`;
+    $('#results').onclick=e=>{
+      const id=e.target.closest('button[data-add-id]')?.dataset.addId;
+      if(id)addToProject(commands,id);
+    };
     $('#group').onchange=$('#filter').oninput=filter;
     filter();
   }
@@ -148,8 +159,8 @@ export function createReference({release,api,commands,guides,entries,pageFor,hre
     const matches=commands.filter(c=>(!group||c.group===group) &&
       [c.id,c.name,c.description,c.group].join(' ').toLowerCase().includes(q));
     $('#results').innerHTML=`<div class="small" role="status">${matches.length} of ${commands.length} commands</div>`+
-      (matches.length?table(['Command','ID','Group','Description'],matches.map(c=>[
-        `<span id="${esc(c.id)}">${esc(c.name)}</span>`,`<code>${esc(c.id)}</code>`,esc(c.group),esc(c.description)]),'catalog'):'<p>No commands match these filters.</p>');
+      (matches.length?table(['Command','ID','Group','Description','Builder'],matches.map(c=>[
+        `<span id="${esc(c.id)}">${esc(c.name)}</span>`,`<code>${esc(c.id)}</code>`,esc(c.group),esc(c.description),`<button class="add-id" data-add-id="${esc(c.id)}">Add to project</button>`]),'catalog'):'<p>No commands match these filters.</p>');
   }
   return {downloads,apiIndex,apiDetail,catalog};
 }
