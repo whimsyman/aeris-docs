@@ -1,0 +1,97 @@
+import {install} from './guides/start.js';
+import {$,esc,inline,icon,snippet,copyButton,table} from './ui.js';
+
+const guideFor = {'Aeris.Core':'menus','Aeris.ConsoleKit':'console','Aeris.Desktop':'desktop','Aeris.Discord':'discord',
+  'Aeris.Workbench':'pipelines','Aeris.Conversions':'conversions','Aeris.Utilities':'utilities'};
+const bytes = n => (n/1024).toFixed(1)+' KB';
+
+export function createReference({release,api,commands,guides,entries,pageFor,href,sectionId,intro,bundle,footer}){
+  const version=release.version;
+  function memberId(type,i){
+    const name=type.members[i].name;
+    const n=type.members.slice(0,i).filter(m=>m.name===name).length;
+    return sectionId(name)+(n?'-'+(n+1):'');
+  }
+  for(const type of api){
+    const base='#/api/'+type.name;
+    entries.push([type.name,base,type.library,'code',type.summary]);
+    type.members.forEach((m,i)=>entries.push([type.name+'.'+m.name,base+'/'+memberId(type,i),'API','code',[m.signature,m.summary,type.library].join(' ')]));
+  }
+  for(const c of commands) entries.push([c.name,'#/commands/'+c.id,c.id,'terminal',c.group+' '+c.description]);
+  for(const p of release.packages) entries.push([p.id,'#/downloads/'+p.id,'Download','package',p.description]);
+  function downloads(){
+    return `<div class="wide">${intro('Release '+version+'  /  '+release.date,'Downloads',
+      'Install directly with the .NET SDK, download the packages for offline use or start with a working Windows app.')}
+      <div class="actions">${bundle()}<a class="action primary" href="./${esc(release.starter)}" download>${icon('download')} Orbit starter · Windows</a>
+        <a class="small" href="./downloads/${esc(version)}/SHA256SUMS.txt">SHA-256 checksums ↗</a></div>
+      <p class="small">The library ZIP contains ${release.packages.length} NuGet packages (${bytes(release.bytes)}). Extract the ZIP and use the folder as a local NuGet source.</p>
+      <h2>Run the starter</h2>
+      <p>Extract Orbit, open a terminal next to <code>Orbit.csproj</code> and run one of the following commands. The project includes a NuGet.Config that restores its dependencies on the first run. Use Windows with the .NET 10 SDK and Desktop Runtime.</p>
+      ${snippet('dotnet run\ndotnet run -- --gui','Terminal · console or desktop')}
+      <h2>Choose a library</h2>
+      <p>Expand a package to copy its install command, or download a single file. The SDK resolves dependencies for you. See ${href('installation','Installation')} for source mapping, upgrades and troubleshooting.</p>
+      ${release.packages.map(p=>`<details class="api-member" id="${esc(p.id)}">
+        <summary>${esc(p.id)} <span class="small"> · ${bytes(p.bytes)}</span></summary><p>${esc(p.description)}</p>
+        <div class="member-more">${p.id==='Aeris.Desktop'?'Enable WPF and use a Windows target first. ':''}
+        ${href(guideFor[p.id]||'installation','Read the guide')} &nbsp; · &nbsp; <a href="./${esc(p.path)}" download>Download .nupkg</a>
+        ${snippet(install(p.id.slice(6),version))}
+        <p>Target <code>${esc(p.tfm)}</code> &nbsp; · &nbsp; Dependencies &nbsp;${esc(p.dependencies.join(', ')||'None')}</p>
+        <div class="hash">SHA-256 &nbsp; ${esc(p.sha256)}</div></div></details>`).join('')}
+      <p class="small">This page follows the latest verified build. Your project keeps its selected version. <a href="./data/release.json">Release metadata ↗</a></p>
+      ${footer()}</div>`;
+  }
+  function apiIndex(){
+    return `<div class="wide">${intro('Reference · v'+version,'API reference',
+      'Choose a type to see its signatures, parameter descriptions and related examples. Use Ctrl K to look up a member by name.')}
+      ${release.packages.map(p=>`<h2>${esc(p.id)}</h2>`+table(['Type','Purpose'],api.filter(t=>t.library===p.id)
+        .map(t=>[href('api/'+t.name,t.name),inline(t.summary)]))).join('')}${footer()}</div>`;
+  }
+  function examples(t){
+    const links=[];
+    for(const g of guides) for(const s of g.sections) {
+      if(s.blocks.some(b=>b.code && new RegExp('\\b'+t.name+'\\b').test(b.code))) links.push(href(g.slug+'/'+sectionId(s.title),s.title));
+    }
+    const slug=guideFor[t.library]||'installation';
+    return links.length?links.slice(0,3).join(' &nbsp; · &nbsp; '):href(slug,pageFor(slug).title);
+  }
+  function apiDetail(type){
+    $('#main').innerHTML=`<div class="wide"><div class="small">${href('api','API reference')} &nbsp; / &nbsp; ${esc(type.library)} &nbsp; / &nbsp; ${esc(type.kind)}</div>
+      <h1>${esc(type.name)}</h1><p class="lead">${inline(type.summary)}</p>
+      <div class="tip">${icon('code')}${examples(type)}</div>
+      <div class="tabs"><h2>Members</h2><button class="action" id="expand">Expand all</button></div>
+      ${type.members.map((m,i)=>`<details class="api-member" id="member-${memberId(type,i)}">
+         <summary>${esc(m.signature)}</summary>
+         <p>${inline(m.summary)}</p><div class="member-more">
+         ${m.parameters.length?table(['Parameter','Description'],m.parameters.map(p=>[`<code>${esc(p.name)}</code>`,inline(p.description)])):''}
+         ${copyButton('Copy signature')} &nbsp; ${href('api/'+type.name+'/'+memberId(type,i),'Permalink')}</div></details>`).join('')}
+      ${footer()}</div>`;
+    $('#expand').onclick=()=>{
+      const items=[...document.querySelectorAll('main details')];
+      const open=items.some(d=>!d.open);
+      items.forEach(d=>d.open=open);
+    };
+    document.querySelectorAll('main details').forEach(d=>d.ontoggle=()=>{
+      if(d.isConnected) $('#expand').textContent=$('main details:not([open])')?'Expand all':'Collapse all';
+    });
+  }
+  function catalog(){
+    $('#main').innerHTML=`<div class="wide">${intro('Reference · v'+version,'Command catalog',
+      'These are the commands registered in the AERIS example app. In your own app, use --list to see the IDs you registered.')}
+      ${snippet('Aeris.exe run discord.snowflake','Example · Windows command prompt')}
+      <div class="filters"><input type="search" id="filter" aria-label="Filter commands" placeholder="Find a name, ID or description…">
+        <select id="group" aria-label="Group"><option value="">All groups</option>
+        ${[...new Set(commands.map(c=>c.group))].sort().map(g=>`<option>${esc(g)}</option>`).join('')}</select></div>
+      <div id="results"></div>${footer()}</div>`;
+    $('#group').onchange=$('#filter').oninput=filter;
+    filter();
+  }
+  function filter(){
+    const q=$('#filter').value.toLowerCase().trim(), group=$('#group').value;
+    const matches=commands.filter(c=>(!group||c.group===group) &&
+      [c.id,c.name,c.description,c.group].join(' ').toLowerCase().includes(q));
+    $('#results').innerHTML=`<div class="small" role="status">${matches.length} of ${commands.length} commands</div>`+
+      (matches.length?table(['Command','ID','Group','Description'],matches.map(c=>[
+        `<span id="${esc(c.id)}">${esc(c.name)}</span>`,`<code>${esc(c.id)}</code>`,esc(c.group),esc(c.description)]),'catalog'):'<p>No commands match these filters.</p>');
+  }
+  return {downloads,apiIndex,apiDetail,catalog};
+}

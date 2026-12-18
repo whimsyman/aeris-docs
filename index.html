@@ -1,5 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AERIS · C# toolkit</title><link rel="icon" href="/icon.svg"><style>body{color:#ecf6f8;background:#0b1016;font:17px/1.7 system-ui;margin:0}main{max-width:670px;padding:12vh 7%;margin:auto}img{height:40px;vertical-align:middle}h1{font-size:clamp(32px,5vw,52px);line-height:1.15;letter-spacing:-.04em}p{color:#b2becd}a{color:#70ebc8}pre{background:#111b25;padding:24px 20px;color:#a3f4d9;overflow:auto;border-radius:12px}</style></head><body><main><strong><img src="/icon.svg" alt=""> AERIS &nbsp; / &nbsp; Documentation</strong><h1>Build terminal and desktop tools with C#.</h1><p>Define a tool once. AERIS displays the same prompts, results and validation in a console or a native Windows window.</p><pre><code>app.Menu.Tool("greet", "Greeting", "Say hello", ctx =&gt;
-{
-    var name = ctx.Ask("Name", "friend");
-    ctx.Success($"Hello, {name}!");
-});</code></pre><p>The .NET package feed will open after release verification.</p><a href="https://github.com/whimsyman/aeris-docs">Documentation on GitHub ↗</a></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Documentation for AERIS, a .NET toolkit for building C# console and Windows desktop apps. Install the libraries, follow the guides and browse the API.">
+<meta name="theme-color" content="#0c1016">
+<title>AERIS · Documentation</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('aeris-theme')||'dark'}catch{}</script>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip navigation</a>
+<header class="mast"><div class="bar">
+  <button id="nav-toggle" class="square burger" aria-label="Open navigation" aria-expanded="false" data-icon="menu"></button>
+  <a class="brand" href="#/" aria-label="AERIS home"><img src="./icon.svg" width="32" height="32" alt="">AERIS<span>Docs</span></a>
+  <button class="find" title="Search documentation" id="search"><span data-icon="search"></span> <span>Search documentation</span> <kbd>Ctrl K</kbd></button>
+  <div class="tools">
+    <a id="v" href="#/downloads"></a>
+    <a class="square" aria-label="GitHub documentation repository" href="https://github.com/whimsyman/aeris-docs" data-icon="github"></a>
+    <button class="square" id="theme" aria-label="Switch color theme" data-icon="sun"></button>
+    <a class="header-dl" href="#/downloads"><span data-icon="download"></span>Downloads</a>
+  </div>
+</div></header>
+<div class="layout">
+  <button id="shade" aria-label="Close navigation"></button>
+  <aside class="nav" aria-label="Documentation sidebar"><nav id="nav"></nav></aside>
+  <main id="main" tabindex="-1">
+    <h1>AERIS for .NET</h1><p>Build command-line and Windows desktop tools in C#.</p>
+    <noscript>Enable JavaScript for the interactive reference, or use <a href="./data/release.json">the release manifest</a> and <a href="https://github.com/whimsyman/aeris-docs">the documentation repository</a>.</noscript>
+  </main>
+</div>
+<dialog id="dialog" aria-label="Search documentation">
+  <div class="query"><span data-icon="search"></span><input id="query" type="search" aria-label="Search guides, commands and API" placeholder="Search guides, commands and API…" autocomplete="off"><button aria-label="Close" id="escape">Esc</button></div>
+  <div id="matches"></div>
+  <div class="dialog-footer"><span>↑ ↓ &nbsp; Navigate</span><span>Enter &nbsp; Open</span></div>
+</dialog>
+<div id="status" role="status"></div>
+</body>
+</html>
