@@ -1,0 +1,7 @@
+74a58f1a4478942830cfdfaad9229947af49d8b9390e034e098d63a9a22791e8  Aeris.Core.2.1.0.nupkg
+a5a83108f923c32adebeacaf202b949065f0083ab22027f5a0cdbd6acdac38fe  Aeris.ConsoleKit.2.1.0.nupkg
+91bf415caf9b3a45597a745f41b6cecd9f7ded935d5340afb33f6f5d88329641  Aeris.Desktop.2.1.0.nupkg
+721e2743812e313f47530d1e452aa1b89ebb1ef46a52e12bff8fe8eddc393da0  Aeris.Workbench.2.1.0.nupkg
+bea2ce0d62d91b2fdbf216aff400f3c9cbe7966d04555c62ff265c1579a295c3  Aeris.Conversions.2.1.0.nupkg
+3746a4fbc2d05d0e3e51a6f5d0485437e31ab56eca4d56d24891de5ae44b5418  Aeris.Utilities.2.1.0.nupkg
+bcc8ac8710f224d0d66d2cdec77d683612efb4d18b12eb7e2fdc98a1e45da8bd  Aeris.Discord.2.1.0.nupkg

@@ -1,0 +1,36 @@
+{
+  "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.consolekit/2.1.0.json",
+  "@type": "Package",
+  "catalogEntry": {
+    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.consolekit/2.1.0.json#entry",
+    "@type": "PackageDetails",
+    "id": "Aeris.ConsoleKit",
+    "version": "2.1.0",
+    "authors": "Aeris",
+    "description": "Interactive console host, themes and menu navigation for Aeris tools.",
+    "listed": true,
+    "projectUrl": "https://aeris.justloofy.dev/",
+    "published": "2026-12-18T00:01:52.562Z",
+    "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.consolekit/2.1.0/aeris.consolekit.2.1.0.nupkg",
+    "dependencyGroups": [
+      {
+        "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.consolekit/2.1.0.json#net10.0",
+        "@type": "PackageDependencyGroup",
+        "targetFramework": "net10.0",
+        "dependencies": [
+          {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.consolekit/2.1.0.json#Aeris.Core",
+            "@type": "PackageDependency",
+            "id": "Aeris.Core",
+            "range": "[2.1.0, )",
+            "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+          }
+        ]
+      }
+    ]
+  },
+  "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.consolekit/2.1.0/aeris.consolekit.2.1.0.nupkg",
+  "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.consolekit/index.json",
+  "listed": true,
+  "published": "2026-12-18T00:01:52.562Z"
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "discord.message",
+    "name": "Send message",
+    "group": "Discord",
+    "description": "Preview and send a Discord webhook message"
+  },
+  {
+    "id": "discord.embed",
+    "name": "Send embed",
+    "group": "Discord",
+    "description": "Build a Discord card with a title, body and color"
+  },
+  {
+    "id": "discord.invite",
+    "name": "Bot invite",
+    "group": "Discord",
+    "description": "Create an OAuth2 invite from a public application ID"
+  },
+  {
+    "id": "discord.link",
+    "name": "Message link",
+    "group": "Discord",
+    "description": "Build a link from server, channel and message IDs"
+  },
+  {
+    "id": "discord.snowflake",
+    "name": "ID timestamp",
+    "group": "Discord",
+    "description": "Read the creation time stored in a Discord ID"
+  },
+  {
+    "id": "discord.time",
+    "name": "Timestamp tag",
+    "group": "Discord",
+    "description": "Format a local time for Discord"
+  },
+  {
+    "id": "text.stats",
+    "name": "Text statistics",
+    "group": "Text & JSON",
+    "description": "Count words, characters, lines and UTF-8 bytes"
+  },
+  {
+    "id": "json.format",
+    "name": "Format JSON",
+    "group": "Text & JSON",
+    "description": "Pretty-print or minify a JSON value"
+  },
+  {
+    "id": "json.check",
+    "name": "Validate JSON",
+    "group": "Text & JSON",
+    "description": "Locate the first syntax error by line and byte"
+  },
+  {
+    "id": "uuid",
+    "name": "UUID generator",
+    "group": "Generators",
+    "description": "Generate random or time-ordered UUIDs"
+  },
+  {
+    "id": "number",
+    "name": "Random number",
+    "group": "Generators",
+    "description": "Pick a whole number between two limits"
+  },
+  {
+    "id": "sha256",
+    "name": "File checksum",
+    "group": "Home",
+    "description": "Calculate or compare a SHA-256 digest"
+  },
+  {
+    "id": "time",
+    "name": "Time converter",
+    "group": "Home",
+    "description": "Convert Unix seconds, UTC and local time"
+  },
+  {
+    "id": "convert.length",
+    "name": "Length",
+    "group": "Conversions",
+    "description": "Distance from nanometers to miles and light-years"
+  },
+  {
+    "id": "convert.temperature",
+    "name": "Temperature",
+    "group": "Conversions",
+    "description": "Absolute temperatures on four scales"
+  },
+  {
+    "id": "convert.mass",
+    "name": "Mass",
+    "group": "Conversions",
+    "description": "Metric and customary weight units, including troy ounces"
+  },
+  {
+    "id": "convert.volume",
+    "name": "Volume",
+    "group": "Conversions",
+    "description": "Liquid measures, cooking and cubic units"
+  },
+  {
+    "id": "convert.speed",
+    "name": "Speed",
+    "group": "Conversions",
+    "description": "Road, air and marine speeds"
+  },
+  {
+    "id": "convert.area",
+    "name": "Area",
+    "group": "Conversions",
+    "description": "Property, land and surface measurements"
+  },
+  {
+    "id": "convert.duration",
+    "name": "Duration",
+    "group": "Conversions",
+    "description": "Fixed time spans from picoseconds to Julian years"
+  },
+  {
+    "id": "convert.storage",
+    "name": "Data storage",
+    "group": "Conversions",
+    "description": "File sizes in decimal and binary units"
+  },
+  {
+    "id": "convert.bandwidth",
+    "name": "Data rates",
+    "group": "Conversions",
+    "description": "Transfer speeds in bits or bytes per second"
+  },
+  {
+    "id": "convert.angle",
+    "name": "Angle",
+    "group": "Conversions",
+    "description": "Rotations, degrees, radians and smaller angles"
+  },
+  {
+    "id": "convert.energy",
+    "name": "Energy",
+    "group": "Conversions",
+    "description": "Work, electricity, heat and particle energies"
+  },
+  {
+    "id": "convert.power",
+    "name": "Power",
+    "group": "Conversions",
+    "description": "Watts, horsepower and heat output"
+  },
+  {
+    "id": "convert.pressure",
+    "name": "Pressure",
+    "group": "Conversions",
+    "description": "Atmospheric pressure and mechanical stress"
+  },
+  {
+    "id": "convert.force",
+    "name": "Force",
+    "group": "Conversions",
+    "description": "Metric and customary units of force"
+  },
+  {
+    "id": "convert.acceleration",
+    "name": "Acceleration",
+    "group": "Conversions",
+    "description": "Changes in speed per second, gravity and gals"
+  },
+  {
+    "id": "convert.torque",
+    "name": "Torque",
+    "group": "Conversions",
+    "description": "Rotational force and turning moments"
+  },
+  {
+    "id": "convert.frequency",
+    "name": "Frequency",
+    "group": "Conversions",
+    "description": "Cycles, rotations and angular speed"
+  },
+  {
+    "id": "convert.flow",
+    "name": "Volume flow",
+    "group": "Conversions",
+    "description": "Liquid and air flow rates"
+  },
+  {
+    "id": "convert.base",
+    "name": "Integer bases",
+    "group": "Conversions",
+    "description": "Signed integers in any base from 2 through 36"
+  },
+  {
+    "id": "case.upper",
+    "name": "Uppercase",
+    "group": "Case & naming",
+    "description": "Capitalize every letter"
+  },
+  {
+    "id": "case.lower",
+    "name": "Lowercase",
+    "group": "Case & naming",
+    "description": "Convert every letter to lowercase"
+  },
+  {
+    "id": "case.title",
+    "name": "Title case",
+    "group": "Case & naming",
+    "description": "Capitalize the first letter of each word"
+  },
+  {
+    "id": "case.camel",
+    "name": "camelCase",
+    "group": "Case & naming",
+    "description": "Build a name like firstName"
+  },
+  {
+    "id": "case.pascal",
+    "name": "PascalCase",
+    "group": "Case & naming",
+    "description": "Build a name like FirstName"
+  },
+  {
+    "id": "case.snake",
+    "name": "snake_case",
+    "group": "Case & naming",
+    "description": "Join lowercase words with underscores"
+  },
+  {
+    "id": "case.kebab",
+    "name": "Slugify",
+    "group": "Case & naming",
+    "description": "Build a lowercase URL slug with hyphens"
+  },
+  {
+    "id": "lines.clean",
+    "name": "Clean list",
+    "group": "Line tools",
+    "description": "Trim, remove blanks and duplicates, then sort"
+  },
+  {
+    "id": "lines.unique",
+    "name": "Remove duplicates",
+    "group": "Line tools",
+    "description": "Keep the first copy of each exact line"
+  },
+  {
+    "id": "lines.trim",
+    "name": "Trim lines",
+    "group": "Line tools",
+    "description": "Remove whitespace at both ends of each line"
+  },
+  {
+    "id": "lines.compact",
+    "name": "Remove blank lines",
+    "group": "Line tools",
+    "description": "Drop empty and whitespace-only lines"
+  },
+  {
+    "id": "lines.sort",
+    "name": "Sort lines",
+    "group": "Line tools",
+    "description": "Order lines from A to Z, ignoring case"
+  },
+  {
+    "id": "lines.reverse",
+    "name": "Reverse lines",
+    "group": "Line tools",
+    "description": "Put the last item first"
+  },
+  {
+    "id": "lines.number",
+    "name": "Number lines",
+    "group": "Line tools",
+    "description": "Add a list number to each line"
+  },
+  {
+    "id": "lines.shuffle",
+    "name": "Shuffle lines",
+    "group": "Line tools",
+    "description": "Randomize the order of a list"
+  },
+  {
+    "id": "url.encode",
+    "name": "URL encode",
+    "group": "Encoding",
+    "description": "Escape a query value or one path segment"
+  },
+  {
+    "id": "url.decode",
+    "name": "URL decode",
+    "group": "Encoding",
+    "description": "Decode percent escapes and keep literal plus signs"
+  },
+  {
+    "id": "html.encode",
+    "name": "HTML encode",
+    "group": "Encoding",
+    "description": "Escape text for an HTML document"
+  },
+  {
+    "id": "html.decode",
+    "name": "HTML decode",
+    "group": "Encoding",
+    "description": "Convert HTML entities back to text"
+  },
+  {
+    "id": "base64.encode",
+    "name": "Base64 encode",
+    "group": "Encoding",
+    "description": "Convert UTF-8 text into Base64"
+  },
+  {
+    "id": "base64.decode",
+    "name": "Base64 decode",
+    "group": "Encoding",
+    "description": "Recover UTF-8 text from Base64"
+  },
+  {
+    "id": "csv.json",
+    "name": "CSV to JSON",
+    "group": "Tables",
+    "description": "Use headers as keys and keep values as strings"
+  },
+  {
+    "id": "json.csv",
+    "name": "JSON to CSV",
+    "group": "Tables",
+    "description": "Turn an array of objects into comma-separated rows"
+  },
+  {
+    "id": "csv.markdown",
+    "name": "CSV to Markdown",
+    "group": "Tables",
+    "description": "Create a Markdown table from CSV"
+  },
+  {
+    "id": "tsv.markdown",
+    "name": "TSV to Markdown",
+    "group": "Tables",
+    "description": "Turn copied spreadsheet cells into a table"
+  },
+  {
+    "id": "json.markdown",
+    "name": "JSON to Markdown",
+    "group": "Tables",
+    "description": "Build a table from an array of objects"
+  },
+  {
+    "id": "color.hex",
+    "name": "Hex to RGB",
+    "group": "Colors",
+    "description": "Convert a hex color to CSS rgb()"
+  },
+  {
+    "id": "color.rgb",
+    "name": "RGB to hex",
+    "group": "Colors",
+    "description": "Turn three color channels into a hex value"
+  },
+  {
+    "id": "color.invert",
+    "name": "Invert color",
+    "group": "Colors",
+    "description": "Reverse each RGB channel of a hex color"
+  },
+  {
+    "id": "color.blend",
+    "name": "Mix colors",
+    "group": "Colors",
+    "description": "Blend two hex colors by percentage"
+  },
+  {
+    "id": "color.gradient",
+    "name": "Gradient palette",
+    "group": "Colors",
+    "description": "Generate evenly spaced colors between two hex values"
+  }
+]

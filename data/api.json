@@ -1,0 +1,2984 @@
+[
+  {
+    "library": "Aeris.Core",
+    "name": "FieldKind",
+    "kind": "enum",
+    "summary": "Field shapes supported by console prompts and desktop forms.",
+    "members": [
+      {
+        "name": "Text",
+        "signature": "Text = 0",
+        "summary": "One line of text.",
+        "parameters": []
+      },
+      {
+        "name": "Multiline",
+        "signature": "Multiline = 1",
+        "summary": "Multiple lines of text.",
+        "parameters": []
+      },
+      {
+        "name": "Secret",
+        "signature": "Secret = 2",
+        "summary": "Hidden value, with no initial value.",
+        "parameters": []
+      },
+      {
+        "name": "Integer",
+        "signature": "Integer = 3",
+        "summary": "Signed whole number.",
+        "parameters": []
+      },
+      {
+        "name": "Choice",
+        "signature": "Choice = 4",
+        "summary": "One of a collection of named values.",
+        "parameters": []
+      },
+      {
+        "name": "File",
+        "signature": "File = 5",
+        "summary": "Local path with an optional file picker.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "FormExtensions",
+    "kind": "static class",
+    "summary": "Reusable form prompts for any tool context.",
+    "members": [
+      {
+        "name": "Form",
+        "signature": "static IReadOnlyDictionary<string, string> Form(this ToolContext ctx, ToolForm form)",
+        "summary": "Collect the form's values, keyed by field ID.",
+        "parameters": [
+          {
+            "name": "ctx",
+            "description": "Tool context for this invocation, including its UI and cancellation token."
+          },
+          {
+            "name": "form",
+            "description": "Form definition containing the heading, fields and validation rules."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "FormField",
+    "kind": "class",
+    "summary": "Presentation and validation rules for one named field.",
+    "members": [
+      {
+        "name": "Id",
+        "signature": "string Id { get; }",
+        "summary": "Key used to retrieve the submitted value.",
+        "parameters": []
+      },
+      {
+        "name": "Label",
+        "signature": "string Label { get; }",
+        "summary": "Caption for the editor.",
+        "parameters": []
+      },
+      {
+        "name": "Kind",
+        "signature": "FieldKind Kind { get; }",
+        "summary": "Preferred editor type.",
+        "parameters": []
+      },
+      {
+        "name": "Initial",
+        "signature": "string? Initial { get; }",
+        "summary": "Starting value or null for an empty field.",
+        "parameters": []
+      },
+      {
+        "name": "Optional",
+        "signature": "bool Optional { get; }",
+        "summary": "Whether an empty string is allowed.",
+        "parameters": []
+      },
+      {
+        "name": "Choices",
+        "signature": "IReadOnlyList<string> Choices { get; }",
+        "summary": "Names for a choice field.",
+        "parameters": []
+      },
+      {
+        "name": "Validate",
+        "signature": "string? Validate(string value)",
+        "summary": "Returns a message for invalid input or null. Keep secrets out of messages.",
+        "parameters": [
+          {
+            "name": "value",
+            "description": "Proposed answer, before submission."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "IFormUI",
+    "kind": "interface",
+    "summary": "Optional host capability for displaying a whole form on one screen.",
+    "members": [
+      {
+        "name": "ReadForm",
+        "signature": "IReadOnlyDictionary<string, string> ReadForm(ToolForm form)",
+        "summary": "Read and validate values for all fields, or throw OperationCanceledException.",
+        "parameters": [
+          {
+            "name": "form",
+            "description": "Form definition containing the heading, fields and validation rules."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "IToolModule",
+    "kind": "interface",
+    "summary": "Registers a set of related tools. Modules may take dependencies in their constructors.",
+    "members": [
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Adds this module's tools and groups to the supplied menu.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "IToolUI",
+    "kind": "interface",
+    "summary": "Implement this interface to run tools in a different UI or with scripted input.",
+    "members": [
+      {
+        "name": "ReadMultiline",
+        "signature": "string ReadMultiline(string label, CancellationToken cancellationToken)",
+        "summary": "Read freeform text. Override this to display a native multi-line editor.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Pass a cancellation token to let the caller stop this operation."
+          }
+        ]
+      },
+      {
+        "name": "ReadFile",
+        "signature": "string ReadFile(string label)",
+        "summary": "Ask for a file path. A graphical host can provide a file browser.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          }
+        ]
+      },
+      {
+        "name": "Write",
+        "signature": "void Write(string text, Tone tone)",
+        "summary": "Displays a message using the requested tone.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Message to display using the host's formatting."
+          },
+          {
+            "name": "tone",
+            "description": "Semantic style, such as a heading, success or warning."
+          }
+        ]
+      },
+      {
+        "name": "Read",
+        "signature": "string Read(string label, bool secret)",
+        "summary": "Reads one line. Hide the input when secret is true.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "secret",
+            "description": "Set true to hide the typed characters."
+          }
+        ]
+      },
+      {
+        "name": "Select",
+        "signature": "int Select(string label, IReadOnlyList<string> options, int initialIndex)",
+        "summary": "Presents the options and returns the chosen zero-based index.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "options",
+            "description": "Choice labels in display order."
+          },
+          {
+            "name": "initialIndex",
+            "description": "Zero-based index of the initially selected choice."
+          }
+        ]
+      },
+      {
+        "name": "Progress",
+        "signature": "IProgress<double> Progress(string label)",
+        "summary": "Creates a progress indicator that accepts fractions from 0 to 1.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "MenuItem",
+    "kind": "abstract class",
+    "summary": "A named entry in the menu tree, either a group or a runnable tool.",
+    "members": [
+      {
+        "name": "Name",
+        "signature": "string Name { get; }",
+        "summary": "Display name of this entry.",
+        "parameters": []
+      },
+      {
+        "name": "Description",
+        "signature": "string Description { get; }",
+        "summary": "Short explanation of what the entry offers.",
+        "parameters": []
+      },
+      {
+        "name": "Icon",
+        "signature": "string? Icon { get; set; }",
+        "summary": "A short decorative glyph for both the terminal and desktop.",
+        "parameters": []
+      },
+      {
+        "name": "Keywords",
+        "signature": "string[] Keywords { get; set; }",
+        "summary": "Additional search terms, for example abbreviations or alternative spellings.",
+        "parameters": []
+      },
+      {
+        "name": "Parent",
+        "signature": "ToolMenu? Parent { get; }",
+        "summary": "Containing menu, or null for the root.",
+        "parameters": []
+      },
+      {
+        "name": "Path",
+        "signature": "string Path { get; }",
+        "summary": "Display names from the root through this entry, separated by slashes.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "Tone",
+    "kind": "enum",
+    "summary": "Describes the purpose of an output message so each UI can choose its own styling.",
+    "members": [
+      {
+        "name": "Normal",
+        "signature": "Normal = 0",
+        "summary": "Ordinary output.",
+        "parameters": []
+      },
+      {
+        "name": "Heading",
+        "signature": "Heading = 1",
+        "summary": "Section title.",
+        "parameters": []
+      },
+      {
+        "name": "Hint",
+        "signature": "Hint = 2",
+        "summary": "Supporting instructions.",
+        "parameters": []
+      },
+      {
+        "name": "Success",
+        "signature": "Success = 3",
+        "summary": "Confirmation of a completed action.",
+        "parameters": []
+      },
+      {
+        "name": "Warning",
+        "signature": "Warning = 4",
+        "summary": "Recoverable issue or validation feedback.",
+        "parameters": []
+      },
+      {
+        "name": "Error",
+        "signature": "Error = 5",
+        "summary": "Failure message.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "Tool",
+    "kind": "class",
+    "summary": "A command registered with a menu and ready to run with a ToolContext.",
+    "members": [
+      {
+        "name": "Id",
+        "signature": "string Id { get; }",
+        "summary": "Unique command ID. Keep it stable so saved favorites and direct invocations still work.",
+        "parameters": []
+      },
+      {
+        "name": "InvokeAsync",
+        "signature": "Task InvokeAsync(ToolContext context)",
+        "summary": "Checks for cancellation and runs the handler. Exceptions propagate to the caller.",
+        "parameters": [
+          {
+            "name": "context",
+            "description": "Tool context for this invocation, including its UI and cancellation token."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "ToolContext",
+    "kind": "class",
+    "summary": "Prompts, output and cancellation scoped to a single invocation.",
+    "members": [
+      {
+        "name": "ToolContext",
+        "signature": "ToolContext(IToolUI ui, CancellationToken cancellationToken = default)",
+        "summary": "Prompts, output and cancellation scoped to a single invocation.",
+        "parameters": [
+          {
+            "name": "ui",
+            "description": "Host that reads prompts, displays messages and reports progress."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Pass a cancellation token to let the caller stop this operation."
+          }
+        ]
+      },
+      {
+        "name": "UI",
+        "signature": "IToolUI UI { get; }",
+        "summary": "The interface that handles input and output for this invocation.",
+        "parameters": []
+      },
+      {
+        "name": "CancellationToken",
+        "signature": "CancellationToken CancellationToken { get; }",
+        "summary": "Pass this token to long-running operations so the user can cancel them.",
+        "parameters": []
+      },
+      {
+        "name": "HasErrors",
+        "signature": "bool HasErrors { get; }",
+        "summary": "True once the tool has called ToolContext.Error.",
+        "parameters": []
+      },
+      {
+        "name": "Write",
+        "signature": "void Write(string text = \"\")",
+        "summary": "Writes ordinary output or a blank line.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Message to display using the host's formatting."
+          }
+        ]
+      },
+      {
+        "name": "Heading",
+        "signature": "void Heading(string text)",
+        "summary": "Starts a section with a title.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Message to display using the host's formatting."
+          }
+        ]
+      },
+      {
+        "name": "Hint",
+        "signature": "void Hint(string text)",
+        "summary": "Displays supporting instructions.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Message to display using the host's formatting."
+          }
+        ]
+      },
+      {
+        "name": "Success",
+        "signature": "void Success(string text)",
+        "summary": "Reports a completed action.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Message to display using the host's formatting."
+          }
+        ]
+      },
+      {
+        "name": "Warn",
+        "signature": "void Warn(string text)",
+        "summary": "Reports a recoverable issue without marking the tool as failed.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Message to display using the host's formatting."
+          }
+        ]
+      },
+      {
+        "name": "Error",
+        "signature": "void Error(string text)",
+        "summary": "Marks this invocation as failed and displays the message. The tool keeps running.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Message to display using the host's formatting."
+          }
+        ]
+      },
+      {
+        "name": "Progress",
+        "signature": "IProgress<double> Progress(string label)",
+        "summary": "Report fractions from 0 to 1.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          }
+        ]
+      },
+      {
+        "name": "Ask",
+        "signature": "string Ask(string label, string? defaultValue = null, Func<string, string?>? validate = null, bool allowEmpty = false)",
+        "summary": "Reads a line, using the default for empty input. Return a validation message to retry or null to accept.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "defaultValue",
+            "description": "Answer to use when the user submits an empty response."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          },
+          {
+            "name": "allowEmpty",
+            "description": "Accept blank or whitespace-only input if validation also succeeds."
+          }
+        ]
+      },
+      {
+        "name": "AskSecret",
+        "signature": "string AskSecret(string label, Func<string, string?>? validate = null)",
+        "summary": "Reads a nonblank value with hidden input. Keep the secret out of validation messages.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          }
+        ]
+      },
+      {
+        "name": "AskMultiline",
+        "signature": "string AskMultiline(string label, Func<string, string?>? validate = null, bool allowEmpty = false)",
+        "summary": "Accepts a block of text using the host's multiline editor.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          },
+          {
+            "name": "allowEmpty",
+            "description": "Accept blank or whitespace-only input if validation also succeeds."
+          }
+        ]
+      },
+      {
+        "name": "AskFile",
+        "signature": "string AskFile(string label = \"File path\", Func<string, string?>? validate = null)",
+        "summary": "Read a path using a file picker on supporting hosts.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          }
+        ]
+      },
+      {
+        "name": "AskInt",
+        "signature": "int AskInt(string label, int min = int.MinValue, int max = int.MaxValue, int? defaultValue = null)",
+        "summary": "Prompts until the answer is an integer within the inclusive bounds. The optional default must also be in range.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "min",
+            "description": "Smallest allowed integer, inclusive."
+          },
+          {
+            "name": "max",
+            "description": "Largest allowed integer, inclusive."
+          },
+          {
+            "name": "defaultValue",
+            "description": "Answer to use when the user submits an empty response."
+          }
+        ]
+      },
+      {
+        "name": "Choose",
+        "signature": "int Choose(string label, params string[] options)",
+        "summary": "Returns the zero-based index of the selected option.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "options",
+            "description": "Choice labels in display order."
+          }
+        ]
+      },
+      {
+        "name": "Choose",
+        "signature": "int Choose(string label, IReadOnlyList<string> options, int initialIndex)",
+        "summary": "Starts at initialIndex and returns the chosen index. Both are zero-based.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "options",
+            "description": "Choice labels in display order."
+          },
+          {
+            "name": "initialIndex",
+            "description": "Zero-based index of the initially selected choice."
+          }
+        ]
+      },
+      {
+        "name": "Confirm",
+        "signature": "bool Confirm(string label, bool defaultYes = false)",
+        "summary": "Returns true for Yes. No is selected by default.",
+        "parameters": [
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "defaultYes",
+            "description": "Set true to preselect Yes. Otherwise the initial choice is No."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "ToolForm",
+    "kind": "class",
+    "summary": "Compose one form. The CLI prompts in order and the desktop displays all fields together.",
+    "members": [
+      {
+        "name": "ToolForm",
+        "signature": "ToolForm(string title)",
+        "summary": "Compose one form. The CLI prompts in order and the desktop displays all fields together.",
+        "parameters": [
+          {
+            "name": "title",
+            "description": "Heading above the fields."
+          }
+        ]
+      },
+      {
+        "name": "Title",
+        "signature": "string Title { get; }",
+        "summary": "Heading displayed above the fields.",
+        "parameters": []
+      },
+      {
+        "name": "Fields",
+        "signature": "IReadOnlyList<FormField> Fields { get; }",
+        "summary": "Ordered list of field definitions.",
+        "parameters": []
+      },
+      {
+        "name": "Text",
+        "signature": "ToolForm Text(string id, string label, string? initial = null, bool optional = false, Func<string, string?>? validate = null)",
+        "summary": "Add a text editor with an optional validation function.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique field key used to retrieve its answer from the returned dictionary."
+          },
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "initial",
+            "description": "Starting value. Leave null for a blank field."
+          },
+          {
+            "name": "optional",
+            "description": "Set true to allow an empty answer. Any validator still runs."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          }
+        ]
+      },
+      {
+        "name": "Multiline",
+        "signature": "ToolForm Multiline(string id, string label, bool optional = false, Func<string, string?>? validate = null)",
+        "summary": "Add a block editor.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique field key used to retrieve its answer from the returned dictionary."
+          },
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "optional",
+            "description": "Set true to allow an empty answer. Any validator still runs."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          }
+        ]
+      },
+      {
+        "name": "Secret",
+        "signature": "ToolForm Secret(string id, string label, Func<string, string?>? validate = null)",
+        "summary": "Add a field with hidden input.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique field key used to retrieve its answer from the returned dictionary."
+          },
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          }
+        ]
+      },
+      {
+        "name": "File",
+        "signature": "ToolForm File(string id, string label, Func<string, string?>? validate = null)",
+        "summary": "Add a local file path field.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique field key used to retrieve its answer from the returned dictionary."
+          },
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "validate",
+            "description": "Return null to accept the answer or a short message to request a correction."
+          }
+        ]
+      },
+      {
+        "name": "Integer",
+        "signature": "ToolForm Integer(string id, string label, int min = int.MinValue, int max = int.MaxValue, int? initial = null)",
+        "summary": "Add a bounded whole number field.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique field key used to retrieve its answer from the returned dictionary."
+          },
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "min",
+            "description": "Smallest allowed integer, inclusive."
+          },
+          {
+            "name": "max",
+            "description": "Largest allowed integer, inclusive."
+          },
+          {
+            "name": "initial",
+            "description": "Starting value. Leave null for a blank field."
+          }
+        ]
+      },
+      {
+        "name": "Choice",
+        "signature": "ToolForm Choice(string id, string label, params string[] options)",
+        "summary": "Add a choice. The first option is the default.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Unique field key used to retrieve its answer from the returned dictionary."
+          },
+          {
+            "name": "label",
+            "description": "Caption displayed to the user."
+          },
+          {
+            "name": "options",
+            "description": "Distinct nonblank labels. The first is selected initially."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Core",
+    "name": "ToolMenu",
+    "kind": "class",
+    "summary": "A composable menu tree. IDs are unique across the entire tree.",
+    "members": [
+      {
+        "name": "ToolMenu",
+        "signature": "ToolMenu(string name = \"Home\")",
+        "summary": "Creates an empty root menu with its own tool IDs.",
+        "parameters": [
+          {
+            "name": "name",
+            "description": "Display name in the menu."
+          }
+        ]
+      },
+      {
+        "name": "Items",
+        "signature": "IReadOnlyList<MenuItem> Items { get; }",
+        "summary": "Immediate child tools and groups in registration order.",
+        "parameters": []
+      },
+      {
+        "name": "Tools",
+        "signature": "IEnumerable<Tool> Tools { get; }",
+        "summary": "All tools in this menu and its submenus, in depth-first order.",
+        "parameters": []
+      },
+      {
+        "name": "Find",
+        "signature": "Tool? Find(string id)",
+        "summary": "Looks up a tool by case-insensitive ID across the entire menu tree. Returns null if absent.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Tool ID to look up, ignoring case."
+          }
+        ]
+      },
+      {
+        "name": "Search",
+        "signature": "IEnumerable<Tool> Search(string query)",
+        "summary": "Searches this subtree for every query word across tool paths, IDs and descriptions. Exact IDs rank first.",
+        "parameters": [
+          {
+            "name": "query",
+            "description": "Search terms separated by whitespace. A blank query matches all tools."
+          }
+        ]
+      },
+      {
+        "name": "Add",
+        "signature": "ToolMenu Add(IToolModule module)",
+        "summary": "Registers the module here and returns this menu for chaining.",
+        "parameters": [
+          {
+            "name": "module",
+            "description": "Object whose Register method adds tools to this menu."
+          }
+        ]
+      },
+      {
+        "name": "Group",
+        "signature": "ToolMenu Group(string name, string description, Action<ToolMenu> configure, string? icon = null)",
+        "summary": "Passes a new submenu to configure and returns the parent menu for chaining.",
+        "parameters": [
+          {
+            "name": "name",
+            "description": "Display name in the menu."
+          },
+          {
+            "name": "description",
+            "description": "Short explanation shown alongside the menu entry."
+          },
+          {
+            "name": "configure",
+            "description": "Callback that receives the new submenu so you can add tools to it."
+          },
+          {
+            "name": "icon",
+            "description": "Optional short glyph beside the menu entry."
+          }
+        ]
+      },
+      {
+        "name": "Tool",
+        "signature": "ToolMenu Tool(string id, string name, string description, Action<ToolContext> run, string? icon = null, params string[] keywords)",
+        "summary": "Registers a synchronous handler and returns this menu. IDs must be unique across all groups, ignoring case.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Start with an ASCII letter or digit. Subsequent characters may also be dots, hyphens or underscores."
+          },
+          {
+            "name": "name",
+            "description": "Display name in the menu."
+          },
+          {
+            "name": "description",
+            "description": "Short description used in menus and search."
+          },
+          {
+            "name": "run",
+            "description": "Handler called each time the tool runs."
+          },
+          {
+            "name": "icon",
+            "description": "Optional short glyph displayed alongside the command."
+          },
+          {
+            "name": "keywords",
+            "description": "Search aliases for this command."
+          }
+        ]
+      },
+      {
+        "name": "Tool",
+        "signature": "ToolMenu Tool(string id, string name, string description, Func<ToolContext, Task> run, string? icon = null, params string[] keywords)",
+        "summary": "Registers an asynchronous handler and returns this menu. IDs must be unique across all groups, ignoring case.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Start with an ASCII letter or digit. Subsequent characters may also be dots, hyphens or underscores."
+          },
+          {
+            "name": "name",
+            "description": "Display name in the menu."
+          },
+          {
+            "name": "description",
+            "description": "Short description used in menus and search."
+          },
+          {
+            "name": "run",
+            "description": "Handler to await. Pass ToolContext.CancellationToken to cancellable operations."
+          },
+          {
+            "name": "icon",
+            "description": "Optional short glyph displayed alongside the command."
+          },
+          {
+            "name": "keywords",
+            "description": "Search aliases for this command."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.ConsoleKit",
+    "name": "BlockTitle",
+    "kind": "static class",
+    "summary": "Generates terminal lettering. Unsupported characters fall back to the original text.",
+    "members": [
+      {
+        "name": "Render",
+        "signature": "static string Render(string text, TitleStyle style)",
+        "summary": "Builds uncolored artwork for A–Z, digits, spaces, hyphens and periods. Extruded also supports + # _ & ! ? / and :.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Title to render. Unsupported characters switch the entire title to plain text."
+          },
+          {
+            "name": "style",
+            "description": "Lettering style for the generated banner."
+          }
+        ]
+      },
+      {
+        "name": "Render",
+        "signature": "static string Render(string text)",
+        "summary": "Supports A-Z, digits, spaces, hyphens and periods.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Title to render. Unsupported characters switch the entire title to plain text."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.ConsoleKit",
+    "name": "ConsoleApp",
+    "kind": "class",
+    "summary": "Hosts a menu in a terminal, or runs a single registered tool by ID.",
+    "members": [
+      {
+        "name": "ConsoleApp",
+        "signature": "ConsoleApp(string title)",
+        "summary": "Uses the title for the terminal window and automatic banner.",
+        "parameters": [
+          {
+            "name": "title",
+            "description": "Application title used for the window and banner."
+          }
+        ]
+      },
+      {
+        "name": "Title",
+        "signature": "string Title { get; }",
+        "summary": "Window title and compact header for small terminals.",
+        "parameters": []
+      },
+      {
+        "name": "Subtitle",
+        "signature": "string Subtitle { get; set; }",
+        "summary": "A short caption below the banner.",
+        "parameters": []
+      },
+      {
+        "name": "Display",
+        "signature": "ConsoleDisplay Display { get; }",
+        "summary": "Layout, animation and title settings for the interactive menu.",
+        "parameters": []
+      },
+      {
+        "name": "Banner",
+        "signature": "string? Banner { get; set; }",
+        "summary": "Overrides automatic lettering with custom artwork. Set to null for a one-line title.",
+        "parameters": []
+      },
+      {
+        "name": "Menu",
+        "signature": "ToolMenu Menu { get; }",
+        "summary": "Register tools, groups and modules here before starting the app.",
+        "parameters": []
+      },
+      {
+        "name": "Themes",
+        "signature": "List<ConsoleTheme> Themes { get; }",
+        "summary": "Available palettes. The first is the default when no preference exists.",
+        "parameters": []
+      },
+      {
+        "name": "PreferencesPath",
+        "signature": "string? PreferencesPath { get; set; }",
+        "summary": "Optional JSON file for theme and favorites. Leave null to keep changes in memory.",
+        "parameters": []
+      },
+      {
+        "name": "RunAsync",
+        "signature": "Task<int> RunAsync(string[]? args = null, CancellationToken cancellationToken = default)",
+        "summary": "Exit codes are 0 for success, 1 for failure, 2 for usage errors and 130 for cancellation.",
+        "parameters": [
+          {
+            "name": "args",
+            "description": "Command-line arguments without the executable name."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Pass a cancellation token to let the caller stop this operation."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.ConsoleKit",
+    "name": "ConsoleDisplay",
+    "kind": "record",
+    "summary": "Presentation options for the interactive console. Numbered plain mode stays unstyled.",
+    "members": [
+      {
+        "name": "ConsoleDisplay",
+        "signature": "ConsoleDisplay()",
+        "summary": "Creates console layout settings with the standard title, shortcuts and preview.",
+        "parameters": []
+      },
+      {
+        "name": "RenderMenu",
+        "signature": "Action<ConsoleFrame>? RenderMenu { get; set; }",
+        "summary": "Draw an entirely custom menu. The host still handles keys, resize events and clearing.",
+        "parameters": []
+      },
+      {
+        "name": "AnimationMilliseconds",
+        "signature": "int AnimationMilliseconds { get; set; }",
+        "summary": "Duration of the introductory title animation, in milliseconds.",
+        "parameters": []
+      },
+      {
+        "name": "TitleStyle",
+        "signature": "TitleStyle TitleStyle { get; set; }",
+        "summary": "Automatic title design. A custom banner takes precedence.",
+        "parameters": []
+      },
+      {
+        "name": "Animate",
+        "signature": "bool Animate { get; set; }",
+        "summary": "Allow a brief title animation at launch. Reduced motion settings take precedence.",
+        "parameters": []
+      },
+      {
+        "name": "ShowIcons",
+        "signature": "bool ShowIcons { get; set; }",
+        "summary": "Display a glyph beside each menu item when space allows.",
+        "parameters": []
+      },
+      {
+        "name": "ShowDescriptions",
+        "signature": "bool ShowDescriptions { get; set; }",
+        "summary": "Show menu descriptions beside or beneath their names.",
+        "parameters": []
+      },
+      {
+        "name": "ShowPreview",
+        "signature": "bool ShowPreview { get; set; }",
+        "summary": "Show context for the highlighted entry above the shortcut bar.",
+        "parameters": []
+      },
+      {
+        "name": "Compact",
+        "signature": "bool Compact { get; set; }",
+        "summary": "Use a one-line heading and tightly spaced menu rows.",
+        "parameters": []
+      },
+      {
+        "name": "MaxWidth",
+        "signature": "int MaxWidth { get; set; }",
+        "summary": "Maximum content width in columns. Values below 24 use 24. The window may be narrower.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.ConsoleKit",
+    "name": "ConsoleEntry",
+    "kind": "record",
+    "summary": "A single option in an interactive frame. Item is null for host-provided options.",
+    "members": [
+      {
+        "name": "ConsoleEntry",
+        "signature": "ConsoleEntry(string Name, string Description, string Detail, MenuItem? Item, bool Starred)",
+        "summary": "A single option in an interactive frame. Item is null for host-provided options.",
+        "parameters": [
+          {
+            "name": "Name",
+            "description": "Primary text of the menu row."
+          },
+          {
+            "name": "Description",
+            "description": "Supporting text, such as the parent menu of a search result."
+          },
+          {
+            "name": "Detail",
+            "description": "Short annotation, such as a submenu's item count."
+          },
+          {
+            "name": "Item",
+            "description": "The menu item, or null for a row supplied by the host."
+          },
+          {
+            "name": "Starred",
+            "description": "True if this tool is in the user's favorites."
+          }
+        ]
+      },
+      {
+        "name": "Name",
+        "signature": "string Name { get; init; }",
+        "summary": "Primary text of the menu row.",
+        "parameters": []
+      },
+      {
+        "name": "Description",
+        "signature": "string Description { get; init; }",
+        "summary": "Supporting text, such as the parent menu of a search result.",
+        "parameters": []
+      },
+      {
+        "name": "Detail",
+        "signature": "string Detail { get; init; }",
+        "summary": "Short annotation, such as a submenu's item count.",
+        "parameters": []
+      },
+      {
+        "name": "Item",
+        "signature": "MenuItem? Item { get; init; }",
+        "summary": "The menu item, or null for a row supplied by the host.",
+        "parameters": []
+      },
+      {
+        "name": "Starred",
+        "signature": "bool Starred { get; init; }",
+        "summary": "True if this tool is in the user's favorites.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.ConsoleKit",
+    "name": "ConsoleFrame",
+    "kind": "class",
+    "summary": "Draw a menu in the provided terminal bounds. Navigation, search, resizing, clearing and input stay with the host. Pass unescaped text to Line. Content is clipped to the available cells.",
+    "members": [
+      {
+        "name": "Width",
+        "signature": "int Width { get; }",
+        "summary": "Usable columns.",
+        "parameters": []
+      },
+      {
+        "name": "Height",
+        "signature": "int Height { get; }",
+        "summary": "Usable lines.",
+        "parameters": []
+      },
+      {
+        "name": "Theme",
+        "signature": "ConsoleTheme Theme { get; }",
+        "summary": "Selected palette, including live previews.",
+        "parameters": []
+      },
+      {
+        "name": "Path",
+        "signature": "string Path { get; }",
+        "summary": "Current breadcrumb or search phrase.",
+        "parameters": []
+      },
+      {
+        "name": "Rows",
+        "signature": "IReadOnlyList<ConsoleEntry> Rows { get; }",
+        "summary": "All choices for this screen.",
+        "parameters": []
+      },
+      {
+        "name": "Index",
+        "signature": "int Index { get; }",
+        "summary": "Zero-based selection, or zero in an empty result set.",
+        "parameters": []
+      },
+      {
+        "name": "Help",
+        "signature": "string Help { get; }",
+        "summary": "Keyboard hints for the active screen.",
+        "parameters": []
+      },
+      {
+        "name": "Notice",
+        "signature": "string? Notice { get; }",
+        "summary": "Optional notice, such as an error saving preferences.",
+        "parameters": []
+      },
+      {
+        "name": "Animation",
+        "signature": "double Animation { get; }",
+        "summary": "Startup animation position, from 0 to 1. Always 1 with motion disabled.",
+        "parameters": []
+      },
+      {
+        "name": "Remaining",
+        "signature": "int Remaining { get; }",
+        "summary": "Remaining lines before clipping.",
+        "parameters": []
+      },
+      {
+        "name": "Line",
+        "signature": "void Line(string text = \"\", int? color = null, int? background = null, bool bold = false)",
+        "summary": "Append a line of text with optional RGB foreground and background colors.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Plain text for the row. Long content is clipped to the available columns."
+          },
+          {
+            "name": "color",
+            "description": "24-bit RGB foreground, or null for the theme text color."
+          },
+          {
+            "name": "background",
+            "description": "Optional RGB color across the row, including trailing padding."
+          },
+          {
+            "name": "bold",
+            "description": "Request bold text on terminals that support it."
+          }
+        ]
+      },
+      {
+        "name": "Visible",
+        "signature": "IEnumerable<(ConsoleEntry Entry, int Number, bool Active)> Visible(int reservedLines = 0)",
+        "summary": "Return a window of options that always includes the selection when space permits.",
+        "parameters": [
+          {
+            "name": "reservedLines",
+            "description": "Leave this many rows free for the footer or other content."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.ConsoleKit",
+    "name": "ConsoleTheme",
+    "kind": "record",
+    "summary": "Colors are 24-bit RGB numbers (for example, 0x66E3CE).",
+    "members": [
+      {
+        "name": "ConsoleTheme",
+        "signature": "ConsoleTheme(string Name, int Accent, int Secondary, int Selection, int Text = 0xECF2FC, int Muted = 0xA2B1C8, int Success = 0x7FE6AB, int Warning = 0xFFD580, int Error = 0xFF8994, int Background = 0x0D1422)",
+        "summary": "Colors are 24-bit RGB numbers (for example, 0x66E3CE).",
+        "parameters": [
+          {
+            "name": "Name",
+            "description": "Palette name shown in the theme picker and used by --theme."
+          },
+          {
+            "name": "Accent",
+            "description": "Primary highlight color for headings and controls."
+          },
+          {
+            "name": "Secondary",
+            "description": "Second accent for the title gradient and separators."
+          },
+          {
+            "name": "Selection",
+            "description": "Background behind selected items."
+          },
+          {
+            "name": "Text",
+            "description": "Default foreground color for readable content."
+          },
+          {
+            "name": "Muted",
+            "description": "Secondary text color for descriptions and hints."
+          },
+          {
+            "name": "Success",
+            "description": "Foreground color for successful results."
+          },
+          {
+            "name": "Warning",
+            "description": "Color for validation messages and recoverable issues."
+          },
+          {
+            "name": "Error",
+            "description": "Foreground color for failures."
+          },
+          {
+            "name": "Background",
+            "description": "Base color behind the interface."
+          }
+        ]
+      },
+      {
+        "name": "Name",
+        "signature": "string Name { get; init; }",
+        "summary": "Palette name shown in the theme picker and used by --theme.",
+        "parameters": []
+      },
+      {
+        "name": "Accent",
+        "signature": "int Accent { get; init; }",
+        "summary": "Primary highlight color for headings and controls.",
+        "parameters": []
+      },
+      {
+        "name": "Secondary",
+        "signature": "int Secondary { get; init; }",
+        "summary": "Second accent for the title gradient and separators.",
+        "parameters": []
+      },
+      {
+        "name": "Selection",
+        "signature": "int Selection { get; init; }",
+        "summary": "Background behind selected items.",
+        "parameters": []
+      },
+      {
+        "name": "Text",
+        "signature": "int Text { get; init; }",
+        "summary": "Default foreground color for readable content.",
+        "parameters": []
+      },
+      {
+        "name": "Muted",
+        "signature": "int Muted { get; init; }",
+        "summary": "Secondary text color for descriptions and hints.",
+        "parameters": []
+      },
+      {
+        "name": "Success",
+        "signature": "int Success { get; init; }",
+        "summary": "Foreground color for successful results.",
+        "parameters": []
+      },
+      {
+        "name": "Warning",
+        "signature": "int Warning { get; init; }",
+        "summary": "Color for validation messages and recoverable issues.",
+        "parameters": []
+      },
+      {
+        "name": "Error",
+        "signature": "int Error { get; init; }",
+        "summary": "Foreground color for failures.",
+        "parameters": []
+      },
+      {
+        "name": "Background",
+        "signature": "int Background { get; init; }",
+        "summary": "Base color behind the interface.",
+        "parameters": []
+      },
+      {
+        "name": "Forge",
+        "signature": "static ConsoleTheme Forge { get; }",
+        "summary": "The default palette, with warm orange and cream on graphite.",
+        "parameters": []
+      },
+      {
+        "name": "Aurora",
+        "signature": "static ConsoleTheme Aurora { get; }",
+        "summary": "Cool teal and blue.",
+        "parameters": []
+      },
+      {
+        "name": "Ember",
+        "signature": "static ConsoleTheme Ember { get; }",
+        "summary": "Peach and coral on a dark background.",
+        "parameters": []
+      },
+      {
+        "name": "Iris",
+        "signature": "static ConsoleTheme Iris { get; }",
+        "summary": "Lavender and pink on a violet background.",
+        "parameters": []
+      },
+      {
+        "name": "Grove",
+        "signature": "static ConsoleTheme Grove { get; }",
+        "summary": "Light green and mint on a dark green background.",
+        "parameters": []
+      },
+      {
+        "name": "Paper",
+        "signature": "static ConsoleTheme Paper { get; }",
+        "summary": "High-contrast dark text on a light surface.",
+        "parameters": []
+      },
+      {
+        "name": "Presets",
+        "signature": "static IReadOnlyList<ConsoleTheme> Presets { get; }",
+        "summary": "All included themes, in menu order.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.ConsoleKit",
+    "name": "TitleStyle",
+    "kind": "enum",
+    "summary": "Style of the generated title when the terminal has room for artwork.",
+    "members": [
+      {
+        "name": "Outline",
+        "signature": "Outline = 0",
+        "summary": "Thin lettering with rounded Unicode corners.",
+        "parameters": []
+      },
+      {
+        "name": "Ascii",
+        "signature": "Ascii = 1",
+        "summary": "Line lettering using ASCII characters only.",
+        "parameters": []
+      },
+      {
+        "name": "Block",
+        "signature": "Block = 2",
+        "summary": "Solid pixel lettering.",
+        "parameters": []
+      },
+      {
+        "name": "Compact",
+        "signature": "Compact = 3",
+        "summary": "A single line of ordinary text.",
+        "parameters": []
+      },
+      {
+        "name": "Extruded",
+        "signature": "Extruded = 4",
+        "summary": "Broad Unicode lettering with a beveled face, shaded sides and a cast shadow.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Desktop",
+    "name": "BrandStyle",
+    "kind": "enum",
+    "summary": "Controls how the title is displayed in the navigation rail.",
+    "members": [
+      {
+        "name": "Wordmark",
+        "signature": "Wordmark = 0",
+        "summary": "Typeset the application name.",
+        "parameters": []
+      },
+      {
+        "name": "Ascii",
+        "signature": "Ascii = 1",
+        "summary": "Render a compact ASCII banner.",
+        "parameters": []
+      },
+      {
+        "name": "Banner",
+        "signature": "Banner = 2",
+        "summary": "Use the application's custom multiline banner.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Desktop",
+    "name": "DesktopHost",
+    "kind": "static class",
+    "summary": "Start a native desktop window from the same object used by the CLI.",
+    "members": [
+      {
+        "name": "CreateDesktopWindow",
+        "signature": "static Window CreateDesktopWindow(this ConsoleApp app, DesktopOptions? options = null)",
+        "summary": "Create a window for embedding in an existing STA WPF application.",
+        "parameters": [
+          {
+            "name": "app",
+            "description": "Existing ConsoleApp whose menu, tools and themes will be shared."
+          },
+          {
+            "name": "options",
+            "description": "Optional window layout, theme and custom rendering choices."
+          }
+        ]
+      },
+      {
+        "name": "RunDesktop",
+        "signature": "static int RunDesktop(this ConsoleApp app, DesktopOptions? options = null)",
+        "summary": "Open a standalone desktop app. This call returns once its window closes.",
+        "parameters": [
+          {
+            "name": "app",
+            "description": "Existing ConsoleApp whose menu, tools and themes will be shared."
+          },
+          {
+            "name": "options",
+            "description": "Optional window layout, theme and custom rendering choices."
+          }
+        ]
+      },
+      {
+        "name": "RunWithDesktopAsync",
+        "signature": "static Task<int> RunWithDesktopAsync(this ConsoleApp app, string[] args, DesktopOptions? options = null)",
+        "summary": "Use --gui for Windows or pass the usual CLI arguments. Supports --gui run ID, --theme and --no-animation.",
+        "parameters": [
+          {
+            "name": "app",
+            "description": "Existing ConsoleApp whose menu, tools and themes will be shared."
+          },
+          {
+            "name": "args",
+            "description": "Command-line arguments without the executable name."
+          },
+          {
+            "name": "options",
+            "description": "Optional window layout, theme and custom rendering choices."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Desktop",
+    "name": "DesktopOptions",
+    "kind": "class",
+    "summary": "Customize the Windows shell. All options are optional.",
+    "members": [
+      {
+        "name": "DesktopOptions",
+        "signature": "DesktopOptions()",
+        "summary": "Starts with the default desktop layout and appearance.",
+        "parameters": []
+      },
+      {
+        "name": "Width",
+        "signature": "double Width { get; set; }",
+        "summary": "Initial width in device-independent pixels.",
+        "parameters": []
+      },
+      {
+        "name": "Height",
+        "signature": "double Height { get; set; }",
+        "summary": "Initial height in device-independent pixels.",
+        "parameters": []
+      },
+      {
+        "name": "Font",
+        "signature": "string Font { get; set; }",
+        "summary": "Font for interface text. The default follows the Windows type scale.",
+        "parameters": []
+      },
+      {
+        "name": "CodeFont",
+        "signature": "string CodeFont { get; set; }",
+        "summary": "Font for tool output and code.",
+        "parameters": []
+      },
+      {
+        "name": "Radius",
+        "signature": "double Radius { get; set; }",
+        "summary": "Corner radius for controls and panels.",
+        "parameters": []
+      },
+      {
+        "name": "TileWidth",
+        "signature": "double TileWidth { get; set; }",
+        "summary": "Minimum tile width used when reflowing the grid.",
+        "parameters": []
+      },
+      {
+        "name": "SidebarWidth",
+        "signature": "double SidebarWidth { get; set; }",
+        "summary": "Width of the category sidebar before it collapses.",
+        "parameters": []
+      },
+      {
+        "name": "MaxColumns",
+        "signature": "int MaxColumns { get; set; }",
+        "summary": "Maximum columns in the responsive grid.",
+        "parameters": []
+      },
+      {
+        "name": "Layout",
+        "signature": "LibraryLayout Layout { get; set; }",
+        "summary": "Card or list layout for the initial page.",
+        "parameters": []
+      },
+      {
+        "name": "TitleStyle",
+        "signature": "BrandStyle TitleStyle { get; set; }",
+        "summary": "Title style. For custom artwork use Brand instead.",
+        "parameters": []
+      },
+      {
+        "name": "Animate",
+        "signature": "bool Animate { get; set; }",
+        "summary": "Set to false to prevent transitions and decorative motion.",
+        "parameters": []
+      },
+      {
+        "name": "TransitionMilliseconds",
+        "signature": "int TransitionMilliseconds { get; set; }",
+        "summary": "Duration of page transitions in milliseconds.",
+        "parameters": []
+      },
+      {
+        "name": "ShowIcons",
+        "signature": "bool ShowIcons { get; set; }",
+        "summary": "Display tool icons on cards and rows.",
+        "parameters": []
+      },
+      {
+        "name": "ShowDescriptions",
+        "signature": "bool ShowDescriptions { get; set; }",
+        "summary": "Display descriptions on cards and rows.",
+        "parameters": []
+      },
+      {
+        "name": "ShowArtwork",
+        "signature": "bool ShowArtwork { get; set; }",
+        "summary": "Display the header illustration.",
+        "parameters": []
+      },
+      {
+        "name": "WindowIcon",
+        "signature": "ImageSource? WindowIcon { get; set; }",
+        "summary": "Optional taskbar and title icon. For example use a BitmapImage.",
+        "parameters": []
+      },
+      {
+        "name": "Brand",
+        "signature": "Func<ConsoleTheme, FrameworkElement>? Brand { get; set; }",
+        "summary": "Override the entire sidebar brand with a fresh WPF element.",
+        "parameters": []
+      },
+      {
+        "name": "Artwork",
+        "signature": "Func<ConsoleTheme, FrameworkElement>? Artwork { get; set; }",
+        "summary": "Override the responsive library header illustration.",
+        "parameters": []
+      },
+      {
+        "name": "Icon",
+        "signature": "Func<MenuItem, ConsoleTheme, FrameworkElement?>? Icon { get; set; }",
+        "summary": "Custom tool and group icon factory. Return null for the default.",
+        "parameters": []
+      },
+      {
+        "name": "Card",
+        "signature": "Func<Tool, ConsoleTheme, FrameworkElement>? Card { get; set; }",
+        "summary": "Custom tool card content. The shell handles opening the tool and favorites.",
+        "parameters": []
+      },
+      {
+        "name": "StartTool",
+        "signature": "string? StartTool { get; set; }",
+        "summary": "Optional initial tool ID. The default opens the library.",
+        "parameters": []
+      },
+      {
+        "name": "Theme",
+        "signature": "string? Theme { get; set; }",
+        "summary": "Optional initial theme name, overriding the saved preference for this launch.",
+        "parameters": []
+      },
+      {
+        "name": "Views",
+        "signature": "Dictionary<string, Func<DesktopView, FrameworkElement>> Views { get; }",
+        "summary": "Bind a tool ID to a completely custom desktop view, keeping its regular CLI handler.",
+        "parameters": []
+      },
+      {
+        "name": "ConfigureWindow",
+        "signature": "Action<Window>? ConfigureWindow { get; set; }",
+        "summary": "Customize the window before it is shown, including resources or native window events.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Desktop",
+    "name": "DesktopView",
+    "kind": "record",
+    "summary": "Information supplied to custom desktop views.",
+    "members": [
+      {
+        "name": "DesktopView",
+        "signature": "DesktopView(Tool Tool, ConsoleTheme Theme, CancellationToken CancellationToken, Action Back)",
+        "summary": "Information supplied to custom desktop views.",
+        "parameters": [
+          {
+            "name": "Tool",
+            "description": "Command that opened this view."
+          },
+          {
+            "name": "Theme",
+            "description": "Active color palette for this view."
+          },
+          {
+            "name": "CancellationToken",
+            "description": "Pass this to background work so it can stop when the view closes."
+          },
+          {
+            "name": "Back",
+            "description": "Invoke this action to leave the custom view."
+          }
+        ]
+      },
+      {
+        "name": "Tool",
+        "signature": "Tool Tool { get; init; }",
+        "summary": "Command that opened this view.",
+        "parameters": []
+      },
+      {
+        "name": "Theme",
+        "signature": "ConsoleTheme Theme { get; init; }",
+        "summary": "Active color palette for this view.",
+        "parameters": []
+      },
+      {
+        "name": "CancellationToken",
+        "signature": "CancellationToken CancellationToken { get; init; }",
+        "summary": "Pass this to background work so it can stop when the view closes.",
+        "parameters": []
+      },
+      {
+        "name": "Back",
+        "signature": "Action Back { get; init; }",
+        "summary": "Invoke this action to leave the custom view.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Desktop",
+    "name": "LibraryLayout",
+    "kind": "enum",
+    "summary": "Default layout of the command library.",
+    "members": [
+      {
+        "name": "Grid",
+        "signature": "Grid = 0",
+        "summary": "Responsive grid of tool cards.",
+        "parameters": []
+      },
+      {
+        "name": "List",
+        "signature": "List = 1",
+        "summary": "Compact rows with descriptions.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Discord",
+    "name": "BotPermissions",
+    "kind": "enum",
+    "summary": "Permission presets requested by a Discord bot invite. Server and channel settings still apply.",
+    "members": [
+      {
+        "name": "None",
+        "signature": "None = 0",
+        "summary": "Request no additional permissions.",
+        "parameters": []
+      },
+      {
+        "name": "SendMessages",
+        "signature": "SendMessages = 3072",
+        "summary": "View channels and send messages.",
+        "parameters": []
+      },
+      {
+        "name": "EmbedLinks",
+        "signature": "EmbedLinks = 19456",
+        "summary": "View channels, send messages and embed links.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Discord",
+    "name": "DiscordEmbed",
+    "kind": "record",
+    "summary": "A Discord card with a 24-bit RGB accent color.",
+    "members": [
+      {
+        "name": "DiscordEmbed",
+        "signature": "DiscordEmbed(string Title, string Description, int Color = 0x5865F2)",
+        "summary": "A Discord card with a 24-bit RGB accent color.",
+        "parameters": [
+          {
+            "name": "Title",
+            "description": "A nonblank heading of up to 256 characters."
+          },
+          {
+            "name": "Description",
+            "description": "A nonblank body of up to 4096 characters."
+          },
+          {
+            "name": "Color",
+            "description": "The accent color as an integer from 0x000000 to 0xFFFFFF."
+          }
+        ]
+      },
+      {
+        "name": "MaxTitleLength",
+        "signature": "const int MaxTitleLength = 256",
+        "summary": "Maximum title length in UTF-16 code units.",
+        "parameters": []
+      },
+      {
+        "name": "MaxDescriptionLength",
+        "signature": "const int MaxDescriptionLength = 4096",
+        "summary": "Maximum description length in UTF-16 code units.",
+        "parameters": []
+      },
+      {
+        "name": "Title",
+        "signature": "string Title { get; init; }",
+        "summary": "A nonblank heading of up to 256 characters.",
+        "parameters": []
+      },
+      {
+        "name": "Description",
+        "signature": "string Description { get; init; }",
+        "summary": "A nonblank body of up to 4096 characters.",
+        "parameters": []
+      },
+      {
+        "name": "Color",
+        "signature": "int Color { get; init; }",
+        "summary": "The accent color as an integer from 0x000000 to 0xFFFFFF.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Discord",
+    "name": "DiscordIds",
+    "kind": "static class",
+    "summary": "Offline helpers for public Discord IDs. These methods never open a browser or contact Discord.",
+    "members": [
+      {
+        "name": "IsValid",
+        "signature": "static bool IsValid(string? id)",
+        "summary": "Check the decimal format and unsigned 64-bit range of a nonzero ID. Existence is not checked.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Discord snowflake ID as a string of decimal digits."
+          }
+        ]
+      },
+      {
+        "name": "CreatedAt",
+        "signature": "static DateTimeOffset CreatedAt(string id)",
+        "summary": "Read the UTC creation time encoded in a Discord snowflake, with millisecond precision.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Discord snowflake ID as a string of decimal digits."
+          }
+        ]
+      },
+      {
+        "name": "BotInvite",
+        "signature": "static Uri BotInvite(string applicationId, BotPermissions permissions = BotPermissions.None)",
+        "summary": "Build a server installation link for a bot using its public application ID.",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "description": "Public Discord application ID from the developer portal."
+          },
+          {
+            "name": "permissions",
+            "description": "Permissions the installation link will request. The default requests none."
+          }
+        ]
+      },
+      {
+        "name": "MessageLink",
+        "signature": "static Uri MessageLink(string serverId, string channelId, string messageId)",
+        "summary": "Build a link to a server message. Readers still need access to the channel.",
+        "parameters": [
+          {
+            "name": "serverId",
+            "description": "ID of the server containing the message."
+          },
+          {
+            "name": "channelId",
+            "description": "ID of the channel or thread containing the message."
+          },
+          {
+            "name": "messageId",
+            "description": "ID of the message to open."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Discord",
+    "name": "DiscordWebhook",
+    "kind": "class",
+    "summary": "Posts to a Discord text channel. Keep the webhook URL private.",
+    "members": [
+      {
+        "name": "DiscordWebhook",
+        "signature": "DiscordWebhook(string url)",
+        "summary": "Creates a reusable client from a webhook URL copied from Discord channel settings.",
+        "parameters": [
+          {
+            "name": "url",
+            "description": "Private webhook URL copied from Discord channel settings. Keep it out of logs."
+          }
+        ]
+      },
+      {
+        "name": "MaxContentLength",
+        "signature": "const int MaxContentLength = 2000",
+        "summary": "Maximum message length in UTF-16 code units, excluding the embed.",
+        "parameters": []
+      },
+      {
+        "name": "IsValidUrl",
+        "signature": "static bool IsValidUrl(string? url)",
+        "summary": "Checks the URL format locally, without contacting Discord.",
+        "parameters": [
+          {
+            "name": "url",
+            "description": "Private webhook URL copied from Discord channel settings. Keep it out of logs."
+          }
+        ]
+      },
+      {
+        "name": "SendAsync",
+        "signature": "Task SendAsync(string? content = null, DiscordEmbed? embed = null, CancellationToken cancellationToken = default)",
+        "summary": "Send text, one embed, or both. Mentions are disabled and the client never retries.",
+        "parameters": [
+          {
+            "name": "content",
+            "description": "Message text of up to 2,000 characters. Supply text, an embed or both."
+          },
+          {
+            "name": "embed",
+            "description": "Optional card with a title, description and RGB color."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Pass a cancellation token to let the caller stop this operation."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Discord",
+    "name": "DiscordWebhookException",
+    "kind": "class",
+    "summary": "A delivery failure that can be displayed without exposing the webhook URL.",
+    "members": [
+      {
+        "name": "StatusCode",
+        "signature": "HttpStatusCode? StatusCode { get; }",
+        "summary": "The HTTP status returned by Discord, or null if no response was available.",
+        "parameters": []
+      },
+      {
+        "name": "RetryAfter",
+        "signature": "TimeSpan? RetryAfter { get; }",
+        "summary": "The delay Discord requested after rate limiting, or null if unspecified.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Utilities",
+    "name": "FileChecksum",
+    "kind": "static class",
+    "summary": "Computes file checksums without loading the entire file into memory.",
+    "members": [
+      {
+        "name": "Sha256Async",
+        "signature": "static Task<string> Sha256Async(string path, CancellationToken cancellationToken = default, IProgress<double>? progress = null)",
+        "summary": "Streams a file into a lowercase SHA-256 digest. Optional progress reaches 1 on completion.",
+        "parameters": [
+          {
+            "name": "path",
+            "description": "Path to the file whose checksum you want."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Pass a cancellation token to let the caller stop this operation."
+          },
+          {
+            "name": "progress",
+            "description": "Receives the fraction read, reaching 1 when complete."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Utilities",
+    "name": "JsonTools",
+    "kind": "static class",
+    "summary": "Validates, indents, or compacts a single JSON value.",
+    "members": [
+      {
+        "name": "Format",
+        "signature": "static string Format(string json, bool indented = true)",
+        "summary": "Formats a single JSON value. Syntax errors include a one-based line and byte position.",
+        "parameters": [
+          {
+            "name": "json",
+            "description": "A JSON document or scalar value."
+          },
+          {
+            "name": "indented",
+            "description": "Use false to remove optional whitespace."
+          }
+        ]
+      },
+      {
+        "name": "Validate",
+        "signature": "static string? Validate(string json)",
+        "summary": "Returns null for valid JSON, otherwise a description of the problem.",
+        "parameters": [
+          {
+            "name": "json",
+            "description": "One JSON value or document to validate."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Utilities",
+    "name": "TextStatistics",
+    "kind": "record struct",
+    "summary": "Counts text as words, Unicode characters, lines, and UTF-8 bytes.",
+    "members": [
+      {
+        "name": "TextStatistics",
+        "signature": "TextStatistics(int Words, int Characters, int Lines, long Utf8Bytes)",
+        "summary": "Counts text as words, Unicode characters, lines, and UTF-8 bytes.",
+        "parameters": [
+          {
+            "name": "Words",
+            "description": "Runs of non-whitespace characters."
+          },
+          {
+            "name": "Characters",
+            "description": "Unicode grapheme clusters, including spaces and line breaks."
+          },
+          {
+            "name": "Lines",
+            "description": "Lines of text, including a final empty line after a trailing line break."
+          },
+          {
+            "name": "Utf8Bytes",
+            "description": "Size in UTF-8 bytes without a byte order mark."
+          }
+        ]
+      },
+      {
+        "name": "Words",
+        "signature": "int Words { get; init; }",
+        "summary": "Runs of non-whitespace characters.",
+        "parameters": []
+      },
+      {
+        "name": "Characters",
+        "signature": "int Characters { get; init; }",
+        "summary": "Unicode grapheme clusters, including spaces and line breaks.",
+        "parameters": []
+      },
+      {
+        "name": "Lines",
+        "signature": "int Lines { get; init; }",
+        "summary": "Lines of text, including a final empty line after a trailing line break.",
+        "parameters": []
+      },
+      {
+        "name": "Utf8Bytes",
+        "signature": "long Utf8Bytes { get; init; }",
+        "summary": "Size in UTF-8 bytes without a byte order mark.",
+        "parameters": []
+      },
+      {
+        "name": "Measure",
+        "signature": "static TextStatistics Measure(string text)",
+        "summary": "Measures the text as supplied. An empty string returns zero for all counts.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Original text, including whitespace and line breaks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Utilities",
+    "name": "UnixTime",
+    "kind": "static class",
+    "summary": "Converts Unix seconds and timestamp strings to DateTimeOffset values.",
+    "members": [
+      {
+        "name": "Parse",
+        "signature": "static DateTimeOffset Parse(string input)",
+        "summary": "Parses Unix seconds or an ISO 8601 timestamp with an explicit UTC offset or Z.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Unix seconds or an ISO 8601 timestamp with Z or a UTC offset."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Conversions",
+    "name": "ConversionTools",
+    "kind": "class",
+    "summary": "Registers the built-in conversions for any host that implements IToolUI.",
+    "members": [
+      {
+        "name": "ConversionTools",
+        "signature": "ConversionTools()",
+        "summary": "Creates the module to register with app.Menu.Add(new ConversionTools()).",
+        "parameters": []
+      },
+      {
+        "name": "PairCount",
+        "signature": "static int PairCount { get; }",
+        "summary": "Directed pairs across built-in unit categories and integer bases, excluding identities.",
+        "parameters": []
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Adds the Conversions menu with one tool per quantity and one integer base converter.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      },
+      {
+        "name": "RegisterCategory",
+        "signature": "static void RegisterCategory(ToolMenu menu, UnitCategory category)",
+        "summary": "Adds a single built-in or custom quantity to the supplied menu as convert.<id>.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          },
+          {
+            "name": "category",
+            "description": "Quantity to add to the menu, either built-in or custom."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Conversions",
+    "name": "IntegerBase",
+    "kind": "static class",
+    "summary": "Converts signed integers of arbitrary precision between positional bases 2 through 36.",
+    "members": [
+      {
+        "name": "PairCount",
+        "signature": "static int PairCount { get; }",
+        "summary": "Number of ordered pairs of different supported bases.",
+        "parameters": []
+      },
+      {
+        "name": "Convert",
+        "signature": "static string Convert(string value, int fromBase, int toBase, CancellationToken cancellationToken = default)",
+        "summary": "Accepts an optional leading sign and case-insensitive digits without prefixes. Returns an uppercase representation without leading zeros.",
+        "parameters": [
+          {
+            "name": "value",
+            "description": "Digits in the source base with an optional sign, for example -FF in base 16."
+          },
+          {
+            "name": "fromBase",
+            "description": "Radix of the input digits, from 2 through 36."
+          },
+          {
+            "name": "toBase",
+            "description": "Radix of the result, from 2 through 36."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Pass a cancellation token to let the caller stop this operation."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Conversions",
+    "name": "Unit",
+    "kind": "record",
+    "summary": "A unit on a linear scale, optionally shifted relative to a shared reference point.",
+    "members": [
+      {
+        "name": "Unit",
+        "signature": "Unit(string Symbol, string Name, double Scale, double Origin = 0, double Minimum = double.NegativeInfinity)",
+        "summary": "A unit on a linear scale, optionally shifted relative to a shared reference point.",
+        "parameters": [
+          {
+            "name": "Symbol",
+            "description": "Case-sensitive short identifier such as km or MiB."
+          },
+          {
+            "name": "Name",
+            "description": "Readable name for menus."
+          },
+          {
+            "name": "Scale",
+            "description": "Reference units per unit. For example, a kilometer spans 1000 meters."
+          },
+          {
+            "name": "Origin",
+            "description": "Reading at the shared reference point, e.g. 32 °F at 0 °C."
+          },
+          {
+            "name": "Minimum",
+            "description": "Smallest accepted input, used for absolute temperature scales."
+          }
+        ]
+      },
+      {
+        "name": "Symbol",
+        "signature": "string Symbol { get; init; }",
+        "summary": "Case-sensitive short identifier such as km or MiB.",
+        "parameters": []
+      },
+      {
+        "name": "Name",
+        "signature": "string Name { get; init; }",
+        "summary": "Readable name for menus.",
+        "parameters": []
+      },
+      {
+        "name": "Scale",
+        "signature": "double Scale { get; init; }",
+        "summary": "Reference units per unit. For example, a kilometer spans 1000 meters.",
+        "parameters": []
+      },
+      {
+        "name": "Origin",
+        "signature": "double Origin { get; init; }",
+        "summary": "Reading at the shared reference point, e.g. 32 °F at 0 °C.",
+        "parameters": []
+      },
+      {
+        "name": "Minimum",
+        "signature": "double Minimum { get; init; }",
+        "summary": "Smallest accepted input, used for absolute temperature scales.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Conversions",
+    "name": "UnitCategory",
+    "kind": "class",
+    "summary": "A set of units that measure the same quantity. All scales must use a common reference.",
+    "members": [
+      {
+        "name": "UnitCategory",
+        "signature": "UnitCategory(string id, string name, string description, params Unit[] units)",
+        "summary": "Creates a category with at least two units. The first two are the default source and target.",
+        "parameters": [
+          {
+            "name": "id",
+            "description": "Short category identifier used in convert.<id>."
+          },
+          {
+            "name": "name",
+            "description": "Display name in the menu."
+          },
+          {
+            "name": "description",
+            "description": "Short explanation shown alongside the menu entry."
+          },
+          {
+            "name": "units",
+            "description": "At least two units sharing a reference scale, with distinct case-sensitive symbols."
+          }
+        ]
+      },
+      {
+        "name": "Id",
+        "signature": "string Id { get; }",
+        "summary": "Short identifier used in the tool ID, such as length.",
+        "parameters": []
+      },
+      {
+        "name": "Name",
+        "signature": "string Name { get; }",
+        "summary": "Menu title for this quantity.",
+        "parameters": []
+      },
+      {
+        "name": "Description",
+        "signature": "string Description { get; }",
+        "summary": "Examples or context for choosing units.",
+        "parameters": []
+      },
+      {
+        "name": "Units",
+        "signature": "IReadOnlyList<Unit> Units { get; }",
+        "summary": "Units in display order.",
+        "parameters": []
+      },
+      {
+        "name": "PairCount",
+        "signature": "int PairCount { get; }",
+        "summary": "Number of directed conversions between different symbols.",
+        "parameters": []
+      },
+      {
+        "name": "Convert",
+        "signature": "double Convert(double value, string from, string to)",
+        "summary": "Converts a finite value using exact, case-sensitive symbols from this category.",
+        "parameters": [
+          {
+            "name": "value",
+            "description": "Finite measurement expressed in the source unit."
+          },
+          {
+            "name": "from",
+            "description": "Source unit symbol, matching the exact capitalization in Units."
+          },
+          {
+            "name": "to",
+            "description": "Target unit symbol, matching the exact capitalization in Units."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Conversions",
+    "name": "UnitConverter",
+    "kind": "static class",
+    "summary": "Built-in offline conversions. For example, UnitConverter.Convert(1, \"length\", \"mi\", \"km\").",
+    "members": [
+      {
+        "name": "Categories",
+        "signature": "static IReadOnlyList<UnitCategory> Categories { get; }",
+        "summary": "Available quantities, their symbols, and factors in menu order.",
+        "parameters": []
+      },
+      {
+        "name": "PairCount",
+        "signature": "static int PairCount { get; }",
+        "summary": "Number of directed nonidentity conversions across the built-in unit categories.",
+        "parameters": []
+      },
+      {
+        "name": "Convert",
+        "signature": "static double Convert(double value, string category, string from, string to)",
+        "summary": "Converts by category ID and case-sensitive unit symbols, such as MB and MiB.",
+        "parameters": [
+          {
+            "name": "value",
+            "description": "Finite measurement expressed in the source unit."
+          },
+          {
+            "name": "category",
+            "description": "Quantity ID, for example length or storage."
+          },
+          {
+            "name": "from",
+            "description": "Source unit symbol, matching the exact capitalization in Units."
+          },
+          {
+            "name": "to",
+            "description": "Target unit symbol, matching the exact capitalization in Units."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Workbench",
+    "name": "RgbColor",
+    "kind": "record struct",
+    "summary": "An opaque color with three 8-bit channels.",
+    "members": [
+      {
+        "name": "RgbColor",
+        "signature": "RgbColor(byte Red, byte Green, byte Blue)",
+        "summary": "An opaque color with three 8-bit channels.",
+        "parameters": [
+          {
+            "name": "Red",
+            "description": "Red channel intensity from 0 through 255."
+          },
+          {
+            "name": "Green",
+            "description": "Green channel intensity from 0 through 255."
+          },
+          {
+            "name": "Blue",
+            "description": "Blue channel intensity from 0 through 255."
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "signature": "byte Red { get; init; }",
+        "summary": "Red channel intensity from 0 through 255.",
+        "parameters": []
+      },
+      {
+        "name": "Green",
+        "signature": "byte Green { get; init; }",
+        "summary": "Green channel intensity from 0 through 255.",
+        "parameters": []
+      },
+      {
+        "name": "Blue",
+        "signature": "byte Blue { get; init; }",
+        "summary": "Blue channel intensity from 0 through 255.",
+        "parameters": []
+      },
+      {
+        "name": "Parse",
+        "signature": "static RgbColor Parse(string input)",
+        "summary": "Read three or six hexadecimal digits with an optional leading hash.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Three or six hexadecimal digits, optionally prefixed with #."
+          }
+        ]
+      },
+      {
+        "name": "Invert",
+        "signature": "RgbColor Invert()",
+        "summary": "Invert each RGB channel.",
+        "parameters": []
+      },
+      {
+        "name": "Mix",
+        "signature": "RgbColor Mix(RgbColor other, double fraction)",
+        "summary": "Interpolate RGB channels. The fraction ranges from 0 (this color) to 1 (the other color).",
+        "parameters": [
+          {
+            "name": "other",
+            "description": "Color to mix into the current color."
+          },
+          {
+            "name": "fraction",
+            "description": "Share of the other color, from 0 through 1. Use 0.5 for an even blend."
+          }
+        ]
+      },
+      {
+        "name": "ToCssRgb",
+        "signature": "string ToCssRgb()",
+        "summary": "Format the color as a CSS rgb() expression.",
+        "parameters": []
+      },
+      {
+        "name": "ToString",
+        "signature": "override string ToString()",
+        "summary": "Format the color as an uppercase six-digit hex value with a leading hash.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Workbench",
+    "name": "TableTransforms",
+    "kind": "static class",
+    "summary": "Convert text tables in memory. Invalid rows and inconsistent columns raise a FormatException.",
+    "members": [
+      {
+        "name": "CsvToJson",
+        "signature": "static string CsvToJson(string input)",
+        "summary": "Use CSV headers as JSON property names. Every field stays a string to preserve leading zeros.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Comma-separated text with a header row."
+          }
+        ]
+      },
+      {
+        "name": "JsonToCsv",
+        "signature": "static string JsonToCsv(string input)",
+        "summary": "Convert an array of flat JSON objects to CSV in the first object's field order. Null becomes empty.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "JSON array of objects with flat values."
+          }
+        ]
+      },
+      {
+        "name": "CsvToMarkdown",
+        "signature": "static string CsvToMarkdown(string input)",
+        "summary": "Convert comma-separated text with headers into a Markdown table.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Comma-separated text with a header row."
+          }
+        ]
+      },
+      {
+        "name": "TsvToMarkdown",
+        "signature": "static string TsvToMarkdown(string input)",
+        "summary": "Convert tab-separated text with headers into a Markdown table.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Tab-separated text with a header row."
+          }
+        ]
+      },
+      {
+        "name": "JsonToMarkdown",
+        "signature": "static string JsonToMarkdown(string input)",
+        "summary": "Convert an array of flat JSON objects into a Markdown table.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "JSON array of objects with flat values."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Workbench",
+    "name": "TextPipeline",
+    "kind": "class",
+    "summary": "An immutable sequence of text transformations. Branch a pipeline by calling TextPipeline.Then again.",
+    "members": [
+      {
+        "name": "From",
+        "signature": "static TextPipeline From(Func<string, string> step)",
+        "summary": "Start a pipeline with a standard transformation or your own function.",
+        "parameters": [
+          {
+            "name": "step",
+            "description": "Function that accepts text and returns the transformed text."
+          }
+        ]
+      },
+      {
+        "name": "Then",
+        "signature": "TextPipeline Then(Func<string, string> step)",
+        "summary": "Append a step and return a new pipeline. The previous pipeline stays available.",
+        "parameters": [
+          {
+            "name": "step",
+            "description": "Function that accepts text and returns the transformed text."
+          }
+        ]
+      },
+      {
+        "name": "Apply",
+        "signature": "string Apply(string input, CancellationToken cancellationToken = default)",
+        "summary": "Run the steps in order without a UI. Cancellation is checked between steps.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Pass a cancellation token to let the caller stop this operation."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Workbench",
+    "name": "TextTransforms",
+    "kind": "static class",
+    "summary": "Reusable identifier, list and encoding transformations. Line operations join results with LF.",
+    "members": [
+      {
+        "name": "TitleCase",
+        "signature": "static string TitleCase(string input)",
+        "summary": "Uppercase the first letter of each word using invariant title casing.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "CamelCase",
+        "signature": "static string CamelCase(string input)",
+        "summary": "Convert a phrase or existing identifier into camelCase.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "PascalCase",
+        "signature": "static string PascalCase(string input)",
+        "summary": "Convert a phrase or existing identifier into PascalCase.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "SnakeCase",
+        "signature": "static string SnakeCase(string input)",
+        "summary": "Join lowercase words with underscores.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "KebabCase",
+        "signature": "static string KebabCase(string input)",
+        "summary": "Join lowercase words with hyphens. Unicode letters are preserved.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "TrimLines",
+        "signature": "static string TrimLines(string input)",
+        "summary": "Remove spaces and other whitespace from both ends of each line.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "RemoveBlankLines",
+        "signature": "static string RemoveBlankLines(string input)",
+        "summary": "Remove blank lines and lines containing only whitespace.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "UniqueLines",
+        "signature": "static string UniqueLines(string input)",
+        "summary": "Keep only the first occurrence of each line, comparing exact case and whitespace.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "SortLines",
+        "signature": "static string SortLines(string input)",
+        "summary": "Sort lines ignoring case. Ties retain their original order.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "ReverseLines",
+        "signature": "static string ReverseLines(string input)",
+        "summary": "Reverse the order of the lines without changing individual lines.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "NumberLines",
+        "signature": "static string NumberLines(string input)",
+        "summary": "Prefix each line with its one-based position.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "ShuffleLines",
+        "signature": "static string ShuffleLines(string input)",
+        "summary": "Shuffle the lines without dropping duplicates.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "UrlDecode",
+        "signature": "static string UrlDecode(string input)",
+        "summary": "Decode percent-escaped UTF-8 in a URL component. Literal plus signs remain unchanged.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "A single percent-encoded URL component."
+          }
+        ]
+      },
+      {
+        "name": "Base64Encode",
+        "signature": "static string Base64Encode(string input)",
+        "summary": "Encode UTF-8 text as Base64.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Original text to transform."
+          }
+        ]
+      },
+      {
+        "name": "Base64Decode",
+        "signature": "static string Base64Decode(string input)",
+        "summary": "Decode Base64 containing UTF-8 text. Invalid Base64 and binary data raise a format error.",
+        "parameters": [
+          {
+            "name": "input",
+            "description": "Base64 text representing UTF-8 bytes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Workbench",
+    "name": "TransformMenuExtensions",
+    "kind": "static class",
+    "summary": "Register text transformations with input, output and validation shared by all Aeris interfaces.",
+    "members": [
+      {
+        "name": "Transform",
+        "signature": "static ToolMenu Transform(this ToolMenu menu, string id, string name, string description, Func<string, string> transform, string prompt = \"Enter text\", bool multiline = true, string? icon = null, params string[] keywords)",
+        "summary": "Register one function. Throw FormatException to display a helpful input error.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          },
+          {
+            "name": "id",
+            "description": "Unique command ID used for direct execution and favorites."
+          },
+          {
+            "name": "name",
+            "description": "Display name in the menu."
+          },
+          {
+            "name": "description",
+            "description": "Short explanation shown alongside the menu entry."
+          },
+          {
+            "name": "transform",
+            "description": "Function that accepts text and returns the transformed text."
+          },
+          {
+            "name": "prompt",
+            "description": "Caption shown when asking for the input text."
+          },
+          {
+            "name": "multiline",
+            "description": "Use a block editor when true or a single line when false."
+          },
+          {
+            "name": "icon",
+            "description": "Optional short glyph beside the menu entry."
+          },
+          {
+            "name": "keywords",
+            "description": "Additional search terms, such as common abbreviations."
+          }
+        ]
+      },
+      {
+        "name": "Transform",
+        "signature": "static ToolMenu Transform(this ToolMenu menu, string id, string name, string description, TextPipeline pipeline, string prompt = \"Enter text\", bool multiline = true, string? icon = null, params string[] keywords)",
+        "summary": "Register a pipeline. Set multiline to false for a single line of input.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          },
+          {
+            "name": "id",
+            "description": "Unique command ID used for direct execution and favorites."
+          },
+          {
+            "name": "name",
+            "description": "Display name in the menu."
+          },
+          {
+            "name": "description",
+            "description": "Short explanation shown alongside the menu entry."
+          },
+          {
+            "name": "pipeline",
+            "description": "Ordered text transformations to run on the submitted input."
+          },
+          {
+            "name": "prompt",
+            "description": "Caption shown when asking for the input text."
+          },
+          {
+            "name": "multiline",
+            "description": "Use a block editor when true or a single line when false."
+          },
+          {
+            "name": "icon",
+            "description": "Optional short glyph beside the menu entry."
+          },
+          {
+            "name": "keywords",
+            "description": "Additional search terms, such as common abbreviations."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Workbench",
+    "name": "WorkbenchTools",
+    "kind": "class",
+    "summary": "Offline conversions for any Aeris host. Add the whole module or register individual categories.",
+    "members": [
+      {
+        "name": "WorkbenchTools",
+        "signature": "WorkbenchTools()",
+        "summary": "Creates the module to register with app.Menu.Add(new WorkbenchTools()).",
+        "parameters": []
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Add five groups of local tools. The individual registration methods add commands directly.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      },
+      {
+        "name": "RegisterCase",
+        "signature": "static void RegisterCase(ToolMenu menu)",
+        "summary": "Add case conversion and naming commands to this menu.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      },
+      {
+        "name": "RegisterLines",
+        "signature": "static void RegisterLines(ToolMenu menu)",
+        "summary": "Add list operations and an example pipeline to this menu.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      },
+      {
+        "name": "RegisterEncoding",
+        "signature": "static void RegisterEncoding(ToolMenu menu)",
+        "summary": "Add URL, HTML and Base64 text conversions to this menu.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      },
+      {
+        "name": "RegisterTables",
+        "signature": "static void RegisterTables(ToolMenu menu)",
+        "summary": "Add CSV, JSON, TSV and Markdown conversions to this menu.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      },
+      {
+        "name": "RegisterColors",
+        "signature": "static void RegisterColors(ToolMenu menu)",
+        "summary": "Add RGB and hexadecimal color tools to this menu.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu for the registered commands."
+          }
+        ]
+      }
+    ]
+  }
+]
