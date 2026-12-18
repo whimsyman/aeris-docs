@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.zip binary
+*.nupkg binary
+*.woff2 binary
+*.png binary
+*.nuspec -text
+*.json -text
