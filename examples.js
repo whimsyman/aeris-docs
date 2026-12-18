@@ -50,20 +50,20 @@ export function initExamples(version){
     }
   });
 }
-export function showExamples({part,release,intro,footer}){
+export function showExamples({part,release,intro,contents}){
   const key=Object.hasOwn(samples,part)?part:'cli';
   const current=samples[key];
-  $('#main').innerHTML=`<div class="wide">
+  $('#main').innerHTML=`<div class="article"><div class="wide">
     ${intro('Getting started','Example projects','Explore complete C# projects from the guides. Each ZIP includes its project files, source code and NuGet configuration for AERIS '+release.version+'.')}
     <nav class="example-tabs" aria-label="Select an example">${Object.entries(samples).map(([id,p])=>
       `<a href="#/examples/${id}" ${id===key?'aria-current="page"':''}>${p.label}</a>`).join('')}</nav>
-    <div class="tabs"><h2>${current.name}</h2>${downloadButton(key)}</div>
+    <div class="tabs" id="files"><h2>${current.name}</h2>${downloadButton(key)}</div>
     <p>${current.description} <a href="#/${key}">Follow the walkthrough →</a></p>
     <div class="inspector"></div>
-    <h2>Run ${current.name}</h2>
+    <h2 id="run">Run ${current.name}</h2>
     <p>Extract the ZIP into an empty folder. ${key==='cli'?'Use the .NET 10 SDK on Windows, macOS or Linux.':'Use Windows with the .NET 10 SDK and Desktop Runtime.'} Open a terminal in the extracted folder. The first run restores packages from the AERIS feed.</p>
     ${snippet(current.run)}
     <p>Prefer a smaller project? <a href="#/starter">Build a custom project</a> or <a download href="./${esc(release.starter)}">download Orbit</a> for a single project with both interfaces.</p>
-    ${footer()}</div>`;
+    </div>${contents('examples/'+key,[['files',current.name+' files'],['run','Run '+current.name]])}</div>`;
   inspector($('.inspector'),materialize(current.files,release.version));
 }

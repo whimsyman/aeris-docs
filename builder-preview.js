@@ -45,7 +45,7 @@ export function preview(target,p,commands){
         ${(t.open||!isCli&&p.details)?'›':''}</button>`;
     }).join('')||'<p class="empty">Choose a command or add a custom tool.</p>';
     const chooser=hosts.length>1?`<div class="host-switch">${hosts.map(h=>`<button data-mode="${h}" aria-pressed="${h===host}">${h.toUpperCase()}</button>`).join('')}</div>`:'';
-    const toolbar=`<div class="mock-title">${icon(isCli?'terminal':mark)} ${!isCli&&p.brand==='Banner'?banner:title} <span>—　□　×</span></div>`;
+    const toolbar=`<div class="mock-title">${icon(isCli?'terminal':mark)} ${!isCli&&p.brand==='Banner'?banner:title} <span aria-hidden="true">−　□　×</span></div>`;
     const body=numbered?'<div class="numbered-box"></div>':isCli?`<div class="console-box">
         <div class="type-${p.banner?'Compact':heading}">${banner}</div>
         <div class="mock-line">${esc(p.subtitle)}<span>${esc(p.theme)}</span></div>
@@ -54,15 +54,17 @@ export function preview(target,p,commands){
         <div class="mock-foot">↑↓ Move　 Enter Open　 / Search　 Esc Back</div></div>`:
       `<div class="gui-box"><aside>${['',...categories].map((name,i)=>`<button data-group="${i}" class="${name===group?'chosen':''}">${esc(name||'All tools')}</button>`).join('')}</aside>
        <div><strong>${esc(group||'All tools')}</strong><div class="mock-list ${p.layout} ${p.dense?'tight':''}" style="--cols:${Math.min(3,Math.max(1,p.columns||1))}">${main}</div></div></div>`;
-    target.innerHTML=`<div class="preview-label"><strong>Menu preview</strong>${chooser}</div>
+    target.innerHTML=`<div class="preview-label"><strong>Menu preview</strong>${chooser}
+      <button type="button" data-restart aria-label="Restart menu" title="Restart the preview without changing project settings">${icon('restart')} Restart</button></div>
       <div class="mock ${isCli?'terminal-window':'desktop-window'}" style="--a:${c.Accent};--base:${c.Background};--fg:${c.Text};--selected:${c.Selection};--faint:${c.Muted};--corner:${p.radius}px">${toolbar}${body}</div>
       <div class="preview-caption">${tool?describe(tool):'Select an entry to inspect the menu. Layout is approximate.'}
         ${isCli?'':' <a href="#/gallery">See Windows screenshots →</a>'}</div>`;
     const mock=target.querySelector('.mock');
-    mock.style.fontFamily=JSON.stringify(isCli?p.terminalFont:p.font)+(isCli?', monospace':', sans-serif');
+    mock.style.fontFamily=JSON.stringify(isCli?p.terminalFont:p.font)+(isCli?', var(--mono)':', var(--sans)');
     target.querySelectorAll('button').forEach(b=>b.onclick=()=>{
       const d=b.dataset;
       if(d.mode){host=d.mode;group='';id=''}
+      else if('restart' in d){group='';id=''}
       else if(d.row!=null){
         const t=items[+d.row];
         if(t.open){group=t.open;id=''}else id=t.id;
@@ -71,6 +73,7 @@ export function preview(target,p,commands){
       const top=target.querySelector('.mock-list')?.scrollTop||0;
       draw();
       if(id)target.querySelector('.mock-list').scrollTop=top;
+      if('restart' in d)target.querySelector('[data-restart]').focus({preventScroll:true});
     });
     if(numbered)numberedPreview(target,p,home,all,glyph,describe);
   }

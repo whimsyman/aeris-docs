@@ -14,16 +14,18 @@ const number=(key,label,v,min,max)=>`<label>${label}<input type="number" data-ke
 const check=(key,label,value)=>`<label class="check"><input type="checkbox" data-key="${key}" name="${key}" ${value?'checked':''}>${label}</label>`;
 const intro=(title,detail)=>`<h2>${title}</h2><p class="small">${detail}</p>`;
 function setup(p,commands){
-  return `${intro('Project settings','Choose where your tools will run. You can change these settings at any time.')}
+  return `${intro('Project settings','Choose a project name and an interface for your C# toolkit.')}
     <div class="settings">${input('name','Project name',p.name,36)}${input('subtitle','Subtitle',p.subtitle,90)}</div>
     <h3>Interface</h3>
     <div class="host-options">${Object.entries(hosts).map(([key,name],i)=>`<button data-host="${key}" aria-pressed="${p.host===key}">${icon(['terminal','desktop','views'][i])}
-      <strong>${name}</strong><small>${key==='cli'?'Cross-platform':key==='gui'?'Windows · WPF':'Windows · two modes'}</small></button>`).join('')}</div>
+      <strong>${name}</strong><small>${key==='cli'?'Cross-platform':key==='gui'?'Windows · WPF':'Windows only'}</small></button>`).join('')}</div>
     <h3>Start with a collection</h3>
-    <p class="small">A collection replaces your built-in selection. Your custom tools stay in the project. Message sending is always opt-in.</p>
+    <p class="small">Replace built-in commands and keep your custom tools. Sending messages is opt-in.</p>
     <div class="presets">${presets.map(([name,...pkgs],i)=>{
       const ids=commands.filter(c=>pkgs.includes(packageOf(c))&&!sends.has(c.id));
-      return `<button data-preset="${i}" aria-pressed="${ids.length===p.picked.length&&ids.every(c=>p.picked.includes(c.id))}"><span>${name}</span><small>${i===4?'All offline commands':pkgs.join(' + ')||'Build from scratch'}</small></button>`;
+      return `<button data-preset="${i}" aria-pressed="${ids.length===p.picked.length&&ids.every(c=>p.picked.includes(c.id))}">
+        <span>${name}</span><span class="preset-count" title="Built-in commands">${ids.length}</span>
+        <small>${i===4?'All offline commands':pkgs.join(' + ')||'Build from scratch'}</small></button>`;
     }).join('')}</div>
     <div class="builder-next"><a class="action" href="#/building">Read the guide</a><a class="action primary" href="#/starter/commands">Choose commands ${icon('arrow')}</a></div>`;
 }
@@ -134,23 +136,36 @@ export function showStarter({release,commands,part}){
   const version=release.version;
   const main=$('#main');
   main.innerHTML=`<div class="studio">
-    <div class="studio-header"><h1>Project builder</h1>
+    <header class="studio-header">
+      <div><a class="studio-version" href="#/downloads">AERIS <span>/</span> v${esc(version)}</a><h1>Project builder</h1></div>
       <div class="controls"><a href="#/building">How it works</a>
-        <button class="action" id="import">Import settings</button><input hidden id="config" type="file" accept=".json,application/json">
+        <button class="action" id="import">${icon('upload')} Import settings</button><input hidden id="config" type="file" accept=".json,application/json">
         <button class="action primary" id="download">${icon('download')} Download ZIP</button>
       </div>
-    </div>
+    </header>
     <nav class="editor-tabs" aria-label="Builder steps">${Object.entries(tabs).map(([key,label])=>`<a href="${slug(key)}" ${key===tab?'aria-current="step"':''}>${label}</a>`).join('')}</nav>
+    <nav class="compact-steps" aria-label="Builder steps">
+      <label><select aria-label="Builder step">${Object.entries(tabs).map(([key,label],i)=>`<option value="${slug(key)}" ${key===tab?'selected':''}>${i+1}. ${label}</option>`).join('')}</select>${icon('expand')}</label>
+      ${tab==='source'?'':`<button aria-controls="project-preview" aria-expanded="false">${icon('terminal')} Preview</button>`}
+    </nav>
     <div id="builder-message" role="status"></div>
     <div class="editor-body ${tab==='source'?'show-source':''}">
       <section class="edit" id="builder"></section>
-      <aside class="project-summary">
+      <aside class="project-summary" id="project-preview">
         <div id="mock-preview"></div>
         <div id="project-info"></div>
         <p class="small">Your choices stay in this tab until you refresh it. Keep <code>aeris.json</code> from the ZIP to import your settings later.</p>
       </aside>
     </div></div>`;
   const panel=$('#builder');
+  const steps=$('.compact-steps'),toggle=steps.querySelector('button');
+  steps.querySelector('select').onchange=e=>{location.hash=e.target.value};
+  if(toggle)toggle.onclick=()=>{
+    const visible=$('.editor-body').classList.toggle('preview-open');
+    toggle.setAttribute('aria-expanded',String(visible));
+    toggle.innerHTML=visible?icon('arrow')+' Edit':icon('terminal')+' Preview';
+    steps.scrollIntoView({block:'start'});
+  };
   const update=()=>{
     const problem=panel.querySelector('[aria-invalid=true]')?'Complete the hex color or reset this palette.':validate(p,commands);
     $('#builder-message').textContent=problem;

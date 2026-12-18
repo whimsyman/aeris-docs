@@ -12,9 +12,12 @@ const paths = {
   external:'M6 18 18 6M6 6h12v12',
   expand:'M6 9l6 6 6-6',
   menu:'M3 5h18M3 12h18M3 19h18',
+  branch:'M4 8v8m0-8a3 3 0 1 0 0-6 3 3 0 1 0 0 6m0 8a3 3 0 1 0 0 6 3 3 0 1 0 0-6m16-8a3 3 0 1 0 0-6 3 3 0 1 0 0 6m0 0c0 9-9 4-13 10',
   github:'M9 22v-3.6c-4 1.1-4.3-1.9-6-2.7M15 22v-4a3.4 3.4 0 0 0-1-2.5c3.3-.4 6.6-1.6 6.6-7a5.4 5.4 0 0 0-1.5-3.7A5.2 5.2 0 0 0 19 1.5c-1.5 0-3 1-3.8 1.5a13 13 0 0 0-6.4 0C8 2.5 6.5 1.5 5 1.5a5.2 5.2 0 0 0-.1 3.3 5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.6 7A3.4 3.4 0 0 0 9 18',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
   download:'M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5',
+  upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
+  restart:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
   sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M20 20l-1.5-1.5M4 20l1.5-1.5M20 4l-1.5 1.5',
   moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -91,8 +94,10 @@ export function snippet(code,label='Terminal',lang='shell') {
     <pre class="${glyph}" tabindex="0"><code>${highlight(code,lang)}</code></pre></div>`;
 }
 export function table(head,rows,cls='') {
-  const row = (items,cell) => '<tr>'+items.map(v=>`<${cell}>${v}</${cell}>`).join('')+'</tr>';
-  return `<div class="table-scroll"><table class="${cls}"><thead>${row(head,'th')}</thead><tbody>${rows.map(r=>row(r,'td')).join('')}</tbody></table></div>`;
+  const labels=head.map((h,i)=>i&&head.length>2?` data-label="${esc(h.replace(/<[^>]+>/g,''))}"`:'');
+  const cells=row=>row.map((v,i)=>`<td${labels[i]}>${v}</td>`).join('');
+  return `<div class="table-scroll"><table class="${cls}"><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${cells(r)}</tr>`).join('')}</tbody></table></div>`;
 }
 export function block(b) {
   if(typeof b === 'string') return `<p>${inline(b)}</p>`;
@@ -127,9 +132,11 @@ export function initControls(){
     try{localStorage.setItem('aeris-theme',next)}catch{}
     theme();
   };
+  $('.mobile-links').innerHTML=$('.toplinks').innerHTML;
   $('#nav-toggle').onclick=()=>toggleNav(!document.body.classList.contains('nav-open'));
+  $('#browse').onclick=()=>toggleNav(true,true);
   $('#shade').onclick=()=>toggleNav(false);
-  matchMedia('(max-width:940px)').addEventListener('change',()=>toggleNav(false));
+  matchMedia('(max-width:760px)').addEventListener('change',()=>toggleNav(false));
   $('#main').addEventListener('click',async event=>{
     const wrap=event.target.closest('.wrap');
     if(wrap) wrap.setAttribute('aria-pressed',wrap.closest('.code').querySelector('pre').classList.toggle('wrapped'));
@@ -156,10 +163,19 @@ export async function copyText(text,src){
   clearTimeout(timeout);
   timeout=setTimeout(()=>$('#status').textContent='',2100);
 }
-export function toggleNav(open) {
+export function toggleNav(open,browse=false) {
+  const closing=document.body.classList.contains('nav-open')&&!open;
+  const opener=$('#browse').getAttribute('aria-expanded')==='true'?$('#browse'):$('#nav-toggle');
   document.body.classList.toggle('nav-open',open);
+  $('.mobile-links').hidden=browse;
+  $('#browse').setAttribute('aria-expanded',open&&browse);
   $('#nav-toggle').setAttribute('aria-expanded',open);
   $('#nav-toggle').setAttribute('aria-label',open?'Close navigation':'Open navigation');
   $('#main').inert=open;
-  if(open) $('#nav [aria-current]')?.focus();
+  $('.home-foot').inert=open;
+  if(open){
+    const current=browse?$('#nav [aria-current]'):$('.mobile-links a');
+    $('.nav').scrollTop=0;
+    current?.focus();
+  }else if(closing)opener.focus({preventScroll:true});
 }

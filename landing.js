@@ -33,7 +33,7 @@ export function showLanding(root,release){
       <div class="intro-copy">
         <a href="#/downloads" class="release-link"><b>v${v}</b> C# · .NET 10 library ${icon('arrow')}</a>
         <h1>An Extensible, Reusable <em>Interface System.</em></h1>
-        <p>Build a C# toolkit for the terminal and Windows desktop. Write each command once and use it in both menus.</p>
+        <p>Build C# tools for the command line and Windows desktop. Write each command once and use it in both menus.</p>
         <div class="home-actions">
           <a href="#/starter">Build a project ${icon('arrow')}</a>
           <a href="#/overview">Read the docs ${icon('book')}</a>
@@ -67,15 +67,7 @@ export function showLanding(root,release){
   <section class="inside home-wrap">
     <h2>Inside AERIS</h2>
     ${features.map(([slug,title,detail],i)=>`<a href="#/${slug}"><span>0${i+1}</span><strong>${title}</strong><span>${detail}</span>${icon('arrow')}</a>`).join('')}
-  </section>
-  <footer class="home-foot"><div class="home-wrap">
-    <a class="foot-brand" href="#/"><img alt="" src="./icon.svg" width="23" height="22"> AERIS</a>
-    <span>${meaning}</span>
-    <a href="#/downloads">v${v}</a>
-    <a href="https://github.com/whimsyman/aeris-docs">GitHub ${icon('external')}</a>
-    <button type="button">Back to top ↑</button>
-  </div></footer>`;
-  root.querySelector('.home-foot button').onclick=()=>{root.focus({preventScroll:true});scrollTo(0,0)};
+  </section>`;
   terminalDemo(root);
 }
 

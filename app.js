@@ -70,10 +70,17 @@ async function boot(){
     .replaceAll('{{version}}',release.version)
     .replace(/(dotnet add package Aeris\.\w+) --source/g,'$1 --version '+release.version+' --source'));
   $('#v').textContent='v'+release.version;
-  $('#nav').innerHTML=groups.map(([heading,glyph,items],index)=>`<section>
-    <h2><button aria-controls="pages-${index}" aria-expanded="${index<2}">${icon(glyph)}${esc(heading)}${icon('expand')}</button></h2>
-    <div id="pages-${index}" ${index<2?'':'hidden'}>`+items.map(([slug,title])=>
-    `<a href="#/${slug}">${esc(title)}</a>`).join('')+'</div></section>').join('');
+  $('.meaning').textContent=meaning;
+  $('.foot-version').textContent='v'+release.version;
+  $('.home-foot button').onclick=()=>{main.focus({preventScroll:true});scrollTo(0,0)};
+  const desktopNav=matchMedia('(min-width:761px)').matches;
+  $('#nav').innerHTML=groups.map(([heading,,items],index)=>{
+    const expanded=desktopNav||index<2;
+    return `<section>
+      <h2><button aria-controls="pages-${index}" aria-expanded="${expanded}">${esc(heading)}${icon('expand')}</button></h2>
+      <div id="pages-${index}" ${expanded?'':'hidden'}>`+items.map(([slug,title])=>
+      `<a href="#/${slug}">${esc(title)}</a>`).join('')+'</div></section>';
+  }).join('');
   $('#nav').onclick=e=>{
     const b=e.target.closest('button');
     if(b){
@@ -89,7 +96,7 @@ async function boot(){
     entries.push([title+' project','#/examples/'+id,'Examples','download',id+' download ZIP']);
   for(const g of guides) for(const s of g.sections)
     entries.push([s.title,'#/'+g.slug+'/'+sectionId(s.title),g.title,pageFor(g.slug).glyph,JSON.stringify(s.blocks)]);
-  ref=createReference({release,api,commands,guides,entries,pageFor,href,sectionId,intro,bundle,footer});
+  ref=createReference({release,api,commands,guides,entries,pageFor,href,sectionId,intro,bundle,contents,updateContents});
   initSearch(entries);
   window.addEventListener('hashchange',render);
   document.addEventListener('click',e=>{
@@ -100,22 +107,19 @@ async function boot(){
   render();
 }
 function updateContents(){
-  const links=document.querySelectorAll('.toc-list a');
+  const links=document.querySelectorAll('.toc-list a:not([hidden])');
   if(!links.length) return;
   let current=0;
   links.forEach((a,i)=>{
-    const h=document.getElementById(a.hash.split('/').pop());
+    const id=a.hash.split('/').pop();
+    const h=document.getElementById(id)||document.getElementById('member-'+id);
     if(h && h.getBoundingClientRect().top<128) current=i;
   });
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-2) current=links.length-1;
   links.forEach((a,i)=>a.classList.toggle('active',i===current));
 }
-function footer(){
-  return `<footer><span>AERIS &nbsp; · &nbsp; ${href('downloads','v'+release.version)}</span>
-    <a href="https://github.com/whimsyman/aeris-docs/issues">Report an issue ${icon('external')}</a></footer>`;
-}
 function intro(label,title,summary){
-  return `<div class="eyebrow">${esc(label)}</div><h1>${esc(title)}</h1><p class="lead">${inline(summary)}</p>`;
+  return `<div class="breadcrumb">${esc(label)}${icon('next')}<span>${esc(title)}</span></div><h1>${esc(title)}</h1><p class="lead">${inline(summary)}</p>`;
 }
 function bundle(){
   return `<a class="action" href="./${esc(release.zip)}" download>${icon('download')}Library ZIP · v${esc(release.version)}</a>`;
@@ -130,7 +134,7 @@ function contents(slug,rows){
       <a href="#/starter">${icon('tools')}Project builder</a>
       ${slug==='appearance'?'<a href="#/starter/appearance">'+icon('views')+'Edit appearance</a>':'<a href="#/appearance">'+icon('views')+'Appearance & themes</a>'}
       <a href="#/commands">${icon('list')}Command catalog</a>
-      <a href="https://github.com/whimsyman/aeris-docs">${icon('github')}Docs on GitHub ${icon('external')}</a>
+      <a href="https://github.com/whimsyman/aeris-docs/issues">${icon('github')}Report a problem ${icon('external')}</a>
     </div></aside>`;
 }
 function crumb(page,copy=false){
@@ -170,7 +174,7 @@ function overview(){
         <li>${href('starter','Generate a starter')} with a theme, a title style and ready-made commands.</li>
         <li>${href('prompts','Build a form')} that validates answers in both interfaces.</li>
         <li>${href('api','Browse the API')} for signatures and parameter details across ${release.packages.length} packages.</li>
-      </ul></section>${footer()}</article>${contents('overview',rows)}</div>`;
+      </ul></section></article>${contents('overview',rows)}</div>`;
 }
 function selectPackage(name){
   main.querySelectorAll('[data-package]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.package===name));
@@ -204,7 +208,7 @@ function article(guide,page){
     <details class="mobile-contents"><summary>On this page</summary>${rows.map(([id,title])=>href(page.slug+'/'+id,title)).join('')}</details>
     ${guide.sections.map(s=>`<section><h2 id="${sectionId(s.title)}">${href(guide.slug+'/'+sectionId(s.title),s.title)}</h2>
       ${s.blocks.map(block).join('')}</section>`).join('')}
-    <div class="paging">${link(pages[i-1],'prev','← Previous')}${link(pages[i+1],'next','Next →')}</div>${footer()}</article>
+    <div class="paging">${link(pages[i-1],'prev','← Previous')}${link(pages[i+1],'next','Next →')}</div></article>
     ${contents(page.slug,rows)}</div>`;
 }
 function titlePicker(){
@@ -239,7 +243,7 @@ function render(){
   document.title=slug?(type?.name||guide?.title||page?.title||'Page unavailable')+' · AERIS Docs':'AERIS · '+meaning;
   document.body.classList.toggle('landing',!slug);
   document.body.classList.toggle('editing',slug==='starter');
-  const area=['api','commands'].includes(slug)?'reference':slug==='starter'?'builder':slug==='examples'?'examples':slug==='downloads'?'downloads':'guides';
+  const area=['api','commands'].includes(slug)?'reference':slug==='starter'?'builder':slug==='examples'?'examples':'guides';
   document.querySelectorAll('#nav a,[data-area]').forEach(a=>{
     if(a.dataset.area?slug&&a.dataset.area===area:a.hash==='#/'+slug) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -249,7 +253,7 @@ function render(){
     active.parentElement.hidden=false;
     active.closest('section').querySelector('button').setAttribute('aria-expanded','true');
   }
-  if(active && innerWidth>940){
+  if(active && innerWidth>760){
     const r=active.getBoundingClientRect();
     if(r.top<82||r.bottom>innerHeight-16) $('.nav').scrollTop+=r.top-innerHeight*.48;
   }
@@ -270,17 +274,20 @@ function render(){
     main.innerHTML=overview();
     selectPackage('ConsoleKit');
     main.querySelectorAll('[data-package]').forEach(b=>b.onclick=()=>selectPackage(b.dataset.package));
-  }else if(slug==='examples') showExamples({part,release,intro,footer});
+  }else if(slug==='examples') showExamples({part,release,intro,contents});
   else if(slug==='starter') showStarter({release,commands,part});
   else if(slug==='downloads') main.innerHTML=ref.downloads();
   else if(slug==='commands') ref.catalog();
   else if(type) ref.apiDetail(type);
-  else if(slug==='api'&&!part) ref.apiIndex();
+  else if(slug==='api'&&(!part||release.packages.some(p=>part==='library-'+p.id))){
+    // A jump between packages should keep the current query and filters.
+    if(!part||!$('#api-filter')||!document.getElementById(part))ref.apiIndex();
+  }
   else main.innerHTML='<h1>Page unavailable</h1><a href="#/overview">Back to the overview</a>';
   main.focus({preventScroll:true});
-  const id=type&&member?'member-'+member:part;
+  const id=type&&member?'member-'+member:slug==='examples'?member:part;
   const target=id && document.getElementById(id);
-  if(target && main.contains(target) && slug!=='examples'&&slug!=='starter'){
+  if(target && main.contains(target) && slug!=='starter'){
     if(target.tagName==='DETAILS') target.open=true;
     if(slug==='commands') target.closest('tr').classList.add('selected');
     target.scrollIntoView({block:'start'});

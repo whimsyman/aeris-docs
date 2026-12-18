@@ -1,52 +1,63 @@
 /* The editor has its own project navigation and preview. */
-@media(min-width:941px){
-  body.editing .nav{display:none}
-  body.editing .layout{display:block;max-width:1440px;padding:0 4vw}
-  body.editing main{padding-inline:0}
-}
-.studio{max-width:1280px;margin:auto;--soft:var(--panel)}
+body.editing .layout{display:block;width:var(--site-width);max-width:none;padding:0}
+body.editing main{padding-inline:0;padding-top:59px}
 .studio-header,.controls,.project-stats,.preview-label,.builder-next,.module-top,.mock-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.studio h1{margin:0;font-size:clamp(36px,3.4vw,51px)}
-.studio .controls{font-size:14px}
+.studio-version{display:flex;align-items:center;gap:8px;width:fit-content;font:540 12px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.studio-version span{color:var(--quiet)}
+.studio h1{margin:17px 0 0;font-size:clamp(45px,4.2vw,62px)}
+.studio .controls{font-size:14px;font-weight:520;margin-bottom:6px}
 .controls a{margin-right:7px}
-.editor-tabs{display:flex;gap:clamp(14px,2.6vw,32px);border-bottom:1px solid var(--line);margin:23px 0 30px;overflow:auto;scrollbar-width:thin}
-.editor-tabs a{padding:10px 1px 12px;color:var(--muted);white-space:nowrap;font-size:15px;border-bottom:2px solid transparent;font-weight:550}
+.controls .action{padding:9px 17px;gap:10px;min-height:42px;white-space:nowrap}
+.compact-steps{display:none}
+.editor-tabs{display:flex;gap:34px;border-bottom:1px solid var(--line);margin:10px 0 33px}
+.editor-tabs a{padding:15px 0 13px;color:var(--muted);white-space:nowrap;font-size:15px;border-bottom:2px solid transparent;font-weight:510}
 .editor-tabs a:hover{color:var(--ink);text-decoration:none}
-.editor-tabs [aria-current]{color:var(--ink);border-color:var(--bright)}
-.editor-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(350px,1fr);align-items:start;gap:clamp(34px,5vw,82px)}
+.editor-tabs [aria-current]{color:var(--ink);border-color:var(--accent)}
+.editor-body{display:grid;grid-template-columns:minmax(0,1.11fr) minmax(0,1fr);align-items:start;gap:min(6vw,90px)}
 .editor-body.show-source{grid-template-columns:minmax(0,1fr) 235px;gap:30px}
 .edit{min-width:0}
-.edit h2{margin:0 0 6px;font-size:24px}
-.edit h3{font-size:17px;margin:26px 0 12px}
-.edit p.small{margin:8px 0 18px}
-.edit .settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.edit label{color:var(--ink);font-weight:550;font-size:14px;min-width:0}
-.edit :is(input[type=number],input:not([type]),select[data-key]){display:block;width:100%;background:var(--bg);border:1px solid var(--edge);border-radius:6px;font:15px var(--sans);color:var(--ink);margin-top:7px;padding:9px 11px;height:42px}
+.edit h2,.edit h3,.preview-label strong{font-weight:580;line-height:1.2;letter-spacing:-.035em}
+.edit h2{margin:0 0 6px;font-size:25px}
+.edit h3{font-size:19px;margin:26px 0 12px}
+.edit p.small{margin:8px 0 21px;line-height:1.65}
+.edit>p.small{color:var(--text)}
+.edit .settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.edit label{color:var(--ink);font-weight:560;font-size:14px;min-width:0}
+.edit :is(input[type=number],input:not([type]),select[data-key]){display:block;width:100%;background:var(--field);border:1px solid var(--edge);border-radius:6px;font:14px/1.45 var(--sans);color:var(--ink);margin-top:7px;padding:9px 12px;height:43px}
 .edit .check{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:450}
 .edit .checks{display:flex;flex-wrap:wrap;gap:12px 23px;margin:20px 0}
 .edit input[type=checkbox]{width:16px;height:16px;accent-color:var(--bright);margin:0;flex:none}
 .host-options,.presets{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.host-options button,.presets button{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--edge);border-radius:7px;padding:14px;text-align:left;color:var(--ink);line-height:1.45;font-size:15px}
+.host-options button,.presets button{display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center;border:1px solid var(--edge);border-radius:6px;padding:13px 15px;text-align:left;color:var(--ink);line-height:1.2;font-size:14px}
 .host-options button:hover,.presets button:hover{border-color:var(--muted);background:var(--panel)}
-.host-options svg:not(.window){margin-bottom:13px;width:20px;height:20px}
 .host-options strong{font-weight:600}
 .host-options small,.presets small,.command-option small{display:block;color:var(--muted);margin-top:4px;font-weight:400;line-height:1.45;font-size:13px}
-.presets{grid-template-columns:1fr 1fr}
-.presets button{padding:11px 15px;font-weight:550}
-.host-options [aria-pressed=true],.presets [aria-pressed=true]{border-color:var(--bright);color:var(--accent);background:var(--wash)}
+.host-options small,.presets small{grid-column:1/-1;margin-top:3px;line-height:1.5}
+.host-options+h3{border-top:1px solid var(--line);padding-top:25px;margin:28px 0 0}
+.presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.presets button{grid-template-columns:1fr auto;font-weight:570}
+.preset-count{justify-self:end;font:12px var(--mono);color:var(--muted)}
+.host-options [aria-pressed=true],.presets [aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--wash)}
+.host-options [aria-pressed=true] small,.presets [aria-pressed=true] small{color:var(--text)}
 .builder-next{margin:26px 0;border-top:1px solid var(--line);padding-top:20px}
 .project-summary{position:sticky;top:calc(var(--top) + 24px);min-width:0}
-.project-summary>.small,.preview-caption{font-size:13px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
-.preview-caption{margin:12px 0 20px;min-height:22px}
-.preview-label{margin:0 0 16px;height:31px}
-.preview-label strong{color:var(--ink);font-size:15px}
+.project-summary>.small,.preview-caption{font-size:13px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+.preview-caption{margin:10px 0 16px;min-height:22px}
+.preview-label{margin:0 0 13px;min-height:32px}
+.preview-label strong{color:var(--ink);font-size:17px;margin-right:auto}
+.preview-label [data-restart]{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:520}
+.preview-label [data-restart] svg:not(.window){width:14px;height:14px}
+.preview-label [data-restart]:hover{color:var(--accent)}
 .host-switch{display:flex;border:1px solid var(--edge);border-radius:6px;padding:2px}
 .host-switch button{padding:3px 12px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.5}
 .host-switch [aria-pressed=true]{color:var(--ink);background:var(--hi);border-radius:4px}
-#project-info{border-block:1px solid var(--line);padding:15px 0;font-size:14px}
-.project-stats{color:var(--muted)}
-.project-stats strong{color:var(--ink);font-weight:600}
-#project-info summary{cursor:pointer;color:var(--text);margin-top:8px}
+#project-info{border-block:1px solid var(--line);font-size:13px}
+.project-stats{color:var(--muted);padding:17px 0;border-bottom:1px solid var(--line)}
+.project-stats strong{color:var(--ink);font-weight:600;font-size:14px}
+#project-info details{padding:17px 0}
+#project-info summary{cursor:pointer;color:var(--text);font-weight:550}
+#project-info summary:hover{color:var(--accent)}
+#project-info summary+a{margin-top:8px}
 #project-info details a{display:block;font:13px/1.7 var(--mono);padding-left:18px}
 #builder-message:not(:empty){margin:-10px 0 22px;border-left:2px solid var(--bright);color:var(--ink);background:var(--wash);padding:10px 15px;font-size:14px}
 .module,.editor{border-top:1px solid var(--line)}
@@ -57,7 +68,7 @@
 .module summary small{font:13px var(--mono);color:var(--muted)}
 .module[open] summary svg:last-child,.editor[open] summary svg{transform:rotate(180deg)}
 .module-top{font-size:13px;margin:0 2px 9px}
-.module-top button button,.editor button[data-remove-tool]{color:var(--accent);font-size:14px}
+.module-top button,.editor button[data-remove-tool]{color:var(--accent);font-size:14px}
 .edit .command-option{padding:10px 8px;display:flex;gap:13px;align-items:center;cursor:pointer;border-radius:5px}
 .command-option:hover{background:var(--panel)}
 .command-option span{flex:1}
@@ -71,15 +82,12 @@
 .field-row code{color:var(--muted);line-height:40px}
 .field-row button{font-size:22px;height:41px}
 
-
-
-
-
-
 .mock{border-radius:9px;box-shadow:0 5px 25px #1212120a;overflow:hidden;border:1px solid var(--edge);background:var(--base);color:var(--fg);font-size:13px;--faint:color-mix(in srgb,var(--fg) 67%,var(--base));--hair:color-mix(in srgb,var(--fg) 13%,var(--base));--selected:color-mix(in srgb,var(--a) 13%,var(--base))}
 .mock-title{display:flex;gap:9px;align-items:center;padding:9px 15px;background:color-mix(in srgb,var(--base),var(--fg) 6%);font-size:13px;overflow-wrap:anywhere}
 .mock-title span{margin-left:auto;color:var(--faint);white-space:nowrap}
-.terminal-window{font-family:var(--mono)}
+.terminal-window{font-family:var(--mono);font-size:12.6px;font-weight:560}
+.terminal-window .mock-title{font-size:12px;min-height:43px;padding-inline:17px;background:color-mix(in srgb,var(--base),var(--fg) 9%);border-bottom:1px solid var(--hair)}
+.terminal-window .mock-title span{font:14px var(--sans)}
 .console-box{padding:17px}
 .console-box>div:first-child{font:bold 27px/1.3 var(--mono);color:var(--a);margin-bottom:8px;overflow-wrap:anywhere;letter-spacing:.06em;text-transform:uppercase}
 .console-box .type-Extruded{text-shadow:1px 1px var(--a),2px 3px color-mix(in srgb,var(--a) 40%,var(--base))}
@@ -108,11 +116,63 @@
 .gui-box .Grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:7px}
 .gui-box .Grid button{display:block;border-radius:6px;border:1px solid var(--hair);padding:10px}
 .gui-box .Grid button>*{display:block}
-@media(max-width:1060px){.host-options button{padding:11px}.palettes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:940px){.studio-header .controls a{display:none}.editor-body,.editor-body.show-source{grid-template-columns:1fr;gap:26px}.project-summary{position:static}.studio .controls{gap:8px}.studio .editor-tabs{margin:18px 0 22px}.studio .edit{max-width:100%}}
-@media(max-width:670px){.editor-tabs a{font-size:14px}.host-options{grid-template-columns:1fr}.host-options button{flex-direction:row;align-items:center;gap:10px}.host-options svg:not(.window){margin:0}.host-options small{margin:0 0 0 auto}.edit .settings{gap:10px}.show-source .edit{overflow:hidden}.project-summary,.edit{width:100%}.presets button{font-size:14px;padding:10px}.edit .filters input{min-width:0}.edit .command-option{gap:8px;padding:10px 0}.command-option code{display:none}.gui-box .Grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mock-title span{display:none}.edit .field-row{grid-template-columns:auto minmax(0,1fr) minmax(90px,.75fr) auto;gap:5px}.edit input:not([type]),.edit select[data-key]{padding:8px}.fake-row em{display:none}.mock-foot{font-size:11px}.controls .action{padding-inline:10px}}
-@media(max-width:540px){.editor-tabs{flex-wrap:wrap;column-gap:19px;row-gap:0}.editor-tabs a{padding-block:6px}}
-@media(max-width:380px){.edit .settings{grid-template-columns:1fr}.gui-box .Grid{grid-template-columns:1fr}.studio .controls{gap:6px}.controls .action{font-size:12px}}
+@media(min-width:801px) and (max-width:1100px){
+  .host-options button{padding:11px 8px;column-gap:5px}
+  .host-options small{font-size:12px}
+}
+@media(max-width:980px){
+  body.editing main{padding-top:38px}
+  .studio-header{align-items:start;flex-direction:column;gap:15px}
+  .studio .controls{margin-bottom:0}
+  .editor-tabs{gap:21px}
+  .editor-body{gap:28px}
+}
+@media(min-width:801px) and (max-width:940px){
+  .host-options svg:not(.window){display:none}
+  .host-options button{grid-template-columns:1fr}
+  .theme-strip button{gap:6px;padding:6px}
+  .command-option code{display:none}
+}
+@media(max-width:800px){
+  .studio{max-width:640px;margin:auto}
+  .editor-tabs{display:none}
+  .compact-steps{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin:12px 0 23px;padding-block:5px}
+  .compact-steps label{position:relative}
+  .compact-steps select{appearance:none;border:none;font-weight:550;background:var(--bg);color:var(--ink);padding:10px 30px 10px 0;cursor:pointer}
+  .compact-steps label svg:not(.window){position:absolute;right:2px;top:50%;transform:translateY(-50%);pointer-events:none;width:14px;color:var(--muted)}
+  .compact-steps button{display:flex;align-items:center;gap:7px;padding-block:10px;font-size:14px;color:var(--accent)}
+  .compact-steps button[aria-expanded=true] svg{transform:rotate(180deg)}
+  .editor-body,.editor-body.show-source{grid-template-columns:minmax(0,1fr);gap:26px}
+  .project-summary{position:static}
+  .editor-body:not(.show-source,.preview-open) .project-summary,.preview-open .edit{display:none}
+}
+@media(max-width:670px){
+  .host-options{grid-template-columns:1fr}
+  .host-options button{grid-template-columns:auto auto 1fr;gap:8px;padding:12px 10px}
+  .host-options small{grid-column:auto;margin:0;text-align:right;font-size:12px}
+  .edit .filters input{min-width:0}
+  .edit .command-option{gap:8px;padding:10px 0}
+  .command-option code{display:none}
+  .gui-box .Grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mock-title span{display:none}
+  .edit .field-row{grid-template-columns:auto minmax(0,1fr) minmax(90px,.75fr) auto;gap:5px}
+  .edit input:not([type]),.edit select[data-key]{padding:8px}
+  .fake-row em{display:none}
+  .mock-foot{font-size:11px}
+}
+@media(max-width:500px){
+  .studio-header .controls a{display:none}
+  .controls .action{padding-inline:12px;font-size:13px}
+  .edit .settings{grid-template-columns:1fr}
+  .edit :is(input[data-key],select[data-key]){height:45px;font-size:16px}
+  .presets{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+  .gui-box .Grid{grid-template-columns:1fr}
+  .controls .action{font-size:12px;padding-inline:10px;gap:7px}
+  .preview-label{gap:6px}
+  .preview-label [data-restart]{font-size:0;gap:0;padding:6px}
+}
 
 /* Keep host-specific controls together and advanced settings folded. */
 .theme-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 22px}
@@ -138,23 +198,23 @@
 .color-grid input::-webkit-color-swatch{border-radius:5px;border-color:#8080804a}
 .edit .color-grid input[data-hex]{border:0;padding:0 2px;margin:0;height:28px;min-width:0;font:14px var(--mono)}
 .color-grid input[aria-invalid=true],.edit #contrast{color:var(--accent)}
-.numbered-box{position:relative;padding:18px;line-height:1.45;overflow-wrap:anywhere}
+.numbered-box{position:relative;padding:18px 14px;line-height:1.6;overflow-wrap:anywhere}
 .numbered-box .page-space{position:absolute;visibility:hidden;inset:0 0 auto;height:min(34vh,338px)}
-.numbered-box>strong{display:inline-block;color:var(--fg);font-size:14px;font-weight:600}
+.numbered-box>strong{display:inline-block;color:var(--fg);font-weight:630}
 .numbered-box .framed{padding:6px 14px;border:1.5px solid var(--a);border-radius:6px}
 .numbered-box .framed.ascii{border-style:dashed;border-radius:0}
-.numbered-box .mock-list{max-height:none;overflow:visible;padding:0;margin:16px 0}
-.numbered-box .fake-row{padding:0;gap:9px;height:var(--row)}
-.numbered-box .fake-row span{font-weight:400}
+.numbered-box .mock-list{max-height:none;overflow:visible;padding:0;margin:18px 0}
+.numbered-box .fake-row{padding:0;gap:14px;height:var(--row);font-size:inherit}
+.numbered-box .fake-row span{font-weight:560}
 .numbered-box.dense .mock-list{margin:7px 0}
-.numbered-box .fake-row small,.mock-prompt{font-size:13px;font-weight:600;color:var(--a)}
+.numbered-box .fake-row small,.mock-prompt{font-size:inherit;font-weight:600;color:var(--a)}
 .numbered-box .keys{display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px;color:var(--faint);font-size:12px;margin-bottom:6px}
 .numbered-box .keys button{line-height:1.8}
 .numbered-box .keys button:hover,.numbered-box .fake-row:hover span,.numbered-box .restart{color:var(--a);text-decoration:underline}
 .mock-prompt{display:flex;align-items:center;gap:7px;cursor:text}
 .mock-prompt span{max-width:68%}
 .mock-prompt input{background:none;min-width:0;flex:1;border:0;outline:none;padding:3px 0;color:var(--fg);caret-color:var(--fg)}
-.mock-prompt input:not(:focus){border-left:1px solid var(--faint)}
+.mock-prompt input:not(:focus){padding-left:10px;background:linear-gradient(var(--a),var(--a)) no-repeat left center/7px 1em}
 .mock-prompt input:focus{box-shadow:0 1px 0 var(--hair)}
 @media(max-width:670px){.numbered-box{padding:13px}.numbered-box .keys{gap:4px 12px}.numbered-box .keys button{min-height:26px}}
 .desktop-window .mock-title svg{color:var(--a)}
