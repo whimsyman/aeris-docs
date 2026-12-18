@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Aeris.Data</id>
+    <version>2.2.0</version>
+    <authors>Aeris</authors>
+    <readme>README.md</readme>
+    <projectUrl>https://aeris.justloofy.dev/</projectUrl>
+    <description>Explore CSV tables, summarize decimal values and query nested JSON locally in .NET tools.</description>
+    <repository type="git" commit="9c4b0b73bee58b230df4e2744bdc4f3bacebc6de" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="Aeris.Core" version="2.2.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

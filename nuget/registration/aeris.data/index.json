@@ -1,0 +1,53 @@
+{
+  "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.data/index.json",
+  "@type": [
+    "catalog:CatalogRoot",
+    "PackageRegistration"
+  ],
+  "count": 1,
+  "items": [
+    {
+      "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.data/index.json#page",
+      "@type": "catalog:CatalogPage",
+      "lower": "2.2.0",
+      "upper": "2.2.0",
+      "count": 1,
+      "items": [
+        {
+          "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.data/2.2.0.json",
+          "@type": "Package",
+          "catalogEntry": {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.data/2.2.0.json#entry",
+            "@type": "PackageDetails",
+            "id": "Aeris.Data",
+            "version": "2.2.0",
+            "authors": "Aeris",
+            "description": "Explore CSV tables, summarize decimal values and query nested JSON locally in .NET tools.",
+            "listed": true,
+            "projectUrl": "https://aeris.justloofy.dev/",
+            "published": "2026-12-18T00:48:22.228Z",
+            "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.data/2.2.0/aeris.data.2.2.0.nupkg",
+            "dependencyGroups": [
+              {
+                "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.data/2.2.0.json#net10.0",
+                "@type": "PackageDependencyGroup",
+                "targetFramework": "net10.0",
+                "dependencies": [
+                  {
+                    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.data/2.2.0.json#Aeris.Core",
+                    "@type": "PackageDependency",
+                    "id": "Aeris.Core",
+                    "range": "[2.2.0, )",
+                    "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+                  }
+                ]
+              }
+            ]
+          },
+          "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.data/2.2.0/aeris.data.2.2.0.nupkg",
+          "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.data/index.json"
+        }
+      ]
+    }
+  ]
+}

@@ -856,6 +856,36 @@
         ]
       },
       {
+        "name": "AddOnly",
+        "signature": "ToolMenu AddOnly(IToolModule module, params string[] ids)",
+        "summary": "Includes only the named commands from a module, keeping the original groups and order. Unknown or duplicate IDs fail before changing the destination.",
+        "parameters": [
+          {
+            "name": "module",
+            "description": "Module to register once in an isolated menu."
+          },
+          {
+            "name": "ids",
+            "description": "One or more command IDs, matched without regard to case."
+          }
+        ]
+      },
+      {
+        "name": "Pick",
+        "signature": "ToolMenu Pick(IToolModule module, params string[] ids)",
+        "summary": "Places selected commands directly in this menu in the requested order. This lets one custom group combine tools from multiple modules.",
+        "parameters": [
+          {
+            "name": "module",
+            "description": "Module supplying the commands."
+          },
+          {
+            "name": "ids",
+            "description": "Nonempty list of distinct command IDs, in the desired order."
+          }
+        ]
+      },
+      {
         "name": "Group",
         "signature": "ToolMenu Group(string name, string description, Action<ToolMenu> configure, string? icon = null)",
         "summary": "Passes a new submenu to configure and returns the parent menu for chaining.",
@@ -1947,6 +1977,37 @@
   },
   {
     "library": "Aeris.Discord",
+    "name": "DiscordTools",
+    "kind": "class",
+    "summary": "Discord webhook actions and offline utilities for links, IDs and timestamps.",
+    "members": [
+      {
+        "name": "DiscordTools",
+        "signature": "DiscordTools()",
+        "summary": "Creates a Discord menu module. Webhook settings are read only when a send command runs.",
+        "parameters": []
+      },
+      {
+        "name": "WebhookVariable",
+        "signature": "const string WebhookVariable = \"AERIS_DISCORD_WEBHOOK_URL\"",
+        "summary": "Optional environment variable containing the incoming webhook URL.",
+        "parameters": []
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Registers the Discord group. Sending a message requires a preview and confirmation.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "The menu that should contain the six Discord actions."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Discord",
     "name": "DiscordWebhook",
     "kind": "class",
     "summary": "Posts to a Discord text channel. Keep the webhook URL private.",
@@ -2149,6 +2210,25 @@
   },
   {
     "library": "Aeris.Utilities",
+    "name": "TimePrompt",
+    "kind": "static class",
+    "summary": "Shared prompt for Unix timestamps and ISO 8601 values.",
+    "members": [
+      {
+        "name": "AskTime",
+        "signature": "static DateTimeOffset AskTime(this ToolContext ctx)",
+        "summary": "Ask until the input is a valid timestamp or the user cancels. Enter accepts the current time.",
+        "parameters": [
+          {
+            "name": "ctx",
+            "description": "Active tool context for this prompt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Utilities",
     "name": "UnixTime",
     "kind": "static class",
     "summary": "Converts Unix seconds and timestamp strings to DateTimeOffset values.",
@@ -2161,6 +2241,53 @@
           {
             "name": "input",
             "description": "Unix seconds or an ISO 8601 timestamp with Z or a UTC offset."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Utilities",
+    "name": "UtilityTools",
+    "kind": "class",
+    "summary": "Ready-to-use menus for text, JSON, generators, checksums and timestamps.",
+    "members": [
+      {
+        "name": "UtilityTools",
+        "signature": "UtilityTools()",
+        "summary": "Creates a module for text, JSON, generators, file checksums and timestamps.",
+        "parameters": []
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Registers seven utility commands.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Parent for both groups and the checksum and time commands."
+          }
+        ]
+      },
+      {
+        "name": "RegisterText",
+        "signature": "static void RegisterText(ToolMenu menu)",
+        "summary": "Adds the Text and JSON group only.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Menu to receive the group."
+          }
+        ]
+      },
+      {
+        "name": "RegisterGenerators",
+        "signature": "static void RegisterGenerators(ToolMenu menu)",
+        "summary": "Adds the Generators group plus checksum and time conversion.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Menu to receive the four commands."
           }
         ]
       }
@@ -2976,6 +3103,762 @@
           {
             "name": "menu",
             "description": "Destination menu for the registered commands."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Data",
+    "name": "CsvTable",
+    "kind": "class",
+    "summary": "An in-memory CSV table with case-sensitive column names. Transformations return new tables and preserve source cell text.",
+    "members": [
+      {
+        "name": "Columns",
+        "signature": "IReadOnlyList<string> Columns { get; }",
+        "summary": "Column names in display order, with their original case and spacing.",
+        "parameters": []
+      },
+      {
+        "name": "RowCount",
+        "signature": "int RowCount { get; }",
+        "summary": "Number of data records, excluding the header.",
+        "parameters": []
+      },
+      {
+        "name": "Parse",
+        "signature": "static CsvTable Parse(string csv, CancellationToken cancellationToken = default)",
+        "summary": "Reads a comma-separated table with a header, quoted fields, doubled quotes and embedded line breaks.",
+        "parameters": [
+          {
+            "name": "csv",
+            "description": "CSV text with distinct, nonblank column names. The first record is the header."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Checked while reading records."
+          }
+        ]
+      },
+      {
+        "name": "Values",
+        "signature": "IEnumerable<string> Values(string column)",
+        "summary": "Enumerates each cell in one column, including blanks, in row order.",
+        "parameters": [
+          {
+            "name": "column",
+            "description": "Exact header from Columns."
+          }
+        ]
+      },
+      {
+        "name": "Select",
+        "signature": "CsvTable Select(params string[] columns)",
+        "summary": "Returns only the requested columns in the specified order. Row order stays unchanged.",
+        "parameters": [
+          {
+            "name": "columns",
+            "description": "One or more distinct header names. Each must exist in this table."
+          }
+        ]
+      },
+      {
+        "name": "Filter",
+        "signature": "CsvTable Filter(string column, Func<string, bool> include)",
+        "summary": "Retains rows whose cell passes a predicate. Chain calls to require multiple conditions.",
+        "parameters": [
+          {
+            "name": "column",
+            "description": "Exact header of the cells to test."
+          },
+          {
+            "name": "include",
+            "description": "Receives the original cell text. Return true to retain the row."
+          }
+        ]
+      },
+      {
+        "name": "FilterNumber",
+        "signature": "CsvTable FilterNumber(string column, Func<decimal, bool> include)",
+        "summary": "Applies a decimal predicate to nonblank cells. Rows with a blank value are omitted.",
+        "parameters": [
+          {
+            "name": "column",
+            "description": "Exact header of the numeric column."
+          },
+          {
+            "name": "include",
+            "description": "Receives each parsed decimal. Return true to retain the row."
+          }
+        ]
+      },
+      {
+        "name": "Sort",
+        "signature": "CsvTable Sort(string column, bool numeric = false, bool descending = false)",
+        "summary": "Orders rows by one column. Blank cells go last in either direction. Ties retain their input order.",
+        "parameters": [
+          {
+            "name": "column",
+            "description": "Exact header to sort by."
+          },
+          {
+            "name": "numeric",
+            "description": "Compare invariant decimal values instead of case-insensitive ordinal text."
+          },
+          {
+            "name": "descending",
+            "description": "Start with the largest value or last name."
+          }
+        ]
+      },
+      {
+        "name": "CountBy",
+        "signature": "CsvTable CountBy(string column)",
+        "summary": "Returns Value and Count columns, most frequent first. Exact text determines each group, including empty cells.",
+        "parameters": [
+          {
+            "name": "column",
+            "description": "Exact header to group by. Tied counts follow the first occurrence of each value."
+          }
+        ]
+      },
+      {
+        "name": "Profile",
+        "signature": "CsvTable Profile()",
+        "summary": "Returns one row per column with counts for present, blank, distinct nonblank and numeric cells.",
+        "parameters": []
+      },
+      {
+        "name": "Summarize",
+        "signature": "NumericSummary Summarize(string column)",
+        "summary": "Calculates decimal statistics for a column. Empty and whitespace-only cells count as missing.",
+        "parameters": [
+          {
+            "name": "column",
+            "description": "Exact header of the measurements to summarize."
+          }
+        ]
+      },
+      {
+        "name": "ToCsv",
+        "signature": "string ToCsv()",
+        "summary": "Writes the current table with CRLF record separators. Cell contents are preserved, including leading zeros and formula characters.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Data",
+    "name": "DataTools",
+    "kind": "class",
+    "summary": "Seven local data analysis commands for the console and desktop. Paste a table or JSON without a connection or a database.",
+    "members": [
+      {
+        "name": "DataTools",
+        "signature": "DataTools()",
+        "summary": "Creates the data analysis module. Add it once with app.Menu.Add(new DataTools()).",
+        "parameters": []
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Adds the Data analysis group with CSV inspection, filtering, sorting, counting, statistics and JSON lookup.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Menu that will contain the Data analysis group."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Data",
+    "name": "JsonPointer",
+    "kind": "static class",
+    "summary": "Reads a single value using the plain string form of JSON Pointer (RFC 6901).",
+    "members": [
+      {
+        "name": "Escape",
+        "signature": "static string Escape(string key)",
+        "summary": "Encodes one object key as a pointer token. Append it to a slash when building a path.",
+        "parameters": [
+          {
+            "name": "key",
+            "description": "Unescaped object key, which may include slashes, tildes or an empty string."
+          }
+        ]
+      },
+      {
+        "name": "Resolve",
+        "signature": "static JsonElement Resolve(string json, string pointer)",
+        "summary": "Reads an object property or array element. The returned value remains valid independently of the source document.",
+        "parameters": [
+          {
+            "name": "json",
+            "description": "One JSON document with unique property names in each object."
+          },
+          {
+            "name": "pointer",
+            "description": "An empty string for the root, or slash-separated steps such as /items/0/name. Escape ~ as ~0 and / as ~1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Data",
+    "name": "NumericSummary",
+    "kind": "class",
+    "summary": "A sorted snapshot of decimal measurements supporting exact counts, aggregates and interpolated percentiles.",
+    "members": [
+      {
+        "name": "Count",
+        "signature": "int Count { get; }",
+        "summary": "Number of measurements included in the calculations.",
+        "parameters": []
+      },
+      {
+        "name": "Missing",
+        "signature": "int Missing { get; }",
+        "summary": "Blank cells excluded from the source column. Direct calls to From always report zero missing.",
+        "parameters": []
+      },
+      {
+        "name": "Sum",
+        "signature": "decimal Sum { get; }",
+        "summary": "Total of all measurements, excluding blanks.",
+        "parameters": []
+      },
+      {
+        "name": "Minimum",
+        "signature": "decimal Minimum { get; }",
+        "summary": "Smallest measurement.",
+        "parameters": []
+      },
+      {
+        "name": "Maximum",
+        "signature": "decimal Maximum { get; }",
+        "summary": "Largest measurement.",
+        "parameters": []
+      },
+      {
+        "name": "Mean",
+        "signature": "decimal Mean { get; }",
+        "summary": "Arithmetic mean of the included measurements.",
+        "parameters": []
+      },
+      {
+        "name": "Median",
+        "signature": "decimal Median { get; }",
+        "summary": "Middle value, or the midpoint of the two middle values for an even count.",
+        "parameters": []
+      },
+      {
+        "name": "From",
+        "signature": "static NumericSummary From(IEnumerable<decimal> values)",
+        "summary": "Copies and summarizes an existing sequence without changing its order.",
+        "parameters": [
+          {
+            "name": "values",
+            "description": "One or more decimal measurements."
+          }
+        ]
+      },
+      {
+        "name": "Percentile",
+        "signature": "decimal Percentile(decimal percent)",
+        "summary": "Interpolates between sorted observations at zero-based rank (Count - 1) × percent / 100.",
+        "parameters": [
+          {
+            "name": "percent",
+            "description": "Percentile from 0 for the minimum to 100 for the maximum, including both endpoints."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Files",
+    "name": "FileInspector",
+    "kind": "static class",
+    "summary": "Read-only inspection of individual files. Text operations use strict UTF-8, ignore an initial UTF-8 byte order mark, and recognize CR, LF and CRLF as line endings. A final terminator closes the last line without adding an extra empty line.",
+    "members": [
+      {
+        "name": "FirstDifferenceAsync",
+        "signature": "static Task<long?> FirstDifferenceAsync(string leftPath, string rightPath, CancellationToken cancellationToken = default, IProgress<double>? progress = null)",
+        "summary": "Compares raw bytes. Returns the zero-based offset of the first differing byte, or null for identical files. If one file is a prefix, its length is the first difference.",
+        "parameters": [
+          {
+            "name": "leftPath",
+            "description": "First file, in any binary or text format."
+          },
+          {
+            "name": "rightPath",
+            "description": "Second file to compare."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Stops the comparison and releases both files when canceled."
+          },
+          {
+            "name": "progress",
+            "description": "Optional approximate fraction read. Reports 1 when a difference is found or equality is established."
+          }
+        ]
+      },
+      {
+        "name": "DiffAsync",
+        "signature": "static Task<IReadOnlyList<(int? Before, int? After, string Text)>> DiffAsync(string beforePath, string afterPath, CancellationToken cancellationToken = default)",
+        "summary": "Computes a minimal sequence of line deletions and insertions. Each entry contains either a one-based Before number for a deletion or a one-based After number for an insertion. Ordinal line matching ignores line ending style, a final terminator and any leading UTF-8 BOM.",
+        "parameters": [
+          {
+            "name": "beforePath",
+            "description": "Original UTF-8 file."
+          },
+          {
+            "name": "afterPath",
+            "description": "Revised UTF-8 file."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Stops reading, aligning or collecting changes when canceled."
+          }
+        ]
+      },
+      {
+        "name": "Describe",
+        "signature": "static (string Name, long Bytes, DateTimeOffset ModifiedUtc, FileAttributes Attributes) Describe(string path)",
+        "summary": "Reads a file's name, size in bytes, last modification time in UTC and attributes.",
+        "parameters": [
+          {
+            "name": "path",
+            "description": "Path to an existing file."
+          }
+        ]
+      },
+      {
+        "name": "MeasureAsync",
+        "signature": "static Task<(long Lines, long BlankLines, long Words, long Bytes)> MeasureAsync(string path, CancellationToken cancellationToken = default, IProgress<double>? progress = null)",
+        "summary": "Counts lines, blank lines, words and bytes in a single streaming pass. Blank lines contain only whitespace. Words are runs of non-whitespace. The byte count includes any UTF-8 BOM.",
+        "parameters": [
+          {
+            "name": "path",
+            "description": "UTF-8 file to measure. This operation can process arbitrarily long lines."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Stops the scan and releases the file when canceled."
+          },
+          {
+            "name": "progress",
+            "description": "Optional approximate fraction read, from 0 to 1."
+          }
+        ]
+      },
+      {
+        "name": "HeadAsync",
+        "signature": "static Task<IReadOnlyList<(long Number, string Text)>> HeadAsync(string path, int count = 10, CancellationToken cancellationToken = default)",
+        "summary": "Reads the first lines with one-based line numbers, stopping when the requested count is reached.",
+        "parameters": [
+          {
+            "name": "path",
+            "description": "UTF-8 file. Read lines may contain up to 16,384 UTF-16 code units each."
+          },
+          {
+            "name": "count",
+            "description": "Maximum number of lines to return, from 1 to 100."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Stops reading when canceled."
+          }
+        ]
+      },
+      {
+        "name": "TailAsync",
+        "signature": "static Task<IReadOnlyList<(long Number, string Text)>> TailAsync(string path, int count = 10, CancellationToken cancellationToken = default, IProgress<double>? progress = null)",
+        "summary": "Scans the file once and returns its last lines in original order with one-based line numbers.",
+        "parameters": [
+          {
+            "name": "path",
+            "description": "UTF-8 file with at most 16,384 UTF-16 code units per line."
+          },
+          {
+            "name": "count",
+            "description": "Maximum number of lines to keep, from 1 to 100."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Stops reading when canceled."
+          },
+          {
+            "name": "progress",
+            "description": "Optional approximate fraction read, reaching 1 on completion."
+          }
+        ]
+      },
+      {
+        "name": "FindAsync",
+        "signature": "static Task<IReadOnlyList<(long Number, string Text)>> FindAsync(string path, string text, bool ignoreCase = false, int limit = 20, CancellationToken cancellationToken = default, IProgress<double>? progress = null)",
+        "summary": "Returns the first lines containing literal text. A matching line appears once, with its one-based number.",
+        "parameters": [
+          {
+            "name": "path",
+            "description": "UTF-8 file with at most 16,384 UTF-16 code units per line."
+          },
+          {
+            "name": "text",
+            "description": "Nonempty text to find within one line. Whitespace is preserved."
+          },
+          {
+            "name": "ignoreCase",
+            "description": "Use ordinal case-insensitive comparison instead of an exact ordinal match."
+          },
+          {
+            "name": "limit",
+            "description": "Stop after this many matching lines, from 1 to 100."
+          },
+          {
+            "name": "cancellationToken",
+            "description": "Stops reading when canceled."
+          },
+          {
+            "name": "progress",
+            "description": "Optional fraction read. Reports 1 when the search finishes, including at the match limit."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Files",
+    "name": "FileTools",
+    "kind": "class",
+    "summary": "Seven read-only commands for individual files in the console and Windows desktop hosts.",
+    "members": [
+      {
+        "name": "FileTools",
+        "signature": "FileTools()",
+        "summary": "Creates a Files module without opening any files.",
+        "parameters": []
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Adds a Files group containing metadata, statistics, previews, search and comparison tools.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Destination menu. The seven file.* command IDs must be available."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Planning",
+    "name": "PlanningTools",
+    "kind": "class",
+    "summary": "Registers a planning menu for both hosts. Calculations are local and do not create calendar events.",
+    "members": [
+      {
+        "name": "PlanningTools",
+        "signature": "PlanningTools(WorkCalendar? calendar = null)",
+        "summary": "Uses a Monday to Friday schedule by default.",
+        "parameters": [
+          {
+            "name": "calendar",
+            "description": "Optional work schedule with custom days off."
+          }
+        ]
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Adds workday counting, deadlines, week labels, appointment slots and time zone conversion.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "Parent of the Planning group."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Planning",
+    "name": "Schedule",
+    "kind": "static class",
+    "summary": "Time and scheduling helpers with explicit boundaries and UTC offsets.",
+    "members": [
+      {
+        "name": "Week",
+        "signature": "static string Week(DateOnly date)",
+        "summary": "Returns an ISO week label including the ISO week year, which may differ from the calendar year.",
+        "parameters": [
+          {
+            "name": "date",
+            "description": "Day for which to find the ISO week."
+          }
+        ]
+      },
+      {
+        "name": "InZone",
+        "signature": "static DateTimeOffset InZone(DateTimeOffset instant, string zoneId)",
+        "summary": "Converts an unambiguous instant to another time zone using the installed system time zone rules.",
+        "parameters": [
+          {
+            "name": "instant",
+            "description": "A timestamp with a known offset."
+          },
+          {
+            "name": "zoneId",
+            "description": "Time zone ID supported by this system, such as UTC."
+          }
+        ]
+      },
+      {
+        "name": "Slots",
+        "signature": "static IReadOnlyList<TimeOnly> Slots(TimeOnly open, TimeOnly close, int minutes, int gap = 0)",
+        "summary": "Returns starts of complete appointments in a single day. The last appointment may end exactly at the closing time.",
+        "parameters": [
+          {
+            "name": "open",
+            "description": "First available local time."
+          },
+          {
+            "name": "close",
+            "description": "Closing time after open on the same day."
+          },
+          {
+            "name": "minutes",
+            "description": "Duration of each appointment in whole minutes from 1 to 1440."
+          },
+          {
+            "name": "gap",
+            "description": "Break between appointments, in whole minutes from 0 to 1440."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Planning",
+    "name": "WorkCalendar",
+    "kind": "class",
+    "summary": "A reusable work schedule defined by closed weekdays and individual days off. Calculations use dates without a time zone.",
+    "members": [
+      {
+        "name": "WorkCalendar",
+        "signature": "WorkCalendar(IEnumerable<DateOnly>? holidays = null, IEnumerable<DayOfWeek>? closedDays = null)",
+        "summary": "Copies the supplied exclusions. Defaults to a Monday through Friday work week with no holidays.",
+        "parameters": [
+          {
+            "name": "holidays",
+            "description": "Optional dates to exclude, including observed holidays and office closures."
+          },
+          {
+            "name": "closedDays",
+            "description": "Weekdays to exclude. Pass an empty collection for a seven-day week. At least one day must remain open."
+          }
+        ]
+      },
+      {
+        "name": "IsWorkday",
+        "signature": "bool IsWorkday(DateOnly date)",
+        "summary": "Checks whether a date is open under both the weekday and holiday rules.",
+        "parameters": [
+          {
+            "name": "date",
+            "description": "Calendar date to check."
+          }
+        ]
+      },
+      {
+        "name": "Count",
+        "signature": "int Count(DateOnly start, DateOnly end)",
+        "summary": "Returns the signed number of workdays in [start, end). Reversing the two dates negates the result.",
+        "parameters": [
+          {
+            "name": "start",
+            "description": "First date, included for a forward range."
+          },
+          {
+            "name": "end",
+            "description": "Boundary date, excluded for a forward range."
+          }
+        ]
+      },
+      {
+        "name": "Shift",
+        "signature": "DateOnly Shift(DateOnly date, int days)",
+        "summary": "Moves by whole working days, skipping the starting date. Zero leaves the date unchanged. Throws if the result is outside the calendar.",
+        "parameters": [
+          {
+            "name": "date",
+            "description": "Starting date, which may be closed."
+          },
+          {
+            "name": "days",
+            "description": "Positive to move forward or negative to move back."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Telegram",
+    "name": "TelegramBot",
+    "kind": "class",
+    "summary": "Send one plain-text notification through an operator-configured Telegram bot after explicit approval.",
+    "members": [
+      {
+        "name": "TelegramBot",
+        "signature": "TelegramBot()",
+        "summary": "Read the bot credential from AERIS_TELEGRAM_BOT_TOKEN without contacting Telegram.",
+        "parameters": []
+      },
+      {
+        "name": "TokenVariable",
+        "signature": "const string TokenVariable = \"AERIS_TELEGRAM_BOT_TOKEN\"",
+        "summary": "Process environment variable holding the operator's private bot credential.",
+        "parameters": []
+      },
+      {
+        "name": "MaxTextLength",
+        "signature": "const int MaxTextLength = 4096",
+        "summary": "The maximum message length accepted by this client, measured in UTF-16 code units.",
+        "parameters": []
+      },
+      {
+        "name": "IsValidChat",
+        "signature": "static bool IsValidChat(string? chat)",
+        "summary": "Check the format of one destination locally. The bot still needs permission to post there.",
+        "parameters": [
+          {
+            "name": "chat",
+            "description": "A signed numeric chat ID or a public channel or group name beginning with @."
+          }
+        ]
+      },
+      {
+        "name": "ConfirmAndSendAsync",
+        "signature": "Task<bool> ConfirmAndSendAsync(ToolContext context, string chat, string text)",
+        "summary": "Preview the destination and text, ask for confirmation with No selected, and send at most one message.",
+        "parameters": [
+          {
+            "name": "context",
+            "description": "The current tool context for preview, confirmation and cancellation."
+          },
+          {
+            "name": "chat",
+            "description": "One chat ID or public @username where the bot may post."
+          },
+          {
+            "name": "text",
+            "description": "Nonblank plain text, up to 4096 UTF-16 code units. Link previews are disabled."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Telegram",
+    "name": "TelegramBotException",
+    "kind": "class",
+    "summary": "Configuration or delivery failure with a displayable message that omits request and response contents.",
+    "members": [
+      {
+        "name": "StatusCode",
+        "signature": "HttpStatusCode? StatusCode { get; }",
+        "summary": "The HTTP status, when a response was received.",
+        "parameters": []
+      },
+      {
+        "name": "ErrorCode",
+        "signature": "int? ErrorCode { get; }",
+        "summary": "The Bot API error code, when supplied by Telegram.",
+        "parameters": []
+      },
+      {
+        "name": "RetryAfter",
+        "signature": "TimeSpan? RetryAfter { get; }",
+        "summary": "The delay requested by Telegram after a rate limit, if available.",
+        "parameters": []
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Telegram",
+    "name": "TelegramFormat",
+    "kind": "static class",
+    "summary": "Offline formatting for Telegram links and ordinary MarkdownV2 text.",
+    "members": [
+      {
+        "name": "PublicPost",
+        "signature": "static Uri PublicPost(string username, int messageId)",
+        "summary": "Build a public message link without checking whether the post exists.",
+        "parameters": [
+          {
+            "name": "username",
+            "description": "The public channel or group username, with or without a leading @."
+          },
+          {
+            "name": "messageId",
+            "description": "The positive numeric message ID within that channel or group."
+          }
+        ]
+      },
+      {
+        "name": "BotStart",
+        "signature": "static Uri BotStart(string username, string? parameter = null)",
+        "summary": "Build a private-chat bot link with an optional start parameter.",
+        "parameters": [
+          {
+            "name": "username",
+            "description": "The public bot username ending in bot, with or without a leading @."
+          },
+          {
+            "name": "parameter",
+            "description": "Optional public text of up to 64 ASCII letters, digits, underscores or hyphens."
+          }
+        ]
+      },
+      {
+        "name": "EscapeMarkdownV2",
+        "signature": "static string EscapeMarkdownV2(string text)",
+        "summary": "Escape a literal text fragment for Telegram MarkdownV2 outside code and link targets.",
+        "parameters": [
+          {
+            "name": "text",
+            "description": "Unescaped text to insert into a MarkdownV2 message."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "library": "Aeris.Telegram",
+    "name": "TelegramTools",
+    "kind": "class",
+    "summary": "Three offline Telegram utilities and a confirmed single-message bot action for any Aeris host.",
+    "members": [
+      {
+        "name": "TelegramTools",
+        "signature": "TelegramTools()",
+        "summary": "Prepare the module. Only the notification command reads the bot configuration.",
+        "parameters": []
+      },
+      {
+        "name": "Register",
+        "signature": "void Register(ToolMenu menu)",
+        "summary": "Add a Telegram group with notification, link and formatting commands.",
+        "parameters": [
+          {
+            "name": "menu",
+            "description": "The menu that should contain the Telegram group."
           }
         ]
       }

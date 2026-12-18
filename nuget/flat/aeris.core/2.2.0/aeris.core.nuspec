@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Aeris.Core</id>
+    <version>2.2.0</version>
+    <authors>Aeris</authors>
+    <readme>README.md</readme>
+    <projectUrl>https://aeris.justloofy.dev/</projectUrl>
+    <description>Composable tool menus, commands, prompts and modules for .NET applications.</description>
+    <repository type="git" commit="9c4b0b73bee58b230df4e2744bdc4f3bacebc6de" />
+    <dependencies>
+      <group targetFramework="net10.0" />
+    </dependencies>
+  </metadata>
+</package>

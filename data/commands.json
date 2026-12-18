@@ -376,5 +376,143 @@
     "name": "Gradient palette",
     "group": "Colors",
     "description": "Generate evenly spaced colors between two hex values"
+  },
+  {
+    "id": "data.profile",
+    "name": "Column profile",
+    "group": "Data analysis",
+    "description": "Count blank, distinct and numeric cells in every CSV column"
+  },
+  {
+    "id": "data.filter",
+    "name": "Filter rows",
+    "group": "Data analysis",
+    "description": "Find CSV rows by text, empty fields or numeric limits"
+  },
+  {
+    "id": "data.select",
+    "name": "Pick columns",
+    "group": "Data analysis",
+    "description": "Keep and reorder columns from a CSV table"
+  },
+  {
+    "id": "data.sort",
+    "name": "Sort rows",
+    "group": "Data analysis",
+    "description": "Order CSV rows by text or number, leaving blanks last"
+  },
+  {
+    "id": "data.count",
+    "name": "Group counts",
+    "group": "Data analysis",
+    "description": "Rank CSV values by how often they occur"
+  },
+  {
+    "id": "data.stats",
+    "name": "Number summary",
+    "group": "Data analysis",
+    "description": "Measure totals, averages and percentiles in a CSV column"
+  },
+  {
+    "id": "data.json",
+    "name": "JSON pointer",
+    "group": "Data analysis",
+    "description": "Read a nested value by path, for example /items/0/name"
+  },
+  {
+    "id": "file.info",
+    "name": "File details",
+    "group": "Files",
+    "description": "Check size, modification time and attributes"
+  },
+  {
+    "id": "file.stats",
+    "name": "Text file stats",
+    "group": "Files",
+    "description": "Count lines, words, blanks and bytes"
+  },
+  {
+    "id": "file.head",
+    "name": "First lines",
+    "group": "Files",
+    "description": "Preview the start of a UTF-8 file"
+  },
+  {
+    "id": "file.tail",
+    "name": "Last lines",
+    "group": "Files",
+    "description": "Preview the end of a UTF-8 file"
+  },
+  {
+    "id": "file.find",
+    "name": "Find in file",
+    "group": "Files",
+    "description": "Find lines containing literal text"
+  },
+  {
+    "id": "file.compare",
+    "name": "Compare bytes",
+    "group": "Files",
+    "description": "Locate the first byte that differs"
+  },
+  {
+    "id": "file.diff",
+    "name": "Text diff",
+    "group": "Files",
+    "description": "See lines added or removed between drafts"
+  },
+  {
+    "id": "plan.count",
+    "name": "Workday count",
+    "group": "Planning",
+    "description": "Count working dates up to an exclusive end date"
+  },
+  {
+    "id": "plan.shift",
+    "name": "Workday deadline",
+    "group": "Planning",
+    "description": "Move forward or backward by working days"
+  },
+  {
+    "id": "plan.week",
+    "name": "ISO week",
+    "group": "Planning",
+    "description": "Find the week number and ISO week year"
+  },
+  {
+    "id": "plan.slots",
+    "name": "Appointment slots",
+    "group": "Planning",
+    "description": "Divide a day into meetings with optional breaks"
+  },
+  {
+    "id": "plan.zone",
+    "name": "Time zone converter",
+    "group": "Planning",
+    "description": "Show a timestamp in another system time zone"
+  },
+  {
+    "id": "telegram.notify",
+    "name": "Bot notification",
+    "group": "Telegram",
+    "description": "Preview and send one plain-text message"
+  },
+  {
+    "id": "telegram.post",
+    "name": "Public post link",
+    "group": "Telegram",
+    "description": "Link to a message in a public channel or group"
+  },
+  {
+    "id": "telegram.start",
+    "name": "Bot start link",
+    "group": "Telegram",
+    "description": "Build a bot link with an optional start parameter"
+  },
+  {
+    "id": "telegram.markdown",
+    "name": "Escape MarkdownV2",
+    "group": "Telegram",
+    "description": "Escape punctuation in a literal text fragment"
   }
 ]

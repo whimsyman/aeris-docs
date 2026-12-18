@@ -1,0 +1,36 @@
+{
+  "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.utilities/2.2.0.json",
+  "@type": "Package",
+  "catalogEntry": {
+    "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.utilities/2.2.0.json#entry",
+    "@type": "PackageDetails",
+    "id": "Aeris.Utilities",
+    "version": "2.2.0",
+    "authors": "Aeris",
+    "description": "File checksums, Unicode text statistics, JSON formatting and Unix time conversion for .NET tools.",
+    "listed": true,
+    "projectUrl": "https://aeris.justloofy.dev/",
+    "published": "2026-12-18T00:48:22.220Z",
+    "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.utilities/2.2.0/aeris.utilities.2.2.0.nupkg",
+    "dependencyGroups": [
+      {
+        "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.utilities/2.2.0.json#net10.0",
+        "@type": "PackageDependencyGroup",
+        "targetFramework": "net10.0",
+        "dependencies": [
+          {
+            "@id": "https://aeris.justloofy.dev/nuget/registration/aeris.utilities/2.2.0.json#Aeris.Core",
+            "@type": "PackageDependency",
+            "id": "Aeris.Core",
+            "range": "[2.2.0, )",
+            "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.core/index.json"
+          }
+        ]
+      }
+    ]
+  },
+  "packageContent": "https://aeris.justloofy.dev/nuget/flat/aeris.utilities/2.2.0/aeris.utilities.2.2.0.nupkg",
+  "registration": "https://aeris.justloofy.dev/nuget/registration/aeris.utilities/index.json",
+  "listed": true,
+  "published": "2026-12-18T00:48:22.220Z"
+}
