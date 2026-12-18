@@ -2,6 +2,16 @@
 
 The guides, searchable public API, and verified .NET package feed live at [aeris.justloofy.dev](https://aeris.justloofy.dev). Documentation edits deploy from the main branch. Package releases add versioned artifacts, reference data, and SHA-256 checksums after the library checks pass.
 
+## Pick a walkthrough
+
+| Guide | What you build | Download |
+| --- | --- | --- |
+| [CLI multi-tools](https://aeris.justloofy.dev/#/cli) | Print calculator, responsive menus and shell tests | [PrintDesk](https://aeris.justloofy.dev/#/examples/cli) |
+| [GUI multi-tools](https://aeris.justloofy.dev/#/gui) | Writing tools with a custom WPF editor and background tasks | [CopyDesk](https://aeris.justloofy.dev/#/examples/gui) |
+| [Shared tools](https://aeris.justloofy.dev/#/shared) | One command library with separate console and desktop applications | [Cue](https://aeris.justloofy.dev/#/examples/shared) |
+
+Use the [starter builder](https://aeris.justloofy.dev/#/starter) for a small project with your choice of interface, themes and modules. The browser creates each ZIP from the files in the preview.
+
 ## Start a project
 
 With a .NET 10 or newer SDK, open an empty working directory and run the following commands.
@@ -17,5 +27,7 @@ Follow the [quickstart](https://aeris.justloofy.dev/#/quickstart) for a complete
 ## Edit the guides
 
 The pages use plain HTML, CSS and JavaScript modules. Serve the repository root over HTTP to preview changes locally. Edit the examples in `guides/` and use `{{version}}` to insert the current release number. Release automation manages the contents of `data/`, `downloads/` and `nuget/`.
+
+The walkthroughs in `guides/cli.js`, `guides/gui.js` and `guides/projects.js` export their complete example files. Keep the examples and snippets together when editing. The API reference looks up C# usage examples in `recipes.js` by public type and member name.
 
 The implementation is maintained separately. Use the Issues tab for documentation corrections. Never post a webhook URL or any other credential.

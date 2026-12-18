@@ -11,7 +11,7 @@ export function initSearch(entries) {
     const input = query.value.toLowerCase().trim();
     const words = input.split(/\s+/);
     const hits = index.filter(i=>words.every(w=>i.text.includes(w))).map(i=>({
-      ...i,score:i.primary===input?100:i.primary.startsWith(input)?50:i.primary.includes(input)?25:
+      ...i,score:i.primary===input || (i.group.toLowerCase()===input && i.url.startsWith('#/commands/'))?100:i.primary.startsWith(input)?50:i.primary.includes(input)?25:
           words.filter(w=>i.primary.includes(w)).length
     })).sort((a,b)=>b.score-a.score).slice(0,input?45:10);
     results.innerHTML = hits.map(({title,url,group,glyph})=>

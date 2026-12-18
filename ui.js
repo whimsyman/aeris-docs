@@ -1,4 +1,10 @@
 const paths = {
+  book:'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2V21',
+  star:'M12 2 15 8.6 22 9.5 17 14.6 18.2 22 12 18.3 5.8 22 7 14.6 2 9.5 9 8.6Z',
+  wrap:'M3 5h18M3 11h14a4 4 0 0 1 0 8h-4m3-3-3 3 3 3M3 17h5',
+  link:'M10 14a5 5 0 0 0 7 0l4-4A5 5 0 0 0 14 3l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2',
+  external:'M6 18 18 6M6 6h12v12',
+  expand:'M6 9l6 6 6-6',
   menu:'M3 5h18M3 12h18M3 19h18',
   github:'M9 22v-3.6c-4 1.1-4.3-1.9-6-2.7M15 22v-4a3.4 3.4 0 0 0-1-2.5c3.3-.4 6.6-1.6 6.6-7a5.4 5.4 0 0 0-1.5-3.7A5.2 5.2 0 0 0 19 1.5c-1.5 0-3 1-3.8 1.5a13 13 0 0 0-6.4 0C8 2.5 6.5 1.5 5 1.5a5.2 5.2 0 0 0-.1 3.3 5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.6 7A3.4 3.4 0 0 0 9 18',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -29,12 +35,35 @@ export const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="no
 export const $ = selector => document.querySelector(selector);
 export const esc = str => String(str).replace(/[&<>"']/g, c=>({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 
+const symbols=new Map();
+export function linkSymbols(api){
+  const aliases={
+    ToolMenu:['app.Menu','menu'],ConsoleApp:['app'],ToolContext:['ctx'],
+    DesktopOptions:['options'],ConsoleDisplay:['app.Display'],ConsoleFrame:['frame'],
+    DesktopHost:['app'],FormExtensions:['ctx']
+  };
+  for(const type of api){
+    const href='#/api/'+type.name;
+    symbols.set(type.name,href);
+    for(const m of type.members){
+      const target=href+'/'+m.name.toLowerCase();
+      for(const owner of [type.name,...(aliases[type.name]||[])]) symbols.set(owner+'.'+m.name,target);
+    }
+  }
+}
+
+function inlineCode(text){
+  const target=symbols.get(text.replace(/\(\)$/,''));
+  if(!target)return '<code>'+text+'</code>';
+  return `<a class="symbol" href="${esc(target)}" title="Open API reference"><code>${text}</code></a>`;
+}
 export function inline(str) {
   return esc(str).replace(/`([^`]+)`|\[([^\]]+)\]\(((?:https:\/\/|#\/)[^)\s]+)\)/g,
-    (_,code,text,href) => code ? '<code>'+code+'</code>' : `<a href="${href}">${text}</a>`);
+    (_,code,text,href) => code ? inlineCode(code) : `<a href="${href}">${text}</a>`);
 }
 
 function highlight(code,lang) {
+  if(['text','plain','output'].includes(lang)) return esc(code);
   const shell = ['shell','powershell','bash'].includes(lang);
   const pattern = shell ? /https?:\/\/\S+|--?[\w-]+|\b(?:dotnet|cd)\b|"[^"]*"|\b\d+(?:\.\d+)*\b/g
     : /\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'|\b(?:using|var|int|long|double|string|bool|void|async|await|return|public|private|class|static|sealed|internal|null|true|false|new|foreach|in|if|else|for|throw|try|catch|finally|this|out|is|not|record|override|default|readonly|params|enum|switch|case|break|const)\b|\b[A-Z]\w*|\b\d+(?:\.\d+)*\b/g;
@@ -50,8 +79,9 @@ function highlight(code,lang) {
 
 export const copyButton = label => `<button class="copy">${icon('copy')}${label}</button>`;
 export function snippet(code,label='Terminal',lang='shell') {
-  const glyph = ['shell','powershell','bash'].includes(lang) ? 'terminal' : 'code';
-  return `<div class="code"><div class="codehead">${icon(glyph)}${esc(label)}${copyButton('Copy')}</div>
+  const glyph = ['shell','powershell','bash'].includes(lang) ? 'terminal' : 'source-code';
+  const wrap = glyph==='terminal'?'':'<button class="wrap" aria-label="Wrap lines" title="Wrap lines" aria-pressed="false">'+icon('wrap')+'</button>';
+  return `<div class="code"><div class="codehead">${icon(glyph==='terminal'?glyph:'code')}<span>${esc(label)}</span>${wrap}${copyButton('Copy')}</div>
     <pre class="${glyph}" tabindex="0"><code>${highlight(code,lang)}</code></pre></div>`;
 }
 export function table(head,rows,cls='') {
@@ -61,7 +91,7 @@ export function table(head,rows,cls='') {
 export function block(b) {
   if(typeof b === 'string') return `<p>${inline(b)}</p>`;
   if(b.code) return snippet(b.code,b.label,b.lang);
-  if(b.tip) return `<div class="tip">${icon('info')}${inline(b.tip)}</div>`;
+  if(b.tip) return `<div class="tip">${icon('info')}<div>${inline(b.tip)}</div></div>`;
   if(b.table) return table(b.table[0].map(inline),b.table.slice(1).map(r=>r.map(inline)));
   throw Error('Unrecognized guide block');
 }
@@ -83,27 +113,36 @@ export function initControls(){
   $('#nav-toggle').onclick=()=>toggleNav(!document.body.classList.contains('nav-open'));
   $('#shade').onclick=()=>toggleNav(false);
   matchMedia('(max-width:940px)').addEventListener('change',()=>toggleNav(false));
-  let timeout;
   $('#main').addEventListener('click',async event=>{
+    const wrap=event.target.closest('.wrap');
+    if(wrap) wrap.setAttribute('aria-pressed',wrap.closest('.code').querySelector('pre').classList.toggle('wrapped'));
     const button = event.target.closest('.copy');
     if(!button) return;
     const src = button.closest('.code')?.querySelector('code') ?? button.closest('details').querySelector('summary');
-    try{
-      await navigator.clipboard.writeText(src.textContent);
-      $('#status').textContent='Copied to clipboard';
-    }catch{
+    await copyText(src.textContent,src);
+  });
+}
+let timeout;
+export async function copyText(text,src){
+  try{
+    await navigator.clipboard.writeText(text);
+    $('#status').textContent='Copied to clipboard';
+  }catch{
+    if(src){
       const range = document.createRange();
       range.selectNodeContents(src);
       getSelection().removeAllRanges();
       getSelection().addRange(range);
       $('#status').textContent='Text selected. Use Ctrl+C or ⌘C to copy.';
-    }
-    clearTimeout(timeout);
-    timeout=setTimeout(()=>$('#status').textContent='',2100);
-  });
+    }else $('#status').textContent='Allow clipboard access to copy this page.';
+  }
+  clearTimeout(timeout);
+  timeout=setTimeout(()=>$('#status').textContent='',2100);
 }
 export function toggleNav(open) {
   document.body.classList.toggle('nav-open',open);
   $('#nav-toggle').setAttribute('aria-expanded',open);
   $('#nav-toggle').setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  $('#main').inert=open;
+  if(open) $('#nav [aria-current]')?.focus();
 }

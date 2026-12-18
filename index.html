@@ -1,35 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Documentation for AERIS, a .NET toolkit for building C# console and Windows desktop apps. Install the libraries, follow the guides and browse the API.">
-<meta name="theme-color" content="#0c1016">
-<title>AERIS · Documentation</title>
+<meta name="description" content="Build a C# multi-tool for the command line, Windows desktop, or both. AERIS documentation with complete .NET projects, code examples and a searchable API reference.">
+<title>AERIS documentation</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('aeris-theme')||'dark'}catch{}</script>
+<script>try{if(localStorage.getItem('aeris-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script type="module" src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip navigation</a>
 <header class="mast"><div class="bar">
-  <button id="nav-toggle" class="square burger" aria-label="Open navigation" aria-expanded="false" data-icon="menu"></button>
-  <a class="brand" href="#/" aria-label="AERIS home"><img src="./icon.svg" width="32" height="32" alt="">AERIS<span>Docs</span></a>
-  <button class="find" title="Search documentation" id="search"><span data-icon="search"></span> <span>Search documentation</span> <kbd>Ctrl K</kbd></button>
+  <button id="nav-toggle" class="square burger" aria-label="Open navigation" aria-controls="nav" aria-expanded="false" data-icon="menu"></button>
+  <a class="brand" href="#/" aria-label="AERIS home"><img src="./icon.svg" width="32" height="32" alt="">AERIS</a>
+  <nav class="toplinks" aria-label="Main">
+    <a href="#/" data-area="guides">Guides</a>
+    <a href="#/examples" data-area="examples">Examples</a>
+    <a href="#/api" data-area="reference">API reference</a>
+    <a href="#/downloads" data-area="downloads">Downloads</a>
+  </nav>
+  <button class="find" id="search" aria-label="Search documentation"><span data-icon="search"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
   <div class="tools">
-    <a id="v" href="#/downloads"></a>
+    <a id="v" href="#/downloads" title="Current release"></a>
     <a class="square" aria-label="GitHub documentation repository" href="https://github.com/whimsyman/aeris-docs" data-icon="github"></a>
-    <button class="square" id="theme" aria-label="Switch color theme" data-icon="sun"></button>
-    <a class="header-dl" href="#/downloads"><span data-icon="download"></span>Downloads</a>
+    <button class="square" id="theme" aria-label="Switch color theme" data-icon="moon"></button>
   </div>
 </div></header>
 <div class="layout">
-  <button id="shade" aria-label="Close navigation"></button>
-  <aside class="nav" aria-label="Documentation sidebar"><nav id="nav"></nav></aside>
+  <button id="shade" aria-label="Close navigation" tabindex="-1"></button>
+  <aside class="nav"><nav id="nav" aria-label="Documentation"></nav></aside>
   <main id="main" tabindex="-1">
-    <h1>AERIS for .NET</h1><p>Build command-line and Windows desktop tools in C#.</p>
-    <noscript>Enable JavaScript for the interactive reference, or use <a href="./data/release.json">the release manifest</a> and <a href="https://github.com/whimsyman/aeris-docs">the documentation repository</a>.</noscript>
+    <h1>AERIS documentation</h1><p>Build C# multi-tools for the terminal and Windows desktop.</p>
+    <noscript>Enable JavaScript for the interactive guides. You can also read the <a href="https://github.com/whimsyman/aeris-docs">installation instructions</a> or view <a href="./data/release.json">the release manifest</a>.</noscript>
   </main>
 </div>
 <dialog id="dialog" aria-label="Search documentation">
