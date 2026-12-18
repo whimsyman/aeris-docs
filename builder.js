@@ -1,5 +1,6 @@
+import {themes,colors,dimensions,contrastNote,roles,marks,modes,brands,fonts,monospace,isHex} from './appearance-model.js';
 import {$,esc,icon,snippet} from './ui.js';
-import {fresh,validate,createFiles,importProject,themes,titles,layouts,hosts,modules,types,presets,packageOf,selectedModules,sends} from './builder-model.js';
+import {fresh,validate,createFiles,importProject,titles,layouts,hosts,modules,types,presets,packageOf,selectedModules,sends} from './builder-model.js';
 import {preview} from './builder-preview.js';
 import {inspector} from './examples.js';
 import {download} from './zip.js';
@@ -28,19 +29,51 @@ function setup(p,commands){
 }
 function appearance(p){
   const gui=p.host!=='cli',cli=p.host!=='gui';
-  return `${intro('Appearance','Use a built-in palette or choose a custom accent. The preview shows a simplified version of your menu.')}
-    <div class="palettes">${Object.entries(themes).map(([name,[accent,bg]])=>`<button data-theme-choice="${name}" aria-pressed="${p.theme===name}">
-     <i style="background:${bg};color:${accent}">Aa</i>${name}</button>`).join('')}</div>
-    <div class="accent-row"><label>Accent <input aria-label="Accent color" type="color" data-key="accent" value="${p.accent||themes[p.theme][0]}"></label>
-    <code id="accent-value">${p.accent||themes[p.theme][0]}</code><button data-reset-color>Use theme color</button></div>
-    <div class="checks">${check('motion','Animations',p.motion)}${check('icons','Icons',p.icons)}${check('descriptions','Descriptions',p.descriptions)}
-      ${check('preferences','Remember theme and favorites',p.preferences)}</div>
-    ${gui?`<h3>Windows desktop</h3><div class="settings">${select('layout','Tool layout',layouts,p.layout)}
-      ${number('columns','Maximum grid columns',p.columns,1,8)}
-      ${number('width','Window width',p.width,480,3840)}${number('height','Window height',p.height,395,2160)}</div>`:''}
-    ${cli?`<h3>Terminal</h3><div class="settings">${select('title','Title style',titles,p.title)}${number('terminalWidth','Maximum columns',p.terminalWidth,24,240)}</div>
-      ${check('compact','Compact rows and single-line title',p.compact)}`:''}
-    <div class="builder-next"><a href="#/starter/source" class="action">Inspect source ${icon('arrow')}</a></div>`;
+  const c=colors(p);
+  const font=(key,label,names)=>`<label>${label}<input list="${key}-families" data-key="${key}" name="${key}" autocomplete="off" maxlength="70" value="${esc(p[key])}">
+      <datalist id="${key}-families">${names.map(f=>`<option value="${f}"></option>`).join('')}</datalist></label>`;
+  const dim=key=>{const [,label,min,max]=dimensions.find(([k])=>k===key);return number(key,label,p[key],min,max)};
+  const section=(name,label,summary,body,open=false)=>`<details class="customize" data-section="${name}" ${open?'open':''}>
+      <summary><strong>${label}</strong><small>${summary}</small>${icon('expand')}</summary><div>${body}</div></details>`;
+  return `${intro('Appearance','Choose a starting theme and adjust the details below. <a href="#/appearance">See every setting →</a>')}
+    <div class="theme-strip" role="group" aria-label="Starting theme">${Object.keys(themes).map(name=>{
+      const t=colors(p,name);
+      return `<button data-theme-choice="${name}" aria-pressed="${p.theme===name}" title="Start with ${name}">
+        <i style="background:${t.Background};color:${t.Accent}">Aa</i>${name}</button>`;
+    }).join('')}</div>
+    ${section('menu','Theme menu',p.enabled.length+' available',`
+        <p class="small">Include the palettes you want people to switch between. The starting theme stays available.</p>
+        <div class="checks">${Object.keys(themes).map(name=>`<label class="check"><input type="checkbox" data-include="${name}" ${p.enabled.includes(name)?'checked':''} ${p.theme===name?'disabled':''}>${name}</label>`).join('')}</div>`)}
+    ${section('colors','Colors',p.theme,`
+      <p class="small">Edit this palette only. Click a swatch or type a six-digit hex code.</p>
+      <div class="color-grid">${roles.map(name=>`<div><label for="hex-${name}">${name}</label>
+        <div><input type="color" data-color="${name}" aria-label="Pick ${name.toLowerCase()}" value="${c[name]}">
+        <input data-hex="${name}" id="hex-${name}" aria-label="${name} hex" spellcheck="false" autocomplete="off" maxlength="7" value="${c[name]}"></div></div>`).join('')}</div>
+      <p id="contrast" role="status" class="small">${contrastNote(c)}</p>
+      <button class="action" data-reset-color>Reset ${p.theme} colors</button>`)}
+    ${section('common','General','Motion and preferences',`
+      <div class="checks">${check('motion','Animations',p.motion)}${check('preferences','Save appearance and favorites',p.preferences)}</div>
+      ${input('banner','Custom banner text (optional)',p.banner,100)}
+      <p class="small">Overrides the CLI title. Choose Banner as the Windows title to show it in the sidebar.</p>`)}
+    ${gui?section('windows','Windows desktop','Type, icon and layout',`
+      <div class="settings">${font('font','Interface font',fonts)}${font('codeFont','Output font',monospace)}</div>
+      <p class="small">Select a suggestion or enter an installed family. Windows falls back to Segoe UI and Consolas.</p>
+      <div class="settings">${select('mark','Window icon',marks,p.mark)}${select('brand','Sidebar title',brands,p.brand)}
+        ${select('layout','Tool layout',layouts,p.layout)}${dim('radius')}</div>
+      <div class="checks">${check('icons','Tool icons',p.icons)}${check('descriptions','Descriptions',p.descriptions)}
+      ${check('dense','Compact rows',p.dense)}${check('details','Counts, groups and arrows',p.details)}${check('art','Header artwork',p.art)}</div>
+      <div class="settings">${number('width','Window width',p.width,480,3840)}${number('height','Window height',p.height,395,2160)}
+      ${dim('sidebar')}${dim('transition')}${dim('tile')}${number('columns','Maximum grid columns',p.columns,1,8)}</div>`,true):''}
+    ${cli?section('terminal','Terminal','Menu, prompt and font',`
+      <div class="settings">${select('mode','Menu style',modes,p.mode)}${input('prompt','Numbered prompt',p.prompt,25)}
+        ${select('title','Title style',titles,p.title)}${number('terminalWidth','Maximum columns',p.terminalWidth,24,240)}</div>
+      <p class="small">Numbered uses one line with an optional frame. Choose Ascii for straight borders. Classic uses the full title style.</p>
+      <div class="checks">${check('frame','Numbered frame',p.frame)}${check('hints','Hints and previews',p.hints)}
+      ${check('cliIcons','Tool icons',p.cliIcons)}${check('cliDescriptions','Descriptions',p.cliDescriptions)}
+      ${check('compact','Compact classic menu',p.compact)}</div>
+      <div class="settings">${font('terminalFont','Terminal font',monospace)}${dim('terminalSize')}${dim('animation')}</div>
+      <p class="small">The terminal controls its font. Copy the font setting from <code>terminal-font.json</code> into your Windows Terminal profile. <a href="#/appearance/terminal-font">Font instructions →</a></p>`,true):''}
+    <div class="builder-next"><a href="#/appearance">Appearance guide</a><a href="#/starter/source" class="action">Inspect source ${icon('arrow')}</a></div>`;
 }
 function libraryPanel(p,commands){
   return `${intro('Command library',`Choose from ${commands.length} built-in commands. The project references only the packages you need.`)}
@@ -119,7 +152,7 @@ export function showStarter({release,commands,part}){
     </div></div>`;
   const panel=$('#builder');
   const update=()=>{
-    const problem=validate(p,commands);
+    const problem=panel.querySelector('[aria-invalid=true]')?'Complete the hex color or reset this palette.':validate(p,commands);
     $('#builder-message').textContent=problem;
     $('#download').disabled=!!problem;
     const count=p.picked.length+p.custom.length;
@@ -136,6 +169,8 @@ export function showStarter({release,commands,part}){
     }
   };
   function draw(){
+    const sections=[...panel.querySelectorAll('[data-section]')];
+    const expanded=sections.filter(d=>d.open).map(d=>d.dataset.section);
     const before=panel.querySelector('#command-query')?.value||'';
     const pickedOnly=panel.querySelector('#picked-only')?.checked;
     if(tab==='source'){
@@ -146,6 +181,7 @@ export function showStarter({release,commands,part}){
         ${snippet(p.host==='both'?'dotnet run\ndotnet run -- --gui':'dotnet run')}
         <p>Run the checks in the <a href="#/publishing">publishing guide</a> before sharing the app.</p>`);
     }else panel.innerHTML=({setup,commands:libraryPanel,custom:editor,appearance})[tab](p,commands);
+    if(sections.length)panel.querySelectorAll('[data-section]').forEach(d=>d.open=expanded.includes(d.dataset.section));
     if(tab==='commands'){
       $('#command-query').value=before;
       $('#picked-only').checked=!!pickedOnly;
@@ -169,6 +205,30 @@ export function showStarter({release,commands,part}){
       if($('#picked-only').checked&&!el.checked)renderModules(p,commands,true);
       update();return;
     }
+    if(el.dataset.include){
+      const name=el.dataset.include;
+      p.enabled=el.checked?[...p.enabled,name]:p.enabled.filter(t=>t!==name);
+      p.themeChosen=true;
+      el.closest('details').querySelector('summary small').textContent=p.enabled.length+' available';
+      update();return;
+    }
+    const role=el.dataset.color||el.dataset.hex;
+    if(role){
+      const value=(el.value.startsWith('#')?'':'#')+el.value;
+      const hex=panel.querySelector('[data-hex="'+role+'"]');
+      hex.setAttribute('aria-invalid',String(!isHex(value)));
+      if(isHex(value)){
+        if(el!==hex)hex.value=value;
+        panel.querySelector('[data-color="'+role+'"]').value=value;
+        p.themeChosen=true;
+        (p.colors[p.theme]??={})[role]=value;
+        const c=colors(p);
+        const swatch=panel.querySelector('[data-theme-choice="'+p.theme+'"] i');
+        swatch.style.color=c.Accent;swatch.style.background=c.Background;
+        $('#contrast').textContent=contrastNote(c);
+      }
+      update();return;
+    }
     const key=el.dataset.key;
     if(!key)return;
     const parent=el.closest('[data-tool]'),field=el.closest('[data-field]');
@@ -180,7 +240,8 @@ export function showStarter({release,commands,part}){
       if(obj.kind==='Choice'&&!obj.choices)obj.choices='Yes | No';
       draw();return;
     }
-    if(key==='accent')$('#accent-value').textContent=p.accent;
+    if(el.closest('[data-section=windows]'))$('#mock-preview').dataset.mode='gui';
+    if(el.closest('[data-section=terminal]'))$('#mock-preview').dataset.mode='cli';
     update();
   };
   panel.onclick=e=>{
@@ -188,14 +249,16 @@ export function showStarter({release,commands,part}){
     if(!btn||tab==='source')return;
     const d=btn.dataset;
     if(d.host){
-      if(p.host==='cli'&&d.host!=='cli'&&p.theme==='Forge'&&!p.accent)p.theme='Paper';
-      if(p.host!=='cli'&&d.host==='cli'&&p.theme==='Paper'&&!p.accent)p.theme='Forge';
+      if(!p.themeChosen)p.theme=d.host==='cli'?'Ink':'Paper';
       p.host=d.host;
     }else if(d.preset!=null){
       const pkgs=presets[+d.preset].slice(1);
       p.picked=commands.filter(c=>pkgs.includes(packageOf(c))&&!sends.has(c.id)).map(c=>c.id);
-    }else if(d.themeChoice){p.theme=d.themeChoice;p.accent=''}
-    else if('resetColor' in d)p.accent='';
+    }else if(d.themeChoice){
+      p.theme=d.themeChoice;
+      p.themeChosen=true;
+      if(!p.enabled.includes(p.theme))p.enabled.push(p.theme);
+    }else if('resetColor' in d)delete p.colors[p.theme];
     else if(d.bulk||'clear' in d){
       const source=commands.filter(c=>packageOf(c)===d.bulk&&!sends.has(c.id)).map(c=>c.id);
       p.picked='clear' in d?[]:d.remove==='true'?p.picked.filter(id=>!commands.some(c=>c.id===id&&packageOf(c)===d.bulk)):[...new Set([...p.picked,...source])];

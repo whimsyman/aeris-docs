@@ -1,35 +1,19 @@
 import {esc,icon} from './ui.js';
-import titles from './titles.js';
-
-// Use the real block characters from the title preview. Each one occupies
-// a fixed cell, even on a device with a proportional fallback font.
-function wordmark(){
-  return titles.Extruded.split('\n').map((line,y)=>{
-    const color=['#ffca92','#ffba7c','#ffa668','#ff9252','#ff7946','#713f2c'][y];
-    const runs=Array.from(line,(char,x)=>{
-      if(char===' ')return '';
-      const h=['█','░','▒'].includes(char)?10:5;
-      const fill=char==='░'?'#693b2d':char==='▒'?'#a95332':color;
-      return `<rect x="${x*5.6}" y="${y*10+(char==='▄'?5:0)}" width="5.7" height="${h}" fill="${fill}"/>`;
-    });
-    return runs.join('');
-  }).join('');
-}
 const controls = `<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M352 16h8m18-4h7v7h-7zm25 0 7 7m0-7-7 7"/></g>`;
 const terminal=()=>`<svg viewBox="0 0 432 234" aria-hidden="true" class="window term" font-family="Consolas,monospace" fill="#eeeae3">
-  <path fill="#1b1b1e" d="M0 0h432v234H0z"/><path fill="#2b2b30" d="M0 0h432v31H0z"/>
+  <path fill="#0d0d0f" d="M0 0h432v234H0z"/><path fill="#222225" d="M0 0h432v31H0z"/>
   <path stroke="#e4ded9" fill="none" stroke-width="1.6" d="M15 11l5 5-5 5m8 0h6"/>
   <text font-size="12" x="41" y="20">AERIS / Home</text>
   <g color="#b3b1af">${controls}</g>
-  <g transform="translate(20 49) scale(.83)">${wordmark()}</g>
-  <g font-size="12"><text x="20" y="119" fill="#beb9b3">Personal toolkit</text>
-  <text x="411" y="119" text-anchor="end" fill="#ffad81">◆ Forge</text>
-  <path stroke="#575151" d="M20 129h392"/>
-  <rect x="20" y="141" width="392" height="21" fill="#483127"/><path fill="#ffa475" d="M20 141h3v21h-3z"/>
-  ${['Text & JSON','Generators','Conversions'].map((name,i)=>`<g transform="translate(0 ${156+i*25})" fill="${i?'#e8e5e3':'#ffa475'}">
-    <text x="32">0${i+1}</text><text x="66" font-weight="bold">${esc(name)}</text>
-    <text x="193" fill="${i?'#b7b3af':'#fff4e7'}">${['Format and measure text','Create UUIDs','Convert units'][i]}</text><text x="393">›</text>
-  </g>`).join('')}</g></svg>`;
+  <rect x="21" y="49" width="183" height="32" rx="5" fill="none" stroke="#be85ff" stroke-width="1.5"/>
+  <g font-size="14">
+    <text x="36" y="70" font-weight="600">Personal toolkit</text>
+    <rect x="54" y="99" width="91" height="18" fill="#30203f"/>
+    ${['Text & JSON','Generators','Conversions','Exit'].map((name,i)=>`<g transform="translate(0 ${112+i*21})">
+      <text x="21" fill="#be85ff">[${(i+1)%4}]</text><text x="57" font-weight="500">${esc(name)}</text>
+    </g>`).join('')}
+    <text x="21" y="211" fill="#be85ff">Choose &gt;</text><path stroke="white" d="M99 198v16"/>
+  </g></svg>`;
 
 function glyph(name,x,y,color='#565a63',scale=.72){
   return `<g transform="translate(${x} ${y}) scale(${scale})" color="${color}">${icon(name).replace('<svg ','<svg width="24" height="24" ')}</g>`;
@@ -59,9 +43,9 @@ function desktop(){
     ${glyph('list',375,54,'#b64019',.64)}${glyph('grid',398,54,'#7b7974',.64)}
     ${items.map(([key,name],i)=>`<g transform="translate(140 ${82+i*36})">
       <path stroke="#dfdfdc" d="M0 0h275"/>
-      ${glyph(key,4,10,'#555557',.67)}${glyph('star',236,11,'#94918f',.56)}
+      ${glyph(key,4,10,'#555557',.67)}${glyph('star',254,11,'#94918f',.56)}
       <text x="31" y="22" font-size="12.4" font-weight="550">${name}</text>
-      <path stroke="#737375" d="m263 15 3 3-3 3" fill="none"/></g>`).join('')}
+      </g>`).join('')}
   </svg>`;
 }
 

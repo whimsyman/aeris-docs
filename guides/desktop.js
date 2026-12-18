@@ -86,7 +86,9 @@ return await app.RunWithDesktopAsync(args, options);`
           { table: [
             ['Shortcut', 'Action'],
             ['Ctrl+K or Ctrl+F', 'Focus the search box and select its contents'],
-            ['Enter in search', 'Open the first matching tool'],
+            ['Enter in search', 'Open the first matching tool when the search contains text'],
+            ['Down in search, Up on the first result', 'Move from the search field to the list and back'],
+            ['Esc in search or the clear button', 'Clear the query and return to the previous collection. Clearing the old query from an open form keeps the form open.'],
             ['Alt+Left and Alt+Right', 'Move back and forward through library history'],
             ['Ctrl+D inside a tool', 'Add or remove that tool from Favorites'],
             ['Enter in a single-line prompt', 'Submit the answer'],
@@ -145,7 +147,7 @@ return await app.RunWithDesktopAsync(args, options);`
     Background = 0x101A23
 });`
           },
-          'Choose a palette under Appearance to remember it. The example stores the theme name and favorite IDs in the current user’s local application data folder. Leave `PreferencesPath` unset for in-memory preferences. Grid or list selection and Appearance switches for motion, artwork, icons and descriptions last for the session.',
+          'Choose a palette under Appearance to remember it. The example stores palette edits, favorite IDs and desktop choices including fonts, layout and icons in the current user’s local application data folder. Leave `PreferencesPath` unset for in-memory preferences. See [Appearance and themes](#/appearance) for every control.',
           'For short labels such as `Aa`, pass `icon:` when you register the tool. For a specific WPF image or shape, use `options.Icon`. The window itself uses `WindowIcon`. A custom icon, card or full tool view can be added without changing the console handler.'
         ]
       }

@@ -4,6 +4,8 @@ The guides, searchable public API, and verified .NET package feed live at [aeris
 
 ## Pick a walkthrough
 
+The [appearance guide](https://aeris.justloofy.dev/#/appearance) collects the Windows and CLI options in one place. [Edit appearance](https://aeris.justloofy.dev/#/starter/appearance) to try the settings on a project.
+
 | Guide | What you build | Download |
 | --- | --- | --- |
 | [CLI multi-tools](https://aeris.justloofy.dev/#/cli) | Print calculator, responsive menus and shell tests | [PrintDesk](https://aeris.justloofy.dev/#/examples/cli) |
@@ -25,6 +27,8 @@ dotnet add package Aeris.ConsoleKit --source https://aeris.justloofy.dev/nuget/i
 Follow the [quickstart](https://aeris.justloofy.dev/#/quickstart) for a complete Program.cs, or [download the Windows starter and libraries](https://aeris.justloofy.dev/#/downloads). To restore on a new machine, include the [NuGet.Config example](https://aeris.justloofy.dev/#/installation/keep-the-feed-with-your-project) in your project. See the [API reference](https://aeris.justloofy.dev/#/api) for types, functions and parameters.
 
 ## Edit the guides
+
+Run `node tests/builder.mjs` with Node 24 from this repository to check project generation, imports, theme choices and validation.
 
 The pages use plain HTML, CSS and JavaScript modules. Serve the repository root over HTTP to preview changes locally. Edit the examples in `guides/` and use `{{version}}` to insert the current release number. Release automation manages the contents of `data/`, `downloads/` and `nuget/`.
 

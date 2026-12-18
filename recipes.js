@@ -1,4 +1,40 @@
 export const recipes = {
+  'ConsoleDisplay.Numbered': {
+    code: 'app.Display.Numbered = true;\napp.Display.ShowIcons = false;\napp.Display.ShowDescriptions = false;',
+    note: 'Use a numbered menu. Enter the entire number and press Enter, or use 0 to go back. A custom RenderMenu takes priority.'
+  },
+  'ConsoleDisplay.Prompt': {
+    code: 'app.Display.Numbered = true;\napp.Display.Prompt = "Pick a tool";',
+    note: 'The host adds the input marker. Use an empty string to show only the marker.'
+  },
+  'ConsoleDisplay.ShowFrame': {
+    code: 'app.Display.Numbered = true;\napp.Display.ShowFrame = true;\napp.Display.TitleStyle = TitleStyle.Ascii;',
+    note: 'Use simple ASCII borders around the single-line title. Small terminals drop the border to leave space for choices.'
+  },
+  'ConsoleDisplay.ShowPreview': {
+    code: 'app.Display.ShowPreview = false;',
+    note: 'Hide the numbered shortcut hint or the context preview in a classic menu.'
+  },
+  'ConsoleTheme.Ink': {
+    code: 'app.Themes.Remove(ConsoleTheme.Ink);\napp.Themes.Insert(0, ConsoleTheme.Ink);',
+    note: 'Start in violet on black. Saved user choices still take priority.'
+  },
+  'DesktopOptions.Mark': {
+    code: 'options.Mark = DesktopMark.Calendar;',
+    note: 'Choose a theme-aware symbol for the running window and sidebar. A WindowIcon image takes priority.'
+  },
+  'DesktopOptions.Compact': {
+    code: 'options.Layout = LibraryLayout.List;\noptions.Compact = true;',
+    note: 'Reduce vertical spacing between tool rows.'
+  },
+  'DesktopOptions.ShowDetails': {
+    code: 'options.ShowDetails = true;',
+    note: 'Display collection counts, arrows and group names where space permits.'
+  },
+  'DesktopOptions.CodeFont': {
+    code: 'options.CodeFont = "JetBrains Mono, Cascadia Mono, Consolas";',
+    note: 'Choose a preferred font for output and multiline input, followed by fallback families.'
+  },
   'ToolMenu.ToolMenu': {
     code: 'var menu = new ToolMenu("Workshop");\nmenu.Tool("ping", "Ping", "Check the host", ctx => ctx.Success("Ready"));',
     note: 'Import `Aeris.Core` for a standalone menu. A ConsoleApp already has one at `app.Menu`.'
@@ -236,7 +272,7 @@ int weeks = int.Parse(answers["weeks"], System.Globalization.CultureInfo.Invaria
     code: String.raw`app.PreferencesPath = System.IO.Path.Combine(
     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
     "PrintDesk", "preferences.json");`,
-    note: 'Set this on `app` to remember the chosen theme and starred tool IDs. Use a folder specific to your application.'
+    note: 'Set this on `app` to remember appearance choices, palette edits and starred tool IDs. Use a folder specific to your application.'
   },
   'ConsoleApp.RunAsync': {
     code: 'return await app.RunAsync(args);',

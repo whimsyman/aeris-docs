@@ -1,3 +1,4 @@
+import {defaults,validateAppearance,themeCode,themes,migrate} from './appearance-model.js';
 import { sharedProject } from './guides/projects.js';
 
 export const modules = [
@@ -10,11 +11,6 @@ export const modules = [
   ['Discord','DiscordTools','Discord','Webhooks, IDs, links and timestamps','discord','chat'],
   ['Telegram','TelegramTools','Telegram','Bot notices, message links and formatting','telegram','chat']
 ].map(([pkg,type,title,description,guide,glyph])=>({pkg,type,title,description,guide,glyph}));
-export const themes={
-  Forge:['#ff8154','#171719','#fff4e6'],Aurora:['#63ecdf','#0d1422','#ecf2fc'],
-  Ember:['#ffbd78','#221719','#ecf2fc'],Iris:['#d9acff','#1d152d','#ecf2fc'],
-  Grove:['#b4e880','#0d1b18','#ecf2fc'],Paper:['#b33d15','#fcfcfb','#202022']
-};
 export const titles=['Extruded','Outline','Ascii','Block','Compact'];
 export const types=['Text','Integer','Multiline','Choice','File'];
 export const layouts=['Grid','List'];
@@ -37,7 +33,7 @@ export function packageOf(c){
 
 export function fresh(commands){
   return {
-    schema:1,name:'FieldKit',subtitle:'Personal tools',host:'cli',theme:'Forge',accent:'',
+    schema:2,name:'FieldKit',subtitle:'Personal tools',host:'cli',...defaults(),
     title:'Extruded',layout:'List',motion:true,icons:true,descriptions:true,preferences:true,
     width:1040,height:720,columns:3,terminalWidth:108,compact:false,flat:false,
     picked:commands.filter(c=>['Utilities','Planning'].includes(packageOf(c))).map(c=>c.id),custom:[]
@@ -66,12 +62,13 @@ function validTool(tool){
   if(!['Keep','Uppercase','Lowercase','Trim'].includes(tool.transform))return 'Choose a result format.';
 }
 export function validate(p,commands){
-  if(!p||p.schema!==1)return 'Use aeris.json from a project created with this builder.';
+  if(!p||p.schema!==2)return 'Use aeris.json from a project created with this builder.';
   if(!short(p.name,36)||!/^[A-Za-z][A-Za-z0-9]{0,35}$/.test(p.name)||/^(con|prn|aux|nul|com[1-9]|lpt[1-9]|aeris|system|mscorlib|windowsbase|presentationcore|presentationframework)$/i.test(p.name))
     return 'Use a project name with 1–36 letters or digits, starting with a letter. Avoid reserved names.';
   if(!short(p.subtitle,90))return 'Use a subtitle up to 90 characters.';
   if(!Object.keys(hosts).includes(p.host)||!Object.keys(themes).includes(p.theme)||!titles.includes(p.title)||!layouts.includes(p.layout))return 'Choose a supported interface, theme and layout.';
-  if(p.accent!==''&&(!short(p.accent,7)||!/^#[0-9a-f]{6}$/i.test(p.accent)))return 'Choose a six-digit accent color.';
+  const problem=validateAppearance(p);
+  if(problem)return problem;
   for(const key of ['motion','icons','descriptions','preferences','compact','flat'])if(typeof p[key]!=='boolean')return 'Invalid switch in project settings.';
   for(const [key,min,max] of [['width',480,3840],['height',395,2160],['columns',1,8],['terminalWidth',24,240]]){
     if(!Number.isInteger(p[key])||p[key]<min||p[key]>max)return `Set ${key==='terminalWidth'?'terminal width':key} between ${min} and ${max}.`;
@@ -93,7 +90,7 @@ export function validate(p,commands){
 
 // Copy only the supported settings. Imported JSON is data, never executable code.
 export function importProject(raw,commands){
-  const parsed=JSON.parse(raw);
+  const parsed=migrate(JSON.parse(raw));
   const error=validate(parsed,commands);
   if(error)throw Error(error);
   const output=fresh(commands);
@@ -167,19 +164,22 @@ ${packages.map(name=>`    <PackageReference Include="Aeris.${name}" Version="${v
 </Project>
 `;
   const imports=['Core','ConsoleKit',...packages.filter(n=>n!=='ConsoleKit')];
-  const theme='ConsoleTheme.'+p.theme;
   const program=`${imports.map(n=>'using Aeris.'+n+';').join('\n')}
 
 var app = new ConsoleApp(${literal(p.name)}) { Subtitle = ${literal(p.subtitle)} };
 ${p.preferences?`var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 if (!string.IsNullOrWhiteSpace(local))
     app.PreferencesPath = System.IO.Path.Combine(local, ${literal(p.name)}, "preferences.json");
-`:''}${p.accent?`app.Themes.Insert(0, ${theme} with { Name = "Custom", Accent = 0x${p.accent.slice(1)} });`:`app.Themes.Remove(${theme});
-app.Themes.Insert(0, ${theme});`}
+`:''}${themeCode(p)}
+${p.banner?'app.Banner = '+literal(p.banner)+';\n':''}app.Display.AnimationMilliseconds = ${p.animation};
 app.Display.Animate = ${p.motion};
-app.Display.ShowIcons = ${p.icons};
-app.Display.ShowDescriptions = ${p.descriptions};
-${cli?`app.Display.TitleStyle = TitleStyle.${p.title};
+app.Display.ShowIcons = ${p.cliIcons};
+app.Display.ShowDescriptions = ${p.cliDescriptions};
+${cli?`app.Display.Numbered = ${p.mode==='Numbered'};
+app.Display.Prompt = ${literal(p.prompt)};
+app.Display.ShowFrame = ${p.frame};
+app.Display.ShowPreview = ${p.hints};
+app.Display.TitleStyle = TitleStyle.${p.title};
 app.Display.Compact = ${p.compact};
 app.Display.MaxWidth = ${p.terminalWidth};\n`:''}
 ${included.map(m=>{
@@ -193,7 +193,11 @@ app.Menu.Add(new CustomTools());
 ${desktop?`var window = new DesktopOptions
 {
     Width = ${p.width}, Height = ${p.height}, MaxColumns = ${p.columns},
-    Layout = LibraryLayout.${p.layout},
+    Layout = LibraryLayout.${p.layout}, Compact = ${p.dense}, ShowDetails = ${p.details},
+    Font = ${literal(p.font+', Segoe UI')}, CodeFont = ${literal(p.codeFont+', Consolas')},
+    TitleStyle = BrandStyle.${p.brand}, Mark = DesktopMark.${p.mark},
+    SidebarWidth = ${p.sidebar}, TileWidth = ${p.tile}, Radius = ${p.radius},
+    TransitionMilliseconds = ${p.transition}, ShowArtwork = ${p.art},
     ShowDescriptions = ${p.descriptions}, ShowIcons = ${p.icons}, Animate = ${p.motion}
 };
 ${dual?'return await app.RunWithDesktopAsync(args, window);':'return app.RunDesktop(window);'}`:'return await app.RunAsync(args);'}
@@ -204,7 +208,9 @@ Extract this folder and run dotnet run from it with the .NET 10 SDK${desktop?' o
 ${dual?'Use dotnet run -- --gui to open the Windows interface.\n':''}${cli?'Use dotnet run -- --list to see the command IDs.\n':''}
 Edit CustomTools.cs to add your own C# handlers. Use Program.cs to change the selected commands and appearance. Import aeris.json into the project builder to reopen these settings. Manual changes to C# files are separate from those settings.
 ${p.picked.includes('telegram.notify')?'\nConfigure AERIS_TELEGRAM_BOT_TOKEN in your local launch environment to send a single confirmed notification. Never add secrets to this project.\n':''}${p.picked.some(id=>id==='discord.message'||id==='discord.embed')?'\nThe Discord tools prompt for a webhook or use AERIS_DISCORD_WEBHOOK_URL. Keep the URL private.\n':''}
-See https://aeris.justloofy.dev/#/building for the guide.
+${cli?'The terminal controls its font. To use the chosen face in Windows Terminal, merge the font property from terminal-font.json into your profile. The project does not change terminal settings.\n':''}
+See https://aeris.justloofy.dev/#/appearance for the customization guide.
 `;
-  return {'Program.cs':program,'CustomTools.cs':customModule(p),[p.name+'.csproj']:xml,'NuGet.Config':sharedProject['NuGet.Config'],'README.md':notes,'aeris.json':JSON.stringify(p,null,2)};
+  return {'Program.cs':program,'CustomTools.cs':customModule(p),[p.name+'.csproj']:xml,'NuGet.Config':sharedProject['NuGet.Config'],'README.md':notes,'aeris.json':JSON.stringify(p,null,2),
+    ...(cli?{'terminal-font.json':JSON.stringify({font:{face:p.terminalFont,size:p.terminalSize}},null,2)}:{})};
 }

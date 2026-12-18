@@ -19,6 +19,7 @@ import telegram from './guides/telegram.js';
 import files from './guides/files.js';
 import analysis from './guides/data.js';
 import planning from './guides/planning.js';
+import appearance from './guides/appearance.js';
 
 const main = $('#main');
 const groups = [
@@ -26,7 +27,7 @@ const groups = [
     ['','Overview'],['quickstart','Quickstart'],['installation','Installation'],['examples','Example projects'],['downloads','Downloads']
   ]],
   ['Project builder','tools',[
-    ['starter','Open builder'],['building','Build a toolkit'],['composition','Select commands'],['services','Connect an API']
+    ['starter','Open builder'],['appearance','Appearance & themes'],['building','Build a toolkit'],['composition','Select commands'],['services','Connect an API']
   ]],
   ['CLI multi-tools','terminal',[
     ['cli','Build a CLI multi-tool'],['console','Titles and themes'],['cli-layout','Responsive menus'],['cli-scripting','Scripting and exit codes']
@@ -64,7 +65,7 @@ async function boot(){
   [release,api,commands]=await Promise.all(['release','api','commands'].map(data));
   linkSymbols(api);
   initExamples(release.version);
-  guides=JSON.parse(JSON.stringify([...start,...building,...composition,...telegram,...analysis,...files,...planning,...cli,...gui,...projects,...core,...terminal,...desktop,...integrations])
+  guides=JSON.parse(JSON.stringify([...start,...appearance,...building,...composition,...telegram,...analysis,...files,...planning,...cli,...gui,...projects,...core,...terminal,...desktop,...integrations])
     .replaceAll('{{version}}',release.version)
     .replace(/(dotnet add package Aeris\.\w+) --source/g,'$1 --version '+release.version+' --source'));
   $('#v').textContent='v'+release.version;
@@ -126,6 +127,7 @@ function contents(slug,rows){
     ${key?`<div class="resources"><strong>Example project</strong>${sampleLink(key)}${downloadButton(key)}</div>`:''}
     <div class="resources"><strong>Resources</strong>
       <a href="#/starter">${icon('tools')}Project builder</a>
+      ${slug==='appearance'?'<a href="#/starter/appearance">'+icon('views')+'Edit appearance</a>':'<a href="#/appearance">'+icon('views')+'Appearance & themes</a>'}
       <a href="#/commands">${icon('list')}Command catalog</a>
       <a href="https://github.com/whimsyman/aeris-docs">${icon('github')}Docs on GitHub ${icon('external')}</a>
     </div></aside>`;
@@ -143,7 +145,7 @@ function home(){
     </header>
     ${showcases()}
     <div class="build-prompt"><div><h3>Build your own toolkit</h3><p>Pick from ${commands.length} commands, design forms and preview both menus.</p></div><a class="action primary" href="#/starter">Open builder ${icon('arrow')}</a></div>
-    <p class="bridge">Building both? ${href('shared','Share one library between two apps')} or ${href('desktop','switch modes with --gui')}.</p>
+    <p class="bridge">${href('appearance','Customize menus, fonts and colors')} or ${href('desktop','switch modes with --gui')}.</p>
     <section><h2 id="install">Installation</h2>
       <p>Choose a package for your .NET 10 project. Run the command in the folder that contains your <code>.csproj</code> file.</p>
       <div class="switch install" role="group" aria-label="Select package">

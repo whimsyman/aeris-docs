@@ -22,12 +22,13 @@ export default [{
     ]},
     {title:'Style the menus',blocks:[
       'In [Appearance](#/starter/appearance), try Paper and List for a light desktop. Use Grid for a small group of visual actions. Maximum grid columns limits how many tiles fit in one row. The window adapts to available width and screen size.',
-      'For the terminal, try Outline or Extruded. A compact menu forces the single-line heading even if a larger title style is selected. The terminal height can also trigger a smaller title. See [terminal design](#/console) and [custom desktop views](#/views).',
-      'Remember theme and favorites saves the user’s choices under their local application data directory. A saved theme can override the initial palette on the next run. If two projects should keep separate preferences, give them distinct names.'
+      'For a short menu, leave Numbered selected. For large generated letters, select Classic and choose Outline or Extruded. Compact rows and small terminals can trigger a smaller title. See [all appearance controls](#/appearance) for fonts, window icons, colors, frame and spacing.',
+      'Save appearance and favorites stores the user’s choices under their local application data directory. A saved theme can override the initial palette on the next run. If two projects should keep separate preferences, give them distinct names.'
     ]},
     {title:'Read and run the generated files',blocks:[
       'Open [Source files](#/starter/source). Inspect each file, then download and extract the ZIP to a new folder. Use the .NET 10 SDK. The two Windows modes also require the .NET 10 Desktop Runtime.',
       {table:[['File','Purpose'],['Program.cs','Sets the palette, registers the selected modules and starts the host.'],['CustomTools.cs','Defines your form fields, output rules and command handlers.'],['Dispatch.csproj','Sets the target framework and lists direct AERIS dependencies.'],['NuGet.Config','Routes Aeris.* dependencies to the project feed and runtime packs to NuGet.org.'],['aeris.json','Restores builder settings through Import settings. The compiled program does not read it.'],['README.md','Describes this project’s launch commands.']]},
+      'A CLI or dual-mode project also has [terminal-font.json](#/appearance/terminal-font). It is a font setting for your terminal profile. The executable runs independently of this file.',
       'From the extracted folder, try these commands in a CLI or dual-mode project.',
       {label:'Terminal',lang:'shell',code:'dotnet build\ndotnet run -- --list\ndotnet run -- run shipping.slip'},
       'On Windows, start the same tool in the dual-mode desktop host.',

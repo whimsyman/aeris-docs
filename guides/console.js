@@ -92,7 +92,7 @@ app.PreferencesPath = System.IO.Path.Combine(
         System.Environment.SpecialFolder.LocalApplicationData),
     "Orbit", "preferences.json");`
           },
-          'Press `T` and move through the previews. Enter saves the choice and Esc returns to the previous theme. The preferences file holds the theme name and favorite tool IDs. Leave `PreferencesPath` unset to keep changes in memory. Try a session override with `--theme Lagoon`.'
+          'Press `T` and move through the previews. Enter saves the choice and Esc returns to the previous theme. The preferences file holds the theme, favorite tool IDs and any desktop appearance settings. Leave `PreferencesPath` unset to keep changes in memory. Try a session override with `--theme Lagoon`. For a smaller menu, see [numbered choices and prompts](#/appearance/terminal-menus).'
         ]
       },
       {

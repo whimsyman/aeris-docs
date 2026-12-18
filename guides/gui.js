@@ -422,7 +422,7 @@ export default [
         blocks: [
           'The `ConsoleApp` object holds the tool catalog, title and palettes. Calling `RunDesktop` opens the Windows interface and waits until it closes. The top-level program is the only entry point. A separate `App.xaml` file is unnecessary.',
           source('Program.cs', program),
-          'The preferences file belongs to the current Windows user. It stores the theme name and favorite IDs. You can pin Preview a draft without saving the path or contents of the last file you opened.'
+          'The preferences file belongs to the current Windows user. It stores [appearance settings](#/appearance), palette edits and favorite IDs. You can pin Preview a draft without saving the path or contents of the last file you opened.'
         ]
       },
       {
