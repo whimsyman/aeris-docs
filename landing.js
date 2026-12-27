@@ -126,10 +126,7 @@ function terminalDemo(root){
   const pages=Math.ceil(tools.length/perPage);
   const command=(key,title)=>`<button type="button" data-key="${key}">[${key.toUpperCase()}] ${title}</button>`;
   // Same frame as NumberedScreen: two spaces either side of the title.
-  const frame=title=>{
-    const rule='─'.repeat(title.length+4);
-    return `<pre class="demo-frame"><b>╭${rule}╮\n│</b>  <strong>${esc(title)}</strong>  <b>│\n╰${rule}╯</b></pre>`;
-  };
+  const frame=title=>`<div class="demo-frame"><strong class="title-frame">${esc(title)}</strong></div>`;
   const prompt=label=>`<label class="demo-prompt">Choose &gt; <input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${label}" maxlength="1"></label>`;
   function listen(focus){
     const field=term.querySelector('.demo-prompt input');

@@ -2,9 +2,7 @@ import {esc} from './ui.js';
 
 // The numbered menu as ConsoleKit draws it, in the palette the reader picked.
 const menu=['Discord','Text & JSON','Generators','Conversions','Case & naming','Line tools'];
-const terminal=()=>`<pre class="window mini-menu" aria-hidden="true"><b>╭──────────╮
-│</b>  <strong>AERIS</strong>   <b>│
-╰──────────╯</b>
+const terminal=()=>`<pre class="window mini-menu" aria-hidden="true"><strong class="title-frame">AERIS</strong>
 
 ${menu.map((name,i)=>`<b>[${i+1}]</b> ${esc(name)}`).join('\n')}
 
