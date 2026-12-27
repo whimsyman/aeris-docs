@@ -34,7 +34,7 @@ export function createReference({release,api,commands,guides,entries,pageFor,hre
     return `<div class="article"><div class="wide">${intro('Release '+version+'  /  '+release.date,'Downloads',
       'Install directly with the .NET SDK, download the packages for offline use or start with a working Windows app.')}
       <div class="actions">${bundle()}<a class="action primary" href="./${esc(release.starter)}" download>${icon('download')} Orbit starter · Windows</a>
-        <a class="small" href="./downloads/${esc(version)}/SHA256SUMS.txt">SHA-256 checksums ↗</a></div>
+        <a class="small" href="./downloads/${esc(version)}/SHA256SUMS.txt">SHA-256 checksums</a></div>
       <p class="small">The library ZIP contains ${release.packages.length} NuGet packages (${bytes(release.bytes)}). Extract the ZIP and use the folder as a local NuGet source.</p>
       <h2 id="examples">Download an example</h2>
       <p>Use the ${href('starter','project builder')} to configure a project, or open one of the walkthroughs. Each example has a source preview and a ZIP download.</p>
@@ -56,7 +56,7 @@ export function createReference({release,api,commands,guides,entries,pageFor,hre
         ${snippet(install(p.id.slice(6),version))}
         <p>Target <code>${esc(p.tfm)}</code> &nbsp; · &nbsp; Dependencies &nbsp;${esc(p.dependencies.join(', ')||'None')}</p>
         <div class="hash">SHA-256 &nbsp; ${esc(p.sha256)}</div></div></details>`).join('')}
-      <p class="small">This page follows the latest verified build. Your project keeps its selected version. <a href="./data/release.json">Release metadata ↗</a></p>
+      <p class="small">This page follows the latest verified build. Your project keeps its selected version. <a href="./data/release.json">Release metadata</a></p>
       </div>${contents('downloads',[['examples','Download an example'],['starter','Run the starter'],['libraries','Choose a library']])}</div>`;
   }
   function apiIndex(){

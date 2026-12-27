@@ -1,3 +1,5 @@
+import {themes} from './appearance-model.js';
+
 const paths = {
   aeris:'M2 21 11 3h2l9 18h-3L12 7 6 19h6v2Z',
   library:'M3 4H8V20H3Z M12 4V20 M16 5L21 19',
@@ -89,9 +91,12 @@ function highlight(code,lang) {
 export const copyButton = label => `<button class="copy">${icon('copy')}${label}</button>`;
 export function snippet(code,label='Terminal',lang='shell') {
   const glyph = ['shell','powershell','bash'].includes(lang) ? 'terminal' : 'source-code';
+  // A prompt marks commands to type. It lives in CSS so Copy leaves it out.
+  const typed = lang==='shell'&&code.split('\n').every(line=>/^(dotnet|cd) /.test(line));
+  const body = typed?code.split('\n').map(line=>'<span class="cmd">'+highlight(line,lang)+'</span>').join('\n'):highlight(code,lang);
   const wrap = glyph==='terminal'?'':'<button class="wrap" aria-label="Wrap lines" title="Wrap lines" aria-pressed="false">'+icon('wrap')+'</button>';
   return `<div class="code"><div class="codehead">${icon(glyph==='terminal'?glyph:'code')}<span>${esc(label)}</span>${wrap}${copyButton('Copy')}</div>
-    <pre class="${glyph}" tabindex="0"><code>${highlight(code,lang)}</code></pre></div>`;
+    <pre class="${glyph}" tabindex="0"><code>${body}</code></pre></div>`;
 }
 export function table(head,rows,cls='') {
   const labels=head.map((h,i)=>i&&head.length>2?` data-label="${esc(h.replace(/<[^>]+>/g,''))}"`:'');
@@ -108,7 +113,7 @@ export function block(b) {
       const src='previews/'+esc(name)+'.png';
       return `<figure ${i?'hidden':''}><a target="_blank" rel="noopener" href="${src}">
         <img src="${src}" width="${w}" height="${h}" alt="${esc(alt)}"></a>
-        <figcaption>${w} × ${h} · Windows desktop · <a target="_blank" rel="noopener" href="${src}">Open full size ↗</a></figcaption>
+        <figcaption>${w} × ${h} · Windows desktop · <a target="_blank" rel="noopener" href="${src}">Open full size</a></figcaption>
       </figure>`;
     }).join('')}</div>`;
   }
@@ -118,20 +123,41 @@ export function block(b) {
   throw Error('Unrecognized guide block');
 }
 
+// Menu order from ConsoleTheme.Presets.
+export const palettes=['Forge','Aurora','Ember','Iris','Grove','Paper','Ink'];
+export const currentPalette=()=>document.documentElement.dataset.palette;
+export const chips=name=>{
+  const t=themes[name];
+  return `<i class="chips" aria-hidden="true" style="background:${t.Background}">${[t.Accent,t.Secondary,t.Text].map(c=>`<u style="color:${c}">◆</u>`).join('')}</i>`;
+};
+export function setPalette(name,save=true){
+  const root=document.documentElement;
+  root.dataset.palette=name;
+  root.dataset.theme=name==='Paper'?'light':'dark';
+  $('#theme-name').textContent=name;
+  $('#theme').setAttribute('aria-label','Color theme: '+name+'. Choose another');
+  document.querySelectorAll('button[data-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===name)));
+  if(!save)return;
+  try{localStorage.setItem('aeris-palette',name);localStorage.setItem('aeris-theme',root.dataset.theme)}catch{}
+}
+
 export function initControls(){
   document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
-  const theme = () => {
-    const dark = document.documentElement.dataset.theme !== 'light';
-    $('#theme').innerHTML = icon(dark?'sun':'moon');
-    $('#theme').setAttribute('aria-label','Use '+(dark?'light':'dark')+' theme');
+  const picker=$('#themes');
+  picker.innerHTML=`<strong>Themes</strong>${palettes.map((name,i)=>`<button type="button" data-palette="${name}"><b>[${i+1}]</b> <span>${name}</span>${chips(name)}</button>`).join('')}
+    <p>The same seven palettes ship with Aeris.ConsoleKit.</p>`;
+  picker.onclick=e=>{
+    const name=e.target.closest('[data-palette]')?.dataset.palette;
+    if(name){setPalette(name);picker.hidePopover()}
   };
-  theme();
-  $('#theme').onclick=()=>{
-    const next = document.documentElement.dataset.theme === 'light'?'dark':'light';
-    document.documentElement.dataset.theme = next;
-    try{localStorage.setItem('aeris-theme',next)}catch{}
-    theme();
+  picker.ontoggle=e=>{if(e.newState==='open')picker.querySelector('[aria-pressed=true]').focus()};
+  picker.onkeydown=e=>{
+    const buttons=[...picker.querySelectorAll('button')],at=buttons.indexOf(document.activeElement);
+    const next=/^[1-7]$/.test(e.key)?null:{ArrowDown:at+1,ArrowUp:at-1}[e.key];
+    if(next===null){e.preventDefault();buttons[e.key-1].click()}
+    else if(next!==undefined){e.preventDefault();buttons.at(next%buttons.length).focus()}
   };
+  setPalette(currentPalette(),false);
   $('.mobile-links').innerHTML=$('.toplinks').innerHTML;
   $('#nav-toggle').onclick=()=>toggleNav(!document.body.classList.contains('nav-open'));
   $('#browse').onclick=()=>toggleNav(true,true);

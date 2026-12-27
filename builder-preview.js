@@ -8,7 +8,7 @@ const media=p=>p.host==='both'?['cli','gui']:[p.host];
 const glyph=t=>t.icon||symbols[t.open||t.group]||'◆';
 function describe(tool){
   const module=modules.find(m=>m.pkg===packageOf(tool));
-  return `<code>${esc(tool.id)}</code> · ${esc(tool.description)} ${module?`<a href="#/${module.guide}">Guide →</a>`:''}`;
+  return `<code>${esc(tool.id)}</code> · ${esc(tool.description)} ${module?`<a href="#/${module.guide}">Guide</a>`:''}`;
 }
 export function preview(target,p,commands){
   const all=menuItems(p,commands), hosts=media(p);
@@ -58,7 +58,7 @@ export function preview(target,p,commands){
       <button type="button" data-restart aria-label="Restart menu" title="Restart the preview without changing project settings">${icon('restart')} Restart</button></div>
       <div class="mock ${isCli?'terminal-window':'desktop-window'}" style="--a:${c.Accent};--base:${c.Background};--fg:${c.Text};--selected:${c.Selection};--faint:${c.Muted};--corner:${p.radius}px">${toolbar}${body}</div>
       <div class="preview-caption">${tool?describe(tool):'Select an entry to inspect the menu. Layout is approximate.'}
-        ${isCli?'':' <a href="#/gallery">See Windows screenshots →</a>'}</div>`;
+        ${isCli?'':' <a href="#/gallery">See Windows screenshots</a>'}</div>`;
     const mock=target.querySelector('.mock');
     mock.style.fontFamily=JSON.stringify(isCli?p.terminalFont:p.font)+(isCli?', var(--mono)':', var(--sans)');
     target.querySelectorAll('button').forEach(b=>b.onclick=()=>{

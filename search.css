@@ -2,8 +2,9 @@
 body:has(#dialog[open]){overflow:hidden}
 #dialog .query{flex:none;gap:10px;padding:12px 18px}
 #query{height:34px;caret-color:var(--accent)}
+#query{font-size:16px}
 #query::placeholder{color:var(--muted)}
-#clear-query{font:22px/1 var(--sans);color:var(--muted);width:32px;height:32px;border-radius:5px}
+#clear-query{font:22px/1 var(--sans);color:var(--muted);width:32px;height:32px}
 #clear-query:hover,#escape:hover{background:var(--hi);color:var(--ink)}
 #matches{overscroll-behavior:contain;min-height:0}
 #matches .match{min-height:44px}

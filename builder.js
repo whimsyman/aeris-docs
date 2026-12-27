@@ -27,7 +27,7 @@ function setup(p,commands){
         <span>${name}</span><span class="preset-count" title="Built-in commands">${ids.length}</span>
         <small>${i===4?'All offline commands':pkgs.join(' + ')||'Build from scratch'}</small></button>`;
     }).join('')}</div>
-    <div class="builder-next"><a class="action" href="#/building">Read the guide</a><a class="action primary" href="#/starter/commands">Choose commands ${icon('arrow')}</a></div>`;
+    <div class="builder-next"><a class="action" href="#/building">Read the guide</a><a class="action primary" href="#/starter/commands">Choose commands</a></div>`;
 }
 function appearance(p){
   const gui=p.host!=='cli',cli=p.host!=='gui';
@@ -37,7 +37,7 @@ function appearance(p){
   const dim=key=>{const [,label,min,max]=dimensions.find(([k])=>k===key);return number(key,label,p[key],min,max)};
   const section=(name,label,summary,body,open=false)=>`<details class="customize" data-section="${name}" ${open?'open':''}>
       <summary><strong>${label}</strong><small>${summary}</small>${icon('expand')}</summary><div>${body}</div></details>`;
-  return `${intro('Appearance','Choose a starting theme and adjust the details below. <a href="#/appearance">See every setting →</a>')}
+  return `${intro('Appearance','Choose a starting theme and adjust the details below. <a href="#/appearance">See every setting</a>')}
     <div class="theme-strip" role="group" aria-label="Starting theme">${Object.keys(themes).map(name=>{
       const t=colors(p,name);
       return `<button data-theme-choice="${name}" aria-pressed="${p.theme===name}" title="Start with ${name}">
@@ -69,13 +69,13 @@ function appearance(p){
     ${cli?section('terminal','Terminal','Menu, prompt and font',`
       <div class="settings">${select('mode','Menu style',modes,p.mode)}${input('prompt','Numbered prompt',p.prompt,25)}
         ${select('title','Title style',titles,p.title)}${number('terminalWidth','Maximum columns',p.terminalWidth,24,240)}</div>
-      <p class="small">Numbered opens each choice as you type its digits. Ascii gives the frame straight borders. Classic uses arrow keys and the full title style. <a href="#/console/navigate-and-review-results">Menu commands →</a></p>
+      <p class="small">Numbered opens each choice as you type its digits. Ascii gives the frame straight borders. Classic uses arrow keys and the full title style. <a href="#/console/navigate-and-review-results">Menu commands</a></p>
       <div class="checks">${check('frame','Numbered frame',p.frame)}${check('hints','Hints and previews',p.hints)}
       ${check('cliIcons','Tool icons',p.cliIcons)}${check('cliDescriptions','Descriptions',p.cliDescriptions)}
       ${check('compact','Compact menu spacing',p.compact)}</div>
       <div class="settings">${font('terminalFont','Terminal font',monospace)}${dim('terminalSize')}${dim('animation')}</div>
-      <p class="small">The terminal controls its font. Copy the font setting from <code>terminal-font.json</code> into your Windows Terminal profile. <a href="#/appearance/terminal-font">Font instructions →</a></p>`,true):''}
-    <div class="builder-next"><a href="#/appearance">Appearance guide</a><a href="#/starter/source" class="action">Inspect source ${icon('arrow')}</a></div>`;
+      <p class="small">The terminal controls its font. Copy the font setting from <code>terminal-font.json</code> into your Windows Terminal profile. <a href="#/appearance/terminal-font">Font instructions</a></p>`,true):''}
+    <div class="builder-next"><a href="#/appearance">Appearance guide</a><a href="#/starter/source" class="action">Inspect source</a></div>`;
 }
 function libraryPanel(p,commands){
   return `${intro('Command library',`Choose from ${commands.length} built-in commands. The project references only the packages you need.`)}
@@ -127,7 +127,7 @@ function editor(p){
       <p class="small">Use {1} for the first answer, {2} for the second and so on. Inputs are renumbered after removal. A file field returns its path.</p>
       <button data-remove-tool>Remove command</button></details>`).join('')}
     <div class="actions"><button class="action" data-add-tool ${p.custom.length>=60?'disabled':''}>+ Add custom command</button>
-    <a href="#/services">Connect a service →</a></div>`;
+    <a href="#/services">Connect a service</a></div>`;
 }
 
 export function showStarter({release,commands,part}){
@@ -137,7 +137,7 @@ export function showStarter({release,commands,part}){
   const main=$('#main');
   main.innerHTML=`<div class="studio">
     <header class="studio-header">
-      <div><a class="studio-version" href="#/downloads">AERIS <span>/</span> v${esc(version)}</a><h1>Project builder</h1></div>
+      <div><h1>Project builder</h1><p class="studio-version">Generates a C# project for <a href="#/downloads">AERIS ${esc(version)}</a></p></div>
       <div class="controls"><a href="#/building">How it works</a>
         <button class="action" id="import">${icon('upload')} Import settings</button><input hidden id="config" type="file" accept=".json,application/json">
         <button class="action primary" id="download">${icon('download')} Download ZIP</button>
@@ -163,7 +163,7 @@ export function showStarter({release,commands,part}){
   if(toggle)toggle.onclick=()=>{
     const visible=$('.editor-body').classList.toggle('preview-open');
     toggle.setAttribute('aria-expanded',String(visible));
-    toggle.innerHTML=visible?icon('arrow')+' Edit':icon('terminal')+' Preview';
+    toggle.innerHTML=visible?icon('code')+' Edit':icon('terminal')+' Preview';
     steps.scrollIntoView({block:'start'});
   };
   const update=()=>{

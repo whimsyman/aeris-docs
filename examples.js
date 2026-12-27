@@ -58,7 +58,7 @@ export function showExamples({part,release,intro,contents}){
     <nav class="example-tabs" aria-label="Select an example">${Object.entries(samples).map(([id,p])=>
       `<a href="#/examples/${id}" ${id===key?'aria-current="page"':''}>${p.label}</a>`).join('')}</nav>
     <div class="tabs" id="files"><h2>${current.name}</h2>${downloadButton(key)}</div>
-    <p>${current.description} <a href="#/${key}">Follow the walkthrough →</a></p>
+    <p>${current.description} <a href="#/${key}">Follow the walkthrough</a></p>
     <div class="inspector"></div>
     <h2 id="run">Run ${current.name}</h2>
     <p>Extract the ZIP into an empty folder. ${key==='cli'?'Use the .NET 10 SDK on Windows, macOS or Linux.':'Use Windows with the .NET 10 SDK and Desktop Runtime.'} Open a terminal in the extracted folder. The first run restores packages from the AERIS feed.</p>

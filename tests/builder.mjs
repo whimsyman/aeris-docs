@@ -101,6 +101,19 @@ test('v1 projects keep classic CLI styling, icon preferences and the old accent'
   assert.throws(() => restore({...legacy, accent:'#abc'}));
 });
 
+test('the site stylesheet repeats the console palettes exactly', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const names = {accent:'Accent', second:'Secondary', select:'Selection', fg:'Text', dim:'Muted', base:'Background', good:'Success', warn:'Warning'};
+  const read = block => Object.fromEntries([...block.matchAll(/--([a-z]+):(#[0-9a-f]{6})/g)].map(m => [m[1], m[2]]));
+  const fallback = read(css.match(/^:root\{(--accent[^}]*)\}/m)[1]);
+  for (const [name, palette] of Object.entries(themes)) {
+    const used = {...fallback, ...read(css.match(new RegExp(`data-palette=${name}\\]\\{([^}]*)`))[1])};
+    for (const [key, role] of Object.entries(names)) assert.equal(used[key], palette[role].toLowerCase(), `${name} ${role}`);
+    assert.ok(page.match(/\/\^\(([^)]+)\)\$\//)[1].split('|').includes(name), name + ' can be restored');
+  }
+});
+
 test('the opening theme comes first, only enabled themes ship and edits stay separate', () => {
   const edits = {Paper:{Accent:'#0012ff'}, Forge:{Muted:'#c0ffee'}, Ink:{Text:'#111111'}};
   const settings = {theme:'Paper', enabled:['Forge','Paper'], colors:edits};

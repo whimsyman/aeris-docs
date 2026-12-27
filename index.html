@@ -1,46 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-palette="Aurora">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Build a C# multi-tool for the command line, Windows desktop, or both. AERIS documentation with complete .NET projects, code examples and a searchable API reference.">
-<title>AERIS · An Extensible, Reusable Interface System</title>
+<title>AERIS: a C# library for terminal and Windows desktop tools</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<script>try{if(localStorage.getItem('aeris-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<script>try{const r=document.documentElement.dataset,p=localStorage.getItem('aeris-palette');if(/^(Forge|Aurora|Ember|Iris|Grove|Paper|Ink)$/.test(p))r.palette=p;else if(localStorage.getItem('aeris-theme')==='light')r.palette='Paper';if(r.palette==='Paper')r.theme='light'}catch{}</script>
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=site-3">
-<link rel="stylesheet" href="./search.css">
-<link rel="stylesheet" href="./builder.css?v=site-3">
-<link rel="stylesheet" href="./landing.css?v=site-3">
+<link rel="stylesheet" href="./styles.css?v=site-4">
+<link rel="stylesheet" href="./search.css?v=site-4">
+<link rel="stylesheet" href="./builder.css?v=site-4">
+<link rel="stylesheet" href="./landing.css?v=site-4">
 <script type="importmap">{"imports":{
-  "./ui.js":"./ui.js?v=site-3",
-  "./examples.js":"./examples.js?v=site-3",
-  "./landing.js":"./landing.js?v=site-3",
-  "./builder.js":"./builder.js?v=site-3",
-  "./builder-preview.js":"./builder-preview.js?v=site-3",
-  "./reference.js":"./reference.js?v=site-3"
+  "./ui.js":"./ui.js?v=site-4",
+  "./examples.js":"./examples.js?v=site-4",
+  "./windows.js":"./windows.js?v=site-4",
+  "./landing.js":"./landing.js?v=site-4",
+  "./builder.js":"./builder.js?v=site-4",
+  "./builder-preview.js":"./builder-preview.js?v=site-4",
+  "./reference.js":"./reference.js?v=site-4"
 }}</script>
-<script type="module" src="./app.js?v=site-3"></script>
+<script type="module" src="./app.js?v=site-4"></script>
 </head>
 <body>
 <script>if(!location.hash||location.hash==='#/')document.body.classList.add('landing')</script>
 <a class="skip" href="#main">Skip navigation</a>
 <header class="mast"><div class="bar">
-  <a class="brand" href="#/" aria-label="AERIS home"><img src="./icon.svg" width="32" height="32" alt="">AERIS</a>
+  <a class="brand" href="#/" aria-label="AERIS home"><svg class="pixels" viewBox="0 0 290 50" aria-hidden="true"><path d="M10 0h30v10H10zM0 10h10v40H0zM40 10h10v40H40zM10 20h30v10H10zM60 0h50v10H60zM60 10h10v40H60zM70 20h30v10H70zM70 40h40v10H70zM120 0h40v10h-40zM120 10h10v40h-10zM160 10h10v10h-10zM130 20h30v10h-30zM150 30h10v10h-10zM160 40h10v10h-10zM180 0h50v10h-50zM200 10h10v30h-10zM180 40h50v10h-50zM250 0h40v10h-40zM240 10h10v10h-10zM250 20h30v10h-30zM280 30h10v10h-10zM240 40h40v10h-40z"/></svg></a>
   <nav class="toplinks" aria-label="Main">
-    <a href="#/overview" data-area="guides">Documentation</a>
-    <a href="#/api" data-area="reference">API reference</a>
+    <a href="#/overview" data-area="guides">Docs</a>
+    <a href="#/api" data-area="reference">API</a>
     <a href="#/examples" data-area="examples">Examples</a>
-    <a href="#/starter" data-area="builder">Project builder</a>
+    <a href="#/starter" data-area="builder">Builder</a>
   </nav>
   <button class="find" id="search" aria-label="Search documentation"><span data-icon="search"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
   <div class="tools">
-    <a class="square repo" aria-label="GitHub documentation repository" href="https://github.com/whimsyman/aeris-docs"><span data-icon="branch"></span><span class="repo-name">GitHub <span data-icon="external"></span></span></a>
-    <button class="square" id="theme" aria-label="Switch color theme" data-icon="moon"></button>
+    <a class="square repo" aria-label="GitHub documentation repository" href="https://github.com/whimsyman/aeris-docs"><span data-icon="branch"></span><span class="repo-name">GitHub</span></a>
+    <button id="theme" popovertarget="themes" aria-label="Choose a color theme"><i aria-hidden="true">◆</i> <span id="theme-name">Theme</span></button>
     <button id="nav-toggle" class="square burger" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
   </div>
 </div></header>
+<div id="themes" popover aria-label="Color theme"></div>
 <div class="layout">
   <button id="shade" aria-label="Close navigation" tabindex="-1"></button>
   <button id="browse" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span>Browse docs<span data-icon="expand"></span></button>
@@ -57,11 +58,11 @@
   </main>
 </div>
 <footer class="home-foot"><div class="home-wrap">
-  <a class="foot-brand" href="#/"><img alt="" src="./icon.svg" width="22" height="22"> AERIS</a>
+  <a class="foot-brand" href="#/">AERIS</a>
   <span class="meaning"></span>
   <a href="#/downloads" class="foot-version">Downloads</a>
-  <a href="https://github.com/whimsyman/aeris-docs">GitHub <span data-icon="external"></span></a>
-  <button type="button">Back to top ↑</button>
+  <a href="https://github.com/whimsyman/aeris-docs">GitHub</a>
+  <button type="button">Back to top</button>
 </div></footer>
 <dialog id="dialog" aria-label="Search documentation">
   <div class="query"><span data-icon="search"></span><input id="query" type="search" aria-label="Search guides, commands and API" placeholder="Search guides, commands and API…" autocomplete="off"><button aria-label="Close" id="escape">Esc</button></div>

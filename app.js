@@ -134,7 +134,7 @@ function contents(slug,rows){
       <a href="#/starter">${icon('tools')}Project builder</a>
       ${slug==='appearance'?'<a href="#/starter/appearance">'+icon('views')+'Edit appearance</a>':'<a href="#/appearance">'+icon('views')+'Appearance & themes</a>'}
       <a href="#/commands">${icon('list')}Command catalog</a>
-      <a href="https://github.com/whimsyman/aeris-docs/issues">${icon('github')}Report a problem ${icon('external')}</a>
+      <a href="https://github.com/whimsyman/aeris-docs/issues">${icon('github')}Report a problem</a>
     </div></aside>`;
 }
 function crumb(page,copy=false){
@@ -149,7 +149,7 @@ function overview(){
       <p class="lead">Build a C# multi-tool for the terminal or Windows desktop. Define your commands once and use them in either interface.</p>
     </header>
     ${showcases()}
-    <div class="build-prompt"><div><h3>Build your own toolkit</h3><p>Pick from ${commands.length} commands, design forms and preview both menus.</p></div><a class="action primary" href="#/starter">Open builder ${icon('arrow')}</a></div>
+    <div class="build-prompt"><div><h3>Build your own toolkit</h3><p>Pick from ${commands.length} commands, design forms and preview both menus.</p></div><a class="action primary" href="#/starter">Open the builder</a></div>
     <p class="bridge">${href('appearance','Customize menus, fonts and colors')} or ${href('desktop','switch modes with --gui')}.</p>
     <section><h2 id="install">Installation</h2>
       <p>Choose a package for your .NET 10 project. Run the command in the folder that contains your <code>.csproj</code> file.</p>
@@ -161,7 +161,7 @@ function overview(){
     </section>
     <section><h2 id="libraries">Libraries</h2>
     <p>Each module works in both interfaces. Register a whole module or ${href('composition','select a few commands')}.</p>
-    <div class="library-index">${['data','files','planning','pipelines','conversions','utilities','discord','telegram'].map(id=>`<a href="#/${id}">${esc(pageFor(id).title)}${icon('arrow')}</a>`).join('')}</div></section>
+    <div class="library-index">${['data','files','planning','pipelines','conversions','utilities','discord','telegram'].map(id=>`<a href="#/${id}">${esc(pageFor(id).title)}</a>`).join('')}</div></section>
     <section><h2 id="first-tool">Your first tool</h2>
       <p>Start with a console project and <code>Aeris.ConsoleKit</code>. Replace <code>Program.cs</code> with this example. The ID <code>hello</code> lets a script launch the tool. The menu displays its name, Greeting.</p>
       ${snippet(demo,'Program.cs','csharp')}
@@ -208,7 +208,7 @@ function article(guide,page){
     <details class="mobile-contents"><summary>On this page</summary>${rows.map(([id,title])=>href(page.slug+'/'+id,title)).join('')}</details>
     ${guide.sections.map(s=>`<section><h2 id="${sectionId(s.title)}">${href(guide.slug+'/'+sectionId(s.title),s.title)}</h2>
       ${s.blocks.map(block).join('')}</section>`).join('')}
-    <div class="paging">${link(pages[i-1],'prev','← Previous')}${link(pages[i+1],'next','Next →')}</div></article>
+    <div class="paging">${link(pages[i-1],'prev','Previous')}${link(pages[i+1],'next','Next')}</div></article>
     ${contents(page.slug,rows)}</div>`;
 }
 function titlePicker(){
@@ -240,7 +240,7 @@ function render(){
   const page=pageFor(slug);
   const guide=guides.find(g=>g.slug===slug);
   const type=slug==='api' && api.find(t=>t.name===part);
-  document.title=slug?(type?.name||guide?.title||page?.title||'Page unavailable')+' · AERIS Docs':'AERIS · '+meaning;
+  document.title=slug?(type?.name||guide?.title||page?.title||'Page unavailable')+' · AERIS Docs':'AERIS: a C# library for terminal and Windows desktop tools';
   document.body.classList.toggle('landing',!slug);
   document.body.classList.toggle('editing',slug==='starter');
   const area=['api','commands'].includes(slug)?'reference':slug==='starter'?'builder':slug==='examples'?'examples':'guides';
@@ -269,7 +269,7 @@ function render(){
         figures.forEach((f,j)=>f.hidden=i!==j);
       });
     }
-  }else if(!slug)showLanding(main,release);
+  }else if(!slug)showLanding(main,release,commands);
   else if(slug==='overview'){
     main.innerHTML=overview();
     selectPackage('ConsoleKit');
